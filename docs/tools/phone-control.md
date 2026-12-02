@@ -11,10 +11,12 @@ Phone Control lets the AI drive the whole phone from your Mac. It can tap Apple'
 
 It works on a physical iPhone and an Android phone. It's free with a Buoy account.
 
+<!-- ::tool-film id="phone-control-guide" -->
+
 ## What you need
 
 - A Mac, signed in to Buoy. A free account works.
-- The phone plugged in with a cable.
+- The phone plugged in with a cable. Most tools work over Wi-Fi too. See the questions at the end.
 - **iPhone:** Xcode, and the phone set up for development in Xcode. Turn on **Enable UI Automation** in Settings > Developer.
 - **Android:** `adb`, with USB debugging on.
 
@@ -73,9 +75,11 @@ The first start builds the helper. That takes 1 to 2 minutes. Later starts take 
 
 It stops when the MCP stops. It also stops after 30 idle minutes, or with `action: "stop"`.
 
-The helper only listens on the cable. Other computers on your Wi-Fi can't reach it.
+The helper only listens on Xcode's own link to the phone. Other computers on your Wi-Fi can't reach it.
 
 On Android, Buoy reads the whole screen with no helper.
+
+Some screens keep moving, like About phone on a Pixel. Android can't list their buttons then. So Buoy reads the words from a picture of the screen.
 
 ## Home, Lock and Unlock
 
@@ -100,7 +104,7 @@ Some rules keep the phone safe:
 To keep a phone going while you're away:
 
 - **iPhone:** set Auto-Lock to Never, and keep it on a charger.
-- **Android:** `device_control` with `stay_awake` keeps the screen on while plugged in. Pass `on: false` to undo it.
+- **Android:** `device_control` with `stay_awake` keeps the screen on while the phone charges. A cable, a wall plug or a charging pad all work. On battery, the screen can still sleep. Pass `on: false` to undo it.
 
 ## Flows and videos
 
@@ -153,13 +157,19 @@ Ask your AI to run `buoy_doctor`. Its **Phones** part shows each phone:
 
 It also says what to fix.
 
+## A weekend with it, and without it
+
+Sam has a test to run all weekend. Last Friday, his AI kept stopping, so he drove home six times. This Friday, his AI drove the whole phone, and he went to the lake.
+
+<!-- ::tool-film id="two-fridays" -->
+
 ## Questions
 
 **Do I need a Buoy app on the phone?** No. That's what pairing is for. With your app on the phone, the same tools work on your app too.
 
 **Is it free?** Yes, with a free Buoy account.
 
-**Does it work over Wi-Fi?** Screen video needs the cable. Keep the phone plugged in for the rest too.
+**Does it work over Wi-Fi?** Yes, for most tools. On an iPhone, screen video needs the cable. On Android, video works over Wi-Fi too. Turn on Wireless debugging first, and pair the phone with `adb pair`.
 
 **Can it use Face ID?** No. Buoy types the passcode instead.
 
