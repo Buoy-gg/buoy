@@ -30,8 +30,8 @@ Remove any Buoy entry that has no guard.
 
 ## Add the package
 
-Use this once the first beta is on NuGet.
-Run it in your app's project folder.
+The beta is on NuGet.
+Run this in your app's project folder.
 
 ```sh
 dotnet add package Buoy.Maui --prerelease
@@ -73,7 +73,7 @@ builder.UseBuoy(options =>
 ```
 
 Add `using Buoy.Maui;` inside a Debug guard too.
-At [Sites](/dashboard/sites), add `app:` plus your app ID.
+At [Sites](https://buoy.gg/dashboard/sites), add `app:` plus your app ID.
 By default, it uses the bundle or package ID.
 Testers can then scan the code and sign in.
 Hosted [Ask Buoy](./ask-buoy) needs that sign-in session.
@@ -138,4 +138,4 @@ Follow [Release builds](./release-builds) to remove Buoy from shipped builds.
 A hidden button does not remove its DLLs.
 If you choose to keep Buoy, Release access needs a paid plan.
 Desktop sync also needs `EnableSyncInRelease = true`.
-Network capture still only works in Debug builds.
+Network capture works there too, with a paid plan.

@@ -176,7 +176,7 @@ Placeholders substitute by `{{key}}` and nothing else — no expressions, no tem
 
 ## Failure is loud
 
-Pre-flight runs before step one and collects **every** problem at once — an uninstalled tool, an action that doesn't exist, an undeclared variable, a plan limit already reached. Runtime failures can still leave partial changes; inspect the result before continuing.
+Pre-flight runs before step one and collects **every** problem at once — an uninstalled tool, an action that doesn't exist, or an undeclared variable. Runtime failures can still leave partial changes; inspect the result before continuing.
 
 If a step still fails at runtime, the run stops there, prints the error verbatim, marks the rest skipped, and makes you choose: **Undo applied steps** (attempting the available reversals) or **Keep**. There is no silent default, and a partially applied scenario is never recorded as active.
 

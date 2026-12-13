@@ -19,6 +19,7 @@ The film and the demo show the React Native tool, and the demo uses mock data. U
 | --- | --- |
 | `shared_preferences` | detected automatically, live browse + edit |
 | Secure / MMKV backends | Require adapters implementing the package backend interfaces and explicit registration; they are not discovered from package installation alone |
+| Your own key-value store | `registerBuoyStore(...)`, see below |
 
 ---
 
@@ -42,6 +43,37 @@ void main() {
 > **Live monitoring** — `shared_preferences` has no change stream, so Buoy watches writes made through the app *and* re-scans on an interval, so changes visible to the configured backend appear on a later scan. Polling can miss intermediate writes and does not provide an atomic cross-process history.
 
 ---
+
+## Your own store
+
+Do you keep data in your own store, like a Hive box? Add it, and it shows in Storage too:
+
+```dart
+class HiveStore extends BuoyKeyValueStore {
+  HiveStore(this.box);
+  final Box box;
+  @override
+  String get id => 'settings-box';
+  @override
+  Iterable<String> keys() => box.keys.cast<String>();
+  @override
+  Object? read(String key) => box.get(key);
+  @override
+  void write(String key, Object value) => box.put(key, value);
+  @override
+  void remove(String key) => box.delete(key);
+}
+
+registerBuoyStore(HiveStore(Hive.box('settings')));
+```
+
+A plain map works too: `MapKeyValueStore('cache', myMap)`.
+
+- Each store shows as its own group.
+- You can change a value if it is text, a number or yes/no.
+- Set `readOnly` to true to only look.
+- Changes show in the list of events.
+- It works next to an MMKV store you set up before.
 
 ## Required keys
 

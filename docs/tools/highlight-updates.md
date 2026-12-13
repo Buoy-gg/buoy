@@ -25,6 +25,8 @@ Use the demo to inspect a list update, then compare it with an interaction in yo
 
 Inspect the recorded cause alongside the component and interaction before deciding whether a render is unnecessary.
 
+Causes are off at first. Open the tool's settings and turn on Track Render Causes.
+
 ---
 
 ## Installation
@@ -54,6 +56,8 @@ Toggle between modes directly from the FloatingDevTools menu:
 ## Hook Value Tracking
 
 When a state change causes a render, Highlight Updates shows you the **before and after values** of your hooks. See exactly which `useState` or `useReducer` value changed.
+
+This needs Track Render Causes to be on.
 
 ---
 

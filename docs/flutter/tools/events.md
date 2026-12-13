@@ -37,8 +37,11 @@ Call registration before using the tool and keep `BuoyDevTools` mounted in debug
 | [Storage](./storage) | every persisted write with diffs |
 | [Routes](./routes) | every navigation with params |
 | [Riverpod](./riverpod) | every provider state change |
+| [Sockets](./network) | a socket opens, closes or fails, and messages Buoy fakes |
 
 > **Auto-detection** — A source must be registered and capturing events before it appears in the timeline.
+
+Sockets come with `buoy_network`. A socket gets a row when it opens, shuts or fails. A fake message from Buoy gets a row too. Plain messages stay on the Sockets screen. That way a chat app does not fill the list. The Sockets and Riverpod badges are on at first. If you picked badges before, your pick stays.
 
 ---
 

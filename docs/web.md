@@ -19,7 +19,7 @@ The web host shares these pages with React Native. Each one notes what changes i
 
 - [FloatingDevTools](./floating-devtools) — the host component
 - [Custom Tools](./custom-tools) — add your own tools
-- [Telemetry](./telemetry) — what the packages send
+- [Telemetry](./telemetry) — the install ping, which web apps don't send
 
 ## Tools
 

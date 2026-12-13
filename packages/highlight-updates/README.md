@@ -29,9 +29,10 @@ The [Highlight Updates guide](https://buoy.gg/buoy/latest/docs/tools/highlight-u
 ## Angular dev builds
 
 The Angular port can feed this tool's boxes and counts.
-Use `connectBuoyHighlights` from `@buoy-gg/angular/highlights` in dev.
+`ng add @buoy-gg/angular` links it for you in dev.
+For manual setup, call `connectBuoyHighlights` from `@buoy-gg/angular/highlights`.
 It leaves React and React Native setup as it is.
-See the [Angular setup](https://buoy.gg/buoy/latest/docs/web/angular#router-and-highlight).
+See the [Angular setup](https://www.npmjs.com/package/@buoy-gg/angular#router-query-and-highlight).
 
 ---
 

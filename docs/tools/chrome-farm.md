@@ -227,7 +227,7 @@ Add `--desktop` for a 1280 × 800 window. The default is a phone: 402 × 874 at 
 
 If your app has Buoy inside, each Chrome also shows up in `list_devices` as its own web device. Then every Buoy tool works on it.
 
-An agent only touches the Chromes it started. Its quiet windows, `all: true` and pauses never reach another session's Chromes. From the command line, `farm chrome quiet` pauses every other Chrome.
+An agent's quiet windows and `all: true` only reach its own Chromes. Other agents' Chromes are left alone. From the command line, `farm chrome quiet` pauses every other Chrome.
 
 ## Limits
 

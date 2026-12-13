@@ -38,6 +38,7 @@ One `import Buoy` brings in every tool:
 | [Time Machine](./tools#time-machine) | Snapshots and live restore of UserDefaults and MMKV |
 | [Events](./tools#events) | One timeline of network, storage and route activity |
 | [Assets](./tools#assets) | Bundle resource sizes, duplicates and baselines |
+| [Sentry](./tools#sentry) | What your app sends to Sentry, and events it lost. New in 0.1.18 |
 | [Clock](../tools/clock) | Jump, freeze or speed up time read through `BuoyClock.now()` and Buoy's timers |
 | [Lifecycle](../tools/lifecycle) | What the app does when people leave and come back |
 | [Location](../tools/location) | Fake places, routes and geofences for `BuoyLocationProvider` |
@@ -47,7 +48,7 @@ One `import Buoy` brings in every tool:
 | [Debug Borders](../tools/debug-borders) | Outlines around views, to check layout |
 | [Ask Buoy](../tools/ask-buoy) | Chat about the app in plain English and use its tools |
 
-Tools for JavaScript stores, such as React Query, Redux, Zustand and Jotai, are not part of the Swift SDK. Neither are JS Top and Three. Sentry is not on Swift yet.
+Tools for JavaScript stores, such as React Query, Redux, Zustand and Jotai, are not part of the Swift SDK. Neither are JS Top and Three. Sentry is new on Swift. It is new in 0.1.18. It stays hidden until you turn it on. See [Sentry](./tools#sentry).
 
 ## Requirements
 

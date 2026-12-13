@@ -89,6 +89,7 @@ function App() {
           name: "Flags",
           component: FeatureFlagTool,
           icon: "🚩",
+          modal: { title: "Flags" },
         },
       ]}
     />

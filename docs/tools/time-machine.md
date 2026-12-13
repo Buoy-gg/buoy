@@ -56,13 +56,46 @@ Each state source is captured through the Buoy tool that already watches it — 
 
 ---
 
+## Test old data
+
+Did a new version break data saved by an old one? The old-data test shows you.
+
+1. Run the old version of your app. Capture a restore point.
+2. Run the new version. Open that point and tap **Test old data**.
+3. Buoy loads the saved storage and reloads the app.
+4. It waits for the app to settle. Then it shows what the app changed in each store.
+
+Each change says added, removed or changed. Only storage is loaded from the point. The other stores show how they rebuilt from it.
+
+If a key looks secret, like a token or password, the report hides its value. It hides a value that looks like a token too.
+
+This replaces your app's data with the restore point, like Restore does. So capture a point of today's data first if you want to keep it.
+
+Storage must be on in Sources. If the restore fails part way, the app still reloads, like Restore. The result says so plainly.
+
+A point with a scope only puts back the keys in its scope. That holds for every restore. The test's report leaves out the other keys.
+
+This covers JS stores: storage, Redux, Zustand, Jotai and React Query. It never reads or writes SQLite files. Copying a database while the app has it open can break it.
+
+AI tools can run it too:
+
+```text
+time_machine_action { "action": "migration_test", "id": "<point id>" }
+```
+
+The test uses a restore point saved on the phone. Keep the old point there until you are done.
+
+The restore preview on the phone hides Expo SecureStore values. Open Storage to see one.
+
+---
+
 ## How Restore Works (per source)
 
 | Source | Restore mechanism |
 |---|---|
 | **AsyncStorage** | Diff: keys missing from the snapshot are removed, snapshot entries bulk-written. Buoy's own keys are never touched. |
 | **MMKV** | Per registered instance, per-key diff. Read-only instances and `ArrayBuffer` values are skipped (and reported). |
-| **SecureStore** | Registered keys written back with their original options. Biometric-protected keys are never read or written. |
+| **Expo SecureStore** | Registered keys written back with their original options. Biometric-protected keys are never read or written. The preview, Buoy Desktop and AI tools see these values hidden. |
 | **Redux** | A single full-state jump through Buoy's reducer wrapper, verified after dispatch. Works with the zero-config enhancer, or wrap your root reducer in `withBuoyDevTools()` when using the middleware. |
 | **Zustand** | Full `setState(state, true)` replace — with your store's action functions re-grafted from the live store first, so `useStore(s => s.increment)` keeps working. |
 | **Jotai** | Every watched, writable atom is set individually. Read-only atoms are captured for inspection and left to recompute; writable derived atoms may be restored through their write function. |
@@ -87,6 +120,10 @@ Only if you want it to. Live restore swaps state in place — stores are replace
 
 Tap **Action bar** in the Time Machine header, or swipe a restore point and choose **Bar**. The tool minimizes and a strip stays over the app with that point armed. Each tap on its restore button puts that state back; a long press puts the state back without leaving the screen you are on, and the bar keeps a "Before last restore" copy so you can undo a mis-tap within ten seconds. The strip's `+` asks for a name, captures a new point from wherever you are and arms it, so moving the checkpoint forward takes a name and a tap.
 
+### What is free?
+
+You can keep 1 restore point for free. Pro keeps as many as you want. The "Before last restore" copy does not count. Using Time Machine from the MCP needs Pro.
+
 ### Do restore points survive an app restart?
 
 Yes — they persist on-device through restarts and JS reloads, and each one also records the route it was captured on so you can return to the screen as well as the state.
@@ -103,6 +140,6 @@ The Swift tool captures typed UserDefaults, registered MMKV instances, and app-p
 
 Open the floating restore bar from the header to capture, select, or restore a point while using the app. An explicit selection persists; otherwise the bar chooses the most recently restored point, then the newest capture. Safety points are excluded from automatic selection. Undo is available for ten seconds after a restore that created a safety point.
 
-Native MCP exposes 13 actions. It can save the Keychain keys you set up in Storage. Reload restores, fresh-install baselines and wipe-all work once the app sets a reload hook. The native preview still lacks RN's full grouping and filtering workflow. Inspect the connected device's capabilities and provider details before restoring.
+The MCP has 16 actions for it. Three run the old data test: `migrationTest`, `migrationResult` and `migrationDismiss`. It can save the Keychain keys you set up in Storage. Reload restores, fresh-install baselines and wipe-all work once the app sets a reload hook. The native preview still lacks RN's full grouping and filtering workflow. Inspect the connected device's capabilities and provider details before restoring.
 
 For Swift setup and what the native version covers, see the [Swift tools guide](../swift/tools#time-machine).

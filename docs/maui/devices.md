@@ -55,6 +55,8 @@ Pick the app by its device name in Desktop.
 Make a web call through the Buoy client.
 Check that it shows in both Network views.
 
+On Android, restore Buoy's device ID file after a debug reinstall to keep the same Desktop device.
+
 You can read `BuoyRuntime.SyncStatus` in app code.
 It has the state, URL, and last error.
 A link alone does not prove the tools work.

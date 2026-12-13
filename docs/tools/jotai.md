@@ -45,15 +45,21 @@ Change a registered atom through your app, then confirm its new value and event 
 
 ## Atoms Tab
 
-Browse all registered atoms and their **live current value**:
+See each atom you registered and its live value.
 
-- **Atom Name** — Color-coded for easy identification across both tabs
-- **Value Type** — `number`, `boolean`, `object`, `array · N`, `null`, etc. at a glance
-- **Live Value** — Tap any atom to expand and see the full value tree, updated in real-time
-- **Change Count** — How many times this atom has changed this session
-- **View History** — Jump straight to the filtered event history for a single atom
+Each row shows:
 
-The Free row cap is used after the filter.
+- **Atom name**, in its own color. The color is the same on both tabs.
+- **Write kind**: `primitive`, `custom write`, `writable` or `derived`.
+- **Short preview** of the value, like `[3 items]` or a few keys.
+- **Change count**, once the atom has changed.
+
+Tap a row to open that atom. The atom page has:
+
+- **Value Editor.** Edit the live value. Each edit writes to the atom right away. Tap **Raw** to edit the whole value as JSON. Derived atoms can't be edited here.
+- **Atom Details.** The value type, like `number` or `array · 3`. Also the write kind and the change count.
+- **View history.** Once the atom has changed, jump to its events.
+- **Value Explorer.** A read-only tree of the same value.
 
 ---
 
@@ -66,6 +72,8 @@ Every atom change is captured with rich metadata:
 - **Category Badge** — `INIT` (initial registration) or `WRITE` (subsequent update)
 - **No Change** — Flags writes that fired but didn't actually change the value
 - **Timestamp** — When the change occurred with relative time
+
+Free shows up to 25 events. The cap counts after your search and filters.
 
 ---
 
@@ -117,7 +125,7 @@ Each atom gets a consistent color across the Atoms tab, Events tab, and detail v
 Every event row shows `prev → next` so you immediately know what changed — no need to tap in for simple updates.
 
 ### Atom History
-Tap "view history" on any atom in the Atoms tab to see all events scoped to just that atom — useful for tracking a specific piece of state through a flow.
+Tap an atom in the Atoms tab, then tap "view history". You see only the events for that atom. Use it to follow one piece of state through a flow.
 
 ### Search & Filter
 Find events by atom name or value content. Add filter patterns to hide noisy atoms from both the Atoms and Events tabs simultaneously.

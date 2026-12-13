@@ -16,7 +16,7 @@ Buoy Web lets an AI use the web for you. It clicks and types like a person. It o
 | **What it is** | A chat in Chrome's side panel | Claude Code, Cursor, Codex or VS Code use Chrome for you |
 | **What you need** | The Buoy Web extension and a Buoy sign-in | The Buoy MCP. The extension is best, but not a must. |
 | **Cost** | Uses AI credits. They come with paid plans. | Free. No account. |
-| **Works on** | Every system | Mac for now |
+| **Works on** | Every system | Mac and Windows |
 
 ## Let your AI set it up
 
@@ -73,6 +73,14 @@ The prompt above does this for you. To do it by hand:
 Then ask your AI to do something on the web. When it's connected, the Ask Buoy panel's footer says "Editor bridge on".
 
 No extension? Buoy Web still works with your AI tool. It opens its own Chrome window. Sign in to sites there once. It keeps those sign-ins in `~/.buoy/web-profile`.
+
+On Windows, setup adds a key to the registry. Chrome reads it to find Buoy's helper. To take the helper out again, run:
+
+```bash
+npx -y @buoy-gg/mcp@latest web-uninstall
+```
+
+This takes out the helper. On Windows it takes out the keys too. Your editors keep their `buoy-web` entry.
 
 ## What it can do
 

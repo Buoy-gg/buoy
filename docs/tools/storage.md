@@ -85,7 +85,23 @@ Registered values are re-read every few seconds while the browser is open, so a 
 
 **Live events** — Watch storage changes happen in real-time as your app reads and writes data.
 
-**Bulk selection** — Select multiple keys to delete or export them all at once.
+**Bulk selection** — Select multiple keys to copy, hide or delete them all at once.
+
+---
+
+## Free and Pro
+
+You can browse keys and watch events for free. You can also pin and hide keys for free. The free plan shows 25 keys and the 25 newest events. It shows one MMKV instance.
+
+These need Buoy Pro:
+
+- See all your keys, events and MMKV instances.
+- Edit a value, or flip a true/false value.
+- Delete keys, one at a time or many at once.
+- Clear storage.
+- Copy the keys you picked.
+- Undo or jump back from the events tab.
+- The "All" view when you register more than one MMKV instance.
 
 ---
 

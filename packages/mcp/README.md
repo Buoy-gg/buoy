@@ -100,16 +100,26 @@ npx -y @buoy-gg/mcp@latest phone-pair <udid or serial>
 
 See the [Phone Control guide](https://buoy.gg/buoy/latest/docs/tools/phone-control).
 
----
+## Design review
 
-<sub>Part of <a href="https://buoy.gg">Buoy</a>, developer tools that live inside your app. Proprietary software. © Buoy LLC. <a href="https://buoy.gg/terms">Terms</a></sub>
+The `design_review` tool puts each Figma frame next to the real app, one row per state. Your agent sends the board to buoy.gg. Your designer checks each row there and writes notes. Then your agent reads the notes and fixes them. `init` adds the `buoy-design-review` skill. Ask your agent:
 
-### Native Profiler
+```text
+Make a design review for this ticket. The Figma link is <link>.
+```
+
+See the [Design Review guide](https://buoy.gg/buoy/latest/docs/tools/design-review).
+
+## Native Profiler
 
 Use `native_profile` to start, stop, or take a timed iOS Simulator or Android trace. Use `get_native_profile` to read it by ID. Start a trace, run a flow, then stop in a `finally` step. Needs a Buoy Pro app. iOS needs Xcode on macOS. Android needs adb on Mac or Linux. The report shows hot functions, hot threads, and busy spans. Each span names its source. RSS and frame counts stay unknown when absent. Under 30 frames means too few to judge. Samples cannot find sleeping hangs. [Read the guide](https://buoy.gg/buoy/latest/docs/tools/native-profiler).
 
-### Memory checks
+## Memory checks
 
 `memory_check` starts or stops a route loop. `get_memory_leaks` reads its report. Checks need Pro and a native dev build with `@buoy-gg/memory-leaks`. Clock is optional for timer counts. Routes needs a mounted `RouteTracker` for loops.
 
 Start returns a `runId`. Poll for results. The report shows suspects, GC proof and byte growth. A suspect is a clue. An empty list without GC proof does not prove clean. See the [Memory Leaks guide](https://buoy.gg/buoy/latest/docs/tools/memory-leaks).
+
+---
+
+<sub>Part of <a href="https://buoy.gg">Buoy</a>, developer tools that live inside your app. Proprietary software. © Buoy LLC. <a href="https://buoy.gg/terms">Terms</a></sub>

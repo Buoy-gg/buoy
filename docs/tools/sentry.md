@@ -61,6 +61,23 @@ import { SentryRoot } from "@buoy-gg/sentry";
 
 The tool subscribes to the Sentry client's public `beforeEnvelope` hook — the same tee point Sentry's own Spotlight integration uses. It only observes: the envelope is never modified and your transport is untouched. To attribute drops it also wraps your `beforeSend` callbacks, passing their result through unchanged; your callback keeps full authority over what is sent.
 
+When your `beforeSend` returns `null`, Buoy logs a drop. Buoy does not read that event. It keeps only the reason and a count.
+
+Buoy hides secrets in the copy it keeps. A value under a key like `password`, `apiKey` or `Authorization` shows as `[removed:secret]`. So does a login token. The short line for each item hides them too. Emails stay, so the Audit tab can still find them.
+
+Native rate limits and big payloads only show up in native SDK logs. Buoy does not hook those logs for you. To see them in Drops, set `debug: true` and pass each line to `noteNativeLog`:
+
+```tsx
+import * as Sentry from "@sentry/react-native";
+import { noteNativeLog } from "@buoy-gg/sentry";
+
+Sentry.init({
+  dsn: "...",
+  debug: __DEV__,
+  onNativeLog: ({ message }) => noteNativeLog(message),
+});
+```
+
 The inspector observes the SDK without changing its outgoing envelopes. Your Sentry SDK still sends its normal traffic. If you connect Desktop or MCP, captured data can also be read through that connection.
 
 ---

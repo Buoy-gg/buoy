@@ -29,20 +29,7 @@ jobs:
             ```
 
             ### Packages Updated
-            - `@buoy-gg/core`
-            - `@buoy-gg/floating-tools-core`
-            - `@buoy-gg/floating-tools-react`
-            - `@buoy-gg/shared-ui`
-            - `@buoy-gg/react-query`
-            - `@buoy-gg/network`
-            - `@buoy-gg/storage`
-            - `@buoy-gg/env`
-            - `@buoy-gg/highlight-updates`
-            - `@buoy-gg/debug-borders`
-            - `@buoy-gg/route-events`
-            - `@buoy-gg/bottom-sheet`
-            - `@buoy-gg/benchmark`
-            - `@buoy-gg/license`
+            Every `@buoy-gg` package goes out at this version. See the full list on npm.
 
             ### Links
             - [npm packages](https://www.npmjs.com/org/buoy-gg)

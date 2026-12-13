@@ -82,7 +82,7 @@ Tap **Component Match** to scan your app and see all tagged targets. Select one,
 
 ### Free Mode
 
-Manually position and resize the overlay anywhere on screen. Drag to move, pinch to scale — useful when you want to compare a full-screen mockup or a section that doesn't map to a single component.
+Place the overlay anywhere on the screen. Drag it to move it. Drag a corner to resize it. Use this for a full-screen mockup, or for a part that is not one component.
 
 ---
 

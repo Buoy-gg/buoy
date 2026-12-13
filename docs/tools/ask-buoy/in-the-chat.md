@@ -25,7 +25,7 @@ Big changes, like wiping storage, show a card first. The card says what will hap
 - **Done · not yet visible.** The change went in, but the app hasn't shown it yet. Say it faked a web call that the app hasn't made yet. The AI is told what would show it, like a refresh, before it can say it's done.
 - **Done · check failed.** The app doesn't have what was written. The AI may try once more with a different change. It never repeats the same one or says it worked.
 
-Tap a row to see why. Today this works for storage, store and cache edits, screen changes and fake web calls.
+Tap a row to see why. Today this works for storage, store and cache edits, screen changes and fake web calls. It also works for taps, forced errors and loading, and app events like a restart.
 
 ## Undo
 
@@ -48,6 +48,7 @@ The changes bar counts what Ask Buoy changed. Storage and query cache edits can 
 - Reads in a row fold into one line, like *Looked at Network and Storage · 3 reads*. Each change, failure, refusal and "no" gets its own line.
 - A small line under each answer shows how long it took and how many steps ran.
 - Long tables say when they're cut and offer **Show all**.
+- Names like `MAX_PARTY_SIZE` show just as you typed them. A `_` makes slanted text only at the start or end of a word. It works the same on each kind of app.
 - **Big results.** The AI only sees the first 24,000 characters of a result. The whole result is kept for the chat, and the AI can read any part of it again. So *"what did the server send for the third item?"* still works. It's kept in memory only, never on disk.
 
 ## Copy, tickets and thinking
@@ -90,7 +91,7 @@ You can't start a chat from Desktop. Start it on the phone. Only use the broker 
 
 - **A strange error on the first message.** Your `endpoint` and `protocol` don't match. Ask Buoy warns you when it can tell.
 - **"Endpoint busy — retrying in …".** The AI company is busy or hit a limit. Ask Buoy waits and tries again by itself. It does this only when nothing came back yet, so no step ever runs twice.
-- **"Couldn't reach your AI endpoint".** The connection dropped. Tap **Retry**. If it keeps happening, a work proxy may be holding back the stream.
+- **"Couldn't reach your AI endpoint".** The connection dropped. Tap **Try again**. If it keeps happening, a work proxy may be holding back the stream.
 - **"This conversation is too large for the AI endpoint".** The AI's memory is full and there was nothing old to trim. Start a new chat, or ask a shorter question. Ask Buoy trims old parts by itself first, so this is rare.
 - **The answer shows up all at once.** React Native's own `fetch` can't stream. Buoy switches to a different way after the first answer. On Expo, you can also use `expo/fetch` as the global `fetch`.
 - **"does not work in this build".** That action needs a dev build. It's not a bug.

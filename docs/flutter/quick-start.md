@@ -39,7 +39,7 @@ MaterialApp(
 )
 ```
 
-A floating button appears in the corner of your app. Tap it to open the menu.
+A small grip shows at the right edge of your app. Tap it to bring Buoy out. Then tap Buoy to open the menu.
 
 Sign in from your app folder. Your browser opens, and you click Allow. This writes a dev token to `.env.local`:
 
@@ -131,7 +131,7 @@ Buoy Desktop is free to use; the MCP server is free in its basic form. Pro adds 
 
 ### How do I add Buoy devtools to a Flutter app?
 
-Run `flutter pub add buoy`, then wrap your app in `BuoyDevTools` via `MaterialApp.builder`. A floating button appears in the corner — tap it to open the menu. With the umbrella install, every Flutter tool is already registered.
+Run `flutter pub add buoy`, then wrap your app in `BuoyDevTools` via `MaterialApp.builder`. A small grip shows at the right edge. Tap it to bring Buoy out, then tap Buoy to open the menu. With the umbrella install, every Flutter tool is already registered.
 
 ### Do I need a license key to try it?
 

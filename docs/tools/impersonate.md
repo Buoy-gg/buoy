@@ -88,7 +88,7 @@ Automatically clear stale data when switching users:
 |--------|-------------|:-------------:|---------|
 | React Query | Clear query cache and cancel pending queries | ✅ | On |
 | Redux | Reset Redux store to initial state | ✅ | On |
-| AsyncStorage | Clear app data (preserves `@buoy/*` keys) | ❌ | Off |
+| AsyncStorage | Clear app data (preserves `@buoy/*` keys) | ✅ | Off |
 | MMKV | Clear MMKV storage (preserves `@buoy/*` keys) | ❌ | Off |
 
 Place the menu inside your Query and Redux providers. Redux auto-clearing dispatches `@@RESET`; your reducer must handle it, or you must supply `onClearRedux`. Detecting a store does not guarantee that it can be reset.
@@ -120,7 +120,7 @@ Within the corresponding providers, the tool can:
 - Uses `useQueryClient()` to clear React Query cache
 - Uses `useStore()` to dispatch a reset action to Redux
 
-For AsyncStorage and MMKV, you can provide callbacks:
+MMKV needs a callback. AsyncStorage is found for you, but you can pass your own callback for it too:
 
 ```tsx
 const impersonateTool = createImpersonateTool({
@@ -199,7 +199,7 @@ The impersonate tool automatically shows a floating banner at the top of the scr
 
 | Control | Action |
 |---------|--------|
-| Tap user area | Opens the impersonate modal |
+| Tap user area | Runs your `onPress` if you add `ImpersonateBanner` yourself. The banner Buoy adds does nothing here. |
 | Power button (green) | Pause impersonation — headers stop being injected |
 | Power button (red) | Resume impersonation — headers start being injected again |
 | X button | Stop impersonation completely |
@@ -238,7 +238,7 @@ interface ImpersonateToolConfig {
   // React Query & Redux are auto-detected — only provide if you need custom logic
   onClearReactQuery?: () => void | Promise<void>;
   onClearRedux?: () => void | Promise<void>;
-  onClearAsyncStorage?: () => void | Promise<void>;  // Required for AsyncStorage
+  onClearAsyncStorage?: () => void | Promise<void>;  // Optional; AsyncStorage is auto-detected
   onClearMMKV?: () => void | Promise<void>;          // Required for MMKV
 
   // Developer defaults (optional)

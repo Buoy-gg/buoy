@@ -29,6 +29,27 @@ A route duration is time since the previous navigation event, not a measurement 
 
 That's it. The Route Inspector auto-detects your navigation setup and appears in your FloatingDevTools menu.
 
+### React Navigation
+
+Put `<FloatingDevTools />` inside your `NavigationContainer`.
+From there, Routes can see your screens.
+
+Do the tools have to sit outside it?
+Then add `<RouteTracker />` inside it:
+
+```tsx
+import { RouteTracker } from "@buoy-gg/route-events";
+
+<NavigationContainer>
+  <RootNavigator />
+  <RouteTracker />
+</NavigationContainer>
+```
+
+Now the Events tab gets each screen change.
+So do Buoy Desktop and the MCP route tools.
+The Screens and Stack tabs still need the tools inside the container.
+
 ---
 
 ## What You Can Do
@@ -79,6 +100,10 @@ Install `@buoy-gg/route-events` and open Routes — the Stack tab shows the live
 ### Does it work with Expo Router?
 
 Yes — it's built for Expo Router: the sitemap, stack, and event stream all reflect your file-based routes.
+
+### Can it show where a deep link went?
+
+Yes, with [Lifecycle](./lifecycle). Lifecycle lists each link that comes in. Routes tells it which screen the app went to next. With React Navigation, Buoy also reads your `linking` setup. That names the screen a link points to. It needs Buoy's tools, or `<RouteTracker />`, inside your `NavigationContainer`.
 
 ## Web support
 

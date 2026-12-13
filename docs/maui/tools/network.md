@@ -7,6 +7,12 @@ description: "See the web calls your MAUI app makes, with headers, bodies, statu
 
 See web calls, headers, bodies, status, and timing.
 Mock replies or slow calls to test faults.
+GraphQL replies with errors count as failed calls even when HTTP reports 200.
+The row badge reads **GQL ERR** or **PARTIAL** for them.
+The details card keeps the HTTP status and the error messages.
+Desktop and the MCP get the count of errors in each row.
+They also see if some data came back.
+The error words go out only with the body.
 
 ## Set up
 

@@ -101,6 +101,21 @@ The pick follows you to each device.
 
 Settings also show your credits for the week.
 
+## Send a short tool list
+
+The AI gets the full tool list by default, like in React Native.
+You can send a short list instead:
+
+```dart
+hostedAskBuoy(
+  toolLayout: const ProviderToolLayout(layout: 'two-level'),
+)
+```
+
+`AskBuoyConfig` takes `toolLayout` too.
+Network, storage and console stay in full.
+The AI finds the rest with `buoy_list_tools`, `buoy_describe_tool` and `buoy_call_tool`.
+
 ## Use your own model
 
 Point Ask Buoy at your own server.

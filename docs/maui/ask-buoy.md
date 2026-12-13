@@ -101,6 +101,22 @@ Use Undo for changes that have an undo path.
 A destructive action may have no way back.
 Read the approval card before you let it run.
 
+## Send a short tool list
+
+The AI gets every loaded tool by default, like in React Native.
+You can send a short list instead:
+
+```text
+builder.UseBuoyAskBuoy(options =>
+{
+    options.ToolLayout = "two-level";
+});
+```
+
+Network, storage and console stay in full.
+The AI finds the rest with `buoy_list_tools`, `buoy_describe_tool` and `buoy_call_tool`.
+Leave it unset, or use `"full"`, for the whole list.
+
 ## App notes and your own host
 
 `Context` holds notes about your app.

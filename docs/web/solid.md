@@ -5,7 +5,7 @@ id: web-solid
 description: "Add Buoy to a Solid app. Pick tools, sign in, and open your app."
 ---
 
-Beta. Buoy runs in Solid 1.9 apps built with Vite.
+Beta. Buoy runs in Solid 1.8 and 1.9 apps built with Vite.
 Solid 2 is not supported yet.
 
 ## Start here

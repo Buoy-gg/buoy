@@ -12,8 +12,6 @@ Inspect HTTP requests captured through your React Native app's global `fetch` an
 
 </div>
 
-Buoy hides its own cloud settings calls from the list.
-
 ## Install
 
 ```bash
@@ -22,7 +20,7 @@ npm install @buoy-gg/core @buoy-gg/network
 
 Render `<FloatingDevTools />` once in your app root and Network appears in the menu. Requests sent through a separate native transport are not captured.
 
-Buoy keeps its own web calls out of this view. App calls still show when they use the same files.
+Buoy keeps its own web calls out of this view. Your app's calls still show, even to the same web address.
 
 ## Sockets
 

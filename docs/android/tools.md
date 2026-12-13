@@ -21,12 +21,35 @@ OkHttpClient.Builder().addInterceptor(BuoyNetwork.interceptor).build()
 Retrofit, Coil and Glide run on OkHttp, so their calls show up too.
 `HttpURLConnection` and Ktor's CIO engine are not seen.
 
+To see WebSockets, open them with Buoy's wrapper:
+
+```kotlin
+val sockets = BuoyNetwork.webSockets(client)
+val ws = sockets.newWebSocket(request, listener)
+```
+
+They show on the Sockets screen in Network.
+Your app still gets each message.
+Until Buoy starts, the wrapper does nothing.
+Buoy hides keys in the link and in the data.
+
 Fake answers can change how the app acts.
 Try them on a call you can throw away.
 Turn them off when you are done.
 
 Slow-network modes live in Network's menu.
 They work while Network is shrunk or capture is paused.
+
+A GraphQL server can say 200 and still fail.
+Buoy reads the `errors` list in the reply.
+That row turns red and shows a "GQL ERR" tag.
+It shows "PARTIAL" when some data came back too.
+These rows count as failed in the filter and the counts.
+Open a row to read each error, its path and its code.
+A batch shows how many of its parts failed.
+Buoy only looks when the call looks like GraphQL.
+A plain JSON reply stays normal.
+This stays on the phone. Desktop and the MCP see the same data as before.
 
 ## Console
 
@@ -126,7 +149,20 @@ A Navigation screen uses its route.
 So `pokemon/{name}` shows as `/pokemon/pikachu`.
 The title comes along as a `title` param.
 Back and "go to the first screen" both work.
-To open a path like `/user/42`, use the setup below.
+
+Can your app open a path itself, like a link router? Hand that over too:
+
+```kotlin
+BuoyRoutes.openPaths(
+    open = { path, replace -> router.open(path) },
+    routes = listOf("/main", "/article", "/settings"),
+)
+```
+
+Now Buoy can open `/article`.
+It still reads the screens for you.
+Return `false` when there is no screen for the path.
+A path not in `routes` is turned down first.
 
 Do you use a Compose `NavHost`? Add one line:
 
@@ -183,10 +219,23 @@ BuoyTimeMachine.registerProvider(BuoySnapshotProvider(id = "cart", label = "Cart
 A reload builds the screen again. The app process keeps running.
 Pass your own reload to `BuoyTimeMachine.configure(onReload = ...)` for a full restart.
 
+Did a new build change how you save data? Test it on old data.
+Open an old restore point and tap "Test old data".
+Buoy puts the old data back and reloads the app.
+Your new code then runs on it.
+A card shows what your code added, removed or changed.
+It lists key names only, not values.
+If the app can't reload, open it again within 2 minutes.
+
 ## Events
 
-Events shows network, storage and route activity in one list.
+Events shows network, storage, route and socket activity in one list.
 It has no Redux, Zustand, Jotai, React Query or render source.
+
+Sockets add a row when one opens, closes or fails.
+A message Buoy pushed into the app gets a row too.
+Other messages stay in the Sockets screen.
+A socket row never holds the message text.
 
 ## Assets
 
@@ -223,6 +272,23 @@ BuoyLifecycle.configure(
 
 Leaving the app sends "inactive" and then "background", like iOS.
 A reload builds the screen again. The app process keeps running.
+
+The Links list shows each deep link that reached the app.
+Buoy reads the link that opened the app and each new one after.
+"Open a link" in the tool adds a row too.
+If your app gets a link some other way, pass it in:
+
+```kotlin
+BuoyLifecycle.receiveDeepLink(url)
+```
+
+Each row shows the link's shape, not its values.
+So `myapp://reset/Xk9?code=abc` shows as `myapp://reset/…?code=…`.
+The row then shows the next screen the app went to.
+Buoy waits 3 seconds for a warm link and 10 for a cold start.
+If no screen change comes, the row says so.
+Screens come from the Routes tool.
+The list stays on the phone. It is not sent to Desktop or the MCP.
 
 ## Location
 
@@ -278,6 +344,59 @@ Press BORDERS in the floating row.
 It cycles through outlines, labels and off.
 Borders show on views that have a test tag or a label.
 
+## Database
+
+Database is in Beta.
+It shows the SQLite files in your app.
+It needs Buoy Pro and a dev build.
+Here, a dev build means a debuggable app.
+Buoy only reads. It can't change your data.
+
+`Buoy.start` turns it on.
+Each SQLite file in your app's `databases` folder shows up by its file name.
+Room keeps its files there, so they show up too.
+
+Is a file somewhere else? Add it by name:
+
+```kotlin
+val remove = BuoyDatabase.registerDatabase("cache", File(cacheDir, "cache.db"))
+```
+
+Call `remove()` to take it out again.
+You can also call `BuoyDatabase.unregisterDatabase("cache")`.
+Did your app just make a new database? Call `BuoyDatabase.refresh()` to update the list.
+In a release build, `registerDatabase` does nothing.
+
+Open DATABASE in the Buoy menu.
+Pick a file if you have more than one.
+Tap a table to see 50 rows at a time.
+Tap a column name to sort by it.
+Use Back and Next to move pages.
+Tap Show columns to see each column.
+Open the SQL tab to type a query, then tap Run.
+
+Buoy opens its own link to the file, and that link only reads.
+SQLite also turns down writes on it.
+Some cells look like a password, a token or a key.
+Buoy hides them, in the panel too.
+The MCP and Ask Buoy never see them.
+
+Limits:
+
+- A query can be one SELECT, WITH, VALUES, EXPLAIN or a PRAGMA that only reads.
+- A query can be up to 20,000 characters long.
+- A query gives 100 rows at first, and at most 500.
+- A query that runs for more than 10 seconds is stopped.
+- A text cell shows its first 1,000 characters. A blob shows only its size.
+- A view's row count stops at 10,000.
+- There is no Desktop panel yet. The MCP and Ask Buoy can read it.
+
+## Sentry
+
+Sentry shows each envelope your app sends to Sentry.
+It needs the `buoy-sentry` module and one line in Sentry's init.
+See the [Sentry page](./tools/sentry) to set it up.
+
 ## Ask Buoy
 
 Ask Buoy runs on Buoy's AI by default.
@@ -304,6 +423,19 @@ BuoyAskBuoy.configure(AskBuoyConfig(endpoint = "https://ai.example.com/v1/messag
 
 Then nothing goes to Buoy's AI.
 To go back to Buoy's AI, call `BuoyAskBuoy.configure(null)`.
+
+The AI gets the full tool list by default, like in React Native.
+You can send a short list instead.
+Set `toolLayout` to two-level:
+
+```kotlin
+BuoyAskBuoy.configure(AskBuoyConfig(toolLayout = ProviderToolLayout(layout = "two-level")))
+```
+
+`ProviderToolLayout` comes from `gg.buoy.agentcore`.
+With no `endpoint`, this still runs on Buoy's AI.
+Network, storage and console stay in full.
+The AI finds the rest with `buoy_list_tools`, `buoy_describe_tool` and `buoy_call_tool`.
 
 Ask Buoy can't take real files yet, on Android or React Native.
 Its "Choose a file" button sends a stand-in name.

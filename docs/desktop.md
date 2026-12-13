@@ -9,18 +9,18 @@ description: "Mirror your React Native or Flutter app's Buoy devtools to a full-
 
 Buoy Desktop is a native dashboard for macOS, Windows, and Linux that mirrors your on-device Buoy tools to a full-size window in real time. It includes a live performance HUD, multi-device switching, and remote control over the running app.
 
-React Native and Flutter devices speak the **same protocol**, so they show up side by side in one dashboard.
+Every Buoy SDK speaks the **same protocol**. So React Native, web, Flutter, Swift, Android and MAUI apps show up side by side in one dashboard.
 
 ## Requirements
 
 - A Buoy account, signed in on Desktop and in the app. In Desktop, click **Sign in with buoy.gg**. For the app, run `npx --package=@buoy-gg/core buoy login` in its folder. A connected device does not sign Desktop in. Desktop takes a key too, under **Already have a key?**
-- **A running app** with Buoy devtools installed and open on a device or simulator (React Native or Flutter).
-- **React Native:** the `@buoy-gg/external-sync` package installed in the app — it's the sync client, and it ships separately from the tools (see below).
+- **A running app** with Buoy devtools installed and open on a device, simulator or browser. It can be React Native, web, Flutter, Swift, Android or MAUI.
+- **React Native and web:** the `@buoy-gg/external-sync` package installed in the app — it's the sync client, and it ships separately from the tools (see below).
 - The app and the desktop dashboard on the **same machine or local network**.
 
 ## Install
 
-The download button above grabs the right build for your machine automatically; every build for macOS, Windows, and Linux is on the [GitHub releases page](https://github.com/Buoy-gg/Buoy-Desktop/releases/latest). On Mac and Windows, Buoy tells you when a new build is out, and you pick when to install it. On Linux, it links you to the download page. A few updates are required, like a security fix. Buoy asks you to install those before you go on. Buoy Desktop is free to use — a [Buoy Pro license](https://buoy.gg/pricing) unlocks full history and unlimited capture, See pricing for current plan allowances.
+The download button above grabs the right build for your machine automatically; every build for macOS, Windows, and Linux is on the [GitHub releases page](https://github.com/Buoy-gg/Buoy-Desktop/releases/latest). On Mac and Windows, Buoy tells you when a new build is out, and you pick when to install it. On Linux, it links you to the download page. A few updates are required, like a security fix. Buoy asks you to install those before you go on. Buoy Desktop is free to use — a [Buoy Pro license](https://buoy.gg/pricing) unlocks full history and unlimited capture. See pricing for current plan allowances.
 
 On a Mac, the download is a `.dmg`. Open it and drag Buoy into Applications. If you open Buoy from somewhere else, it offers to move itself there, because it updates itself from Applications.
 

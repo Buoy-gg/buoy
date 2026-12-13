@@ -88,7 +88,6 @@ Catch performance issues before they impact users:
 
 - **Action Timing** — Millisecond-precision duration for every action
 - **Slow Action Detection** — Actions taking >16ms (frame budget) are flagged with warnings
-- **Average Duration** — Track performance trends across your session
 - **State Change Indicators** — Quickly identify actions that actually modified state
 
 ---
@@ -99,13 +98,16 @@ Catch performance issues before they impact users:
 Find actions instantly by type, or filter to show only actions that changed state.
 
 ### Copy to Clipboard
-Export action data or payloads for debugging, bug reports, or test fixtures.
+Copy one action or its payload. Use it for bug reports or test data (Pro).
 
 ### Recording Toggle
 Pause action capture when you need to focus, resume when ready.
 
-### Export History
-Download your complete action history as JSON for sharing with teammates or creating test data.
+### Copy All
+Copy every action in the list as JSON (Pro).
+
+### Free and Pro
+Free shows the 25 newest actions. Pro shows them all.
 
 ---
 

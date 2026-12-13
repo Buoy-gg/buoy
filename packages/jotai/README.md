@@ -4,7 +4,7 @@
 
 Inspect registered Jotai atoms and their captured changes, with live values and per-atom history.
 
-The Free row cap is used after the filter.
+Free shows up to 25 changes. The cap counts after your filter.
 
 <a href="https://buoy.gg/buoy/latest/docs/tools/jotai"><b>Jotai guide</b></a> &nbsp;·&nbsp; <a href="https://buoy.gg">buoy.gg</a> &nbsp;·&nbsp; <a href="https://github.com/Buoy-gg/buoy">All tools</a>
 

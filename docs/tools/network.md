@@ -13,7 +13,7 @@ Inspect HTTP requests on your device: URLs, headers, request and response bodies
 
 <!-- ::network-live-demo -->
 
-Buoy hides its own cloud settings calls from the list.
+Buoy hides its own web calls from the list. That means its sign-in, plan, settings and Ask Buoy calls. Some Buoy tools also load your app's files, like images. Those loads are hidden too. If your app loads the same file, your call still shows.
 
 ## Supported Clients
 
@@ -25,9 +25,7 @@ Capture covers requests that pass through the instrumented global `fetch` or `XM
 
 Set up the core menu and your account using [Quick Start](../quick-start), then install Network if you have not already:
 
-```bash
-npm install @buoy-gg/network
-```
+<!-- ::PM npm="npm install @buoy-gg/network" yarn="yarn add @buoy-gg/network" pnpm="pnpm add @buoy-gg/network" bun="bun add @buoy-gg/network" -->
 
 Restart the development server and app. Open the floating menu and select **Network**. Trigger a new request in your app, then select its row to inspect the response.
 
@@ -44,6 +42,28 @@ A captured request includes its URL, method, status, headers, timing, and availa
 Use the status code and error text alongside the row color to distinguish successful requests, failures, and requests still in progress.
 
 <!-- ::status-colors-grid -->
+
+## GraphQL Errors
+
+A GraphQL server often says 200 when a query failed. The errors are in the reply, in an `errors` list. Buoy reads that list for you.
+
+- The row gets a red `GQL ERR` badge.
+- If some data came back too, the badge says `PARTIAL`.
+- Open the row to see each error. You get its message, its path and its code.
+- You see the first 10 errors. A long message (over 300 letters) stays in the reply body.
+- The row itself only keeps the count. The words come from the reply body.
+- Was the body too big to send to Buoy Desktop? Then the row says the words were in that body.
+- A batch sends many queries in one call. Buoy reads all of them. Each error says which query it came from.
+
+All of this is free in the app.
+
+Buoy only reads `errors` when the call looks like GraphQL. The client may set `X-Request-Client: graphql`. The body may have a `query` or a saved query hash. Or the path may have "graphql" in it. A REST reply with its own `errors` key is left alone.
+
+Buoy does not read a reply that was cut short or is still coming in.
+
+A row with GraphQL errors counts as an error, even at 200. The Errors filter and its count show it.
+
+In MCP, `get_network_requests` marks these rows with ⚠️. It adds a `graphqlErrors` line. The line has the count and says if data came back. For a batch, it says how many parts failed. A server can put a secret in an error's path, code or message. So the list never shows them, even with `includeBodies: true`. You see them only in the body preview and in `get_network_request`. Pass `graphqlErrors: true` to list only these rows. `status: "errors"` lists them too. `get_network_request` shows up to 10 errors for one call. It reads their words from the body. If the body was not sent, it says so. The ⚠️ mark and the count are free. The body preview and `get_network_request` need Pro.
 
 ## Override Responses
 
@@ -186,7 +206,7 @@ Install Buoy's core and Network packages, configure your account, and open Netwo
 
 ### Does it capture Axios and GraphQL requests?
 
-It captures requests from Axios and HTTP-based GraphQL clients when they use the instrumented fetch or XHR APIs. Supported GraphQL payloads include operation names and variables. Other transports may bypass capture.
+It captures requests from Axios and HTTP-based GraphQL clients when they use the instrumented fetch or XHR APIs. Supported GraphQL payloads include operation names and variables. A reply with GraphQL errors gets a badge, even at status 200. Other transports may bypass capture.
 
 ### Does it show WebSockets?
 
@@ -230,13 +250,11 @@ See [Test a slow link](#test-a-slow-link) for scope.
 
 Browser fetch and XHR use the shared capture, rules, conditions, and request panels. CORS still controls which response data the page can read. Import it from the package's `/web` entry (7.0.41 or later). See [Web installation](../web/installation#tool-setup) for registration, dependencies, and browser boundaries.
 
-The capture control reads “Pause network capture” while capture is enabled and “Resume network capture” while it is paused. Existing requests remain visible while capture is paused.
+The capture control reads “Pause network capture” while capture is enabled and “Resume network capture” while it is paused. Existing requests remain visible while capture is paused. While it is paused, Buoy keeps no new calls. A call that started before the pause still gets its answer.
 
 ## Native iOS (Swift)
 
 Network Monitor is also part of [Buoy for Swift](../swift/overview) for SwiftUI and UIKit apps. Setup and what the Swift version covers are in the [Swift tools guide](../swift/tools#network).
-
-Buoy keeps its own web calls out of this view. App calls still show when they use the same files.
 
 ## Test a slow link
 

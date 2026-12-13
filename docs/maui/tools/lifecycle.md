@@ -29,6 +29,22 @@ Use `StateChanged` and `Signal` to hear app events.
 Read `BuoyLifecycle.Power` for test power values.
 Drop your event handlers when the view is done.
 
+## Links that came in
+
+Lifecycle lists the deep links that reach your app.
+Pass each link to Buoy:
+
+```text
+BuoyLifecycle.ReceiveDeepLink(url);
+BuoyLifecycle.ReceiveDeepLink(url, coldStart: true); // the link that opened the app
+```
+
+Each row says how the link came in and which screen came next.
+Turn on Routes, and Buoy sees the next screen on its own.
+Buoy shows only the shape of each link.
+Values turn into `…`.
+Desktop and the MCP get the list too.
+
 Tests do not pause threads or stop the process.
 Calls to `Battery.Default` still read real power.
 Theme tests also set the app's MAUI theme.

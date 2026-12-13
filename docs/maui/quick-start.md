@@ -19,8 +19,6 @@ Review its edits when the setup is done.
 ## 1. Add the package
 
 Run this in the folder with your app's `.csproj`.
-This command is for the first NuGet beta.
-It will work once that beta is published.
 
 ```sh
 dotnet add package Buoy.Maui --prerelease

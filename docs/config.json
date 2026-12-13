@@ -485,6 +485,10 @@
           "to": "tools/phone-control"
         },
         {
+          "label": "Design Review",
+          "to": "tools/design-review"
+        },
+        {
           "label": "Lighthouse",
           "to": "tools/lighthouse"
         }
@@ -542,6 +546,10 @@
             {
               "label": "Storage Explorer",
               "to": "tools/storage"
+            },
+            {
+              "label": "Database (Beta)",
+              "to": "tools/database"
             },
             {
               "label": "Time Machine",
@@ -645,6 +653,54 @@
               "to": "flutter/tools/env"
             },
             {
+              "label": "Clock",
+              "to": "flutter/tools/clock"
+            },
+            {
+              "label": "Time Machine",
+              "to": "flutter/tools/time-machine"
+            },
+            {
+              "label": "Lifecycle",
+              "to": "flutter/tools/lifecycle"
+            },
+            {
+              "label": "Permissions",
+              "to": "flutter/tools/permissions"
+            },
+            {
+              "label": "Location",
+              "to": "flutter/tools/location"
+            },
+            {
+              "label": "Notifications",
+              "to": "flutter/tools/notifications"
+            },
+            {
+              "label": "Scenarios",
+              "to": "flutter/tools/scenarios"
+            },
+            {
+              "label": "Debug Borders",
+              "to": "flutter/tools/debug-borders"
+            },
+            {
+              "label": "Assets",
+              "to": "flutter/tools/assets"
+            },
+            {
+              "label": "Sentry",
+              "to": "flutter/tools/sentry"
+            },
+            {
+              "label": "Highlight Updates",
+              "to": "flutter/tools/highlight-updates"
+            },
+            {
+              "label": "Focus Inspector",
+              "to": "flutter/tools/focus-inspector"
+            },
+            {
               "label": "Events Timeline",
               "to": "flutter/tools/events"
             },
@@ -659,6 +715,10 @@
             {
               "label": "Storage Explorer",
               "to": "flutter/tools/storage"
+            },
+            {
+              "label": "Database (Beta)",
+              "to": "flutter/tools/database"
             },
             {
               "label": "Route Inspector",
@@ -914,12 +974,28 @@
               "to": "swift/tools#time-machine"
             },
             {
+              "label": "Lifecycle",
+              "to": "swift/tools#lifecycle"
+            },
+            {
               "label": "Events Timeline",
               "to": "swift/tools#events"
             },
             {
               "label": "Assets",
               "to": "swift/tools#assets"
+            },
+            {
+              "label": "Ask Buoy",
+              "to": "swift/tools#ask-buoy"
+            },
+            {
+              "label": "Database (Beta)",
+              "to": "swift/tools#database"
+            },
+            {
+              "label": "Sentry",
+              "to": "swift/tools#sentry"
             }
           ]
         },
@@ -1009,6 +1085,14 @@
             {
               "label": "Debug Borders",
               "to": "android/tools#debug-borders"
+            },
+            {
+              "label": "Database (Beta)",
+              "to": "android/tools#database"
+            },
+            {
+              "label": "Sentry",
+              "to": "android/tools/sentry"
             }
           ]
         },
@@ -1034,6 +1118,10 @@
             {
               "label": "Storage",
               "to": "maui/tools/storage"
+            },
+            {
+              "label": "Database (Beta)",
+              "to": "maui/tools/database"
             },
             {
               "label": "Events",

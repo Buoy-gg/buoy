@@ -44,9 +44,19 @@ Use a debug build with the widget mounted. These measurements include debug-mode
 
 ---
 
+## Bench reports
+
+You can record a run and keep it as a report:
+
+- Start a recording in the Perf tool. Stop it, and the report is saved.
+- Saved reports stay after a restart. Open one to see its frames and marks.
+- Pick two runs to compare them.
+- Run a batch of cases from the ⚡ menu. The batch report ranks them.
+- Export the reports you pick as JSON.
+
 ## Coming Soon
 
-**Benchmarking and batch reports** — recorded, comparable runs with ranked reports, like the React Native [Bench](../../tools/perf-monitor) tool — plus **Dart Top**, a "what's eating the thread" profiler. [Vote on the roadmap](https://buoy.gg/roadmap).
+**Dart Top**, a "what's eating the thread" profiler. [Vote on the roadmap](https://buoy.gg/roadmap).
 
 ---
 

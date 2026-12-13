@@ -7,7 +7,7 @@ description: See and edit a three.js scene.
 
 See the tree of objects in your 3D app. Pick a node to draw a box around it. Hide it, move it, turn it, or change its size. You can change a mesh's color too.
 
-::three-demo
+<!-- ::three-demo -->
 
 ## Set it up
 
@@ -30,7 +30,7 @@ const stop = registerThree({ renderer, scene, camera, loadingManager });
 
 Call `stop()` on hot reload too. Each renderer has its own group. In R3F, call this in an effect with `useThree()`. Pass `gl` as `renderer`. Return `stop` from the effect.
 
-The early boot hook can find scenes and renderers. It cannot tell which ones belong together. Use `registerThree` to link them. Load `@buoy-gg/core/web/register` before three.js, as shown in the [web guide](../web/three.md).
+The early boot hook can find scenes and renderers. It cannot tell which ones belong together. Use `registerThree` to link them. Load `@buoy-gg/core/web/register` before three.js, as shown in the [web guide](../web/three).
 
 ## Counts and loads
 

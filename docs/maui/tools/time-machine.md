@@ -113,6 +113,60 @@ builder.UseBuoyTimeMachine(options =>
     options.Reload = () => RestartMyAppAsync());
 ```
 
+## Test old data
+
+Did a new build break data from an old one?
+The old-data test can show you what changed.
+
+1. Run the old build and capture a restore point.
+2. Run the new build. Tap that point to open it.
+3. Under **Restore**, tap **Test old data**.
+4. Buoy asks **Test old data?** Tap **Load & reload**.
+
+This replaces your app's data with the point, like Restore.
+Only Storage loads from the point.
+Items you unchecked are left out of the test.
+
+Then the app reloads, and your new code runs.
+Buoy waits up to 15 seconds for the data to stop changing.
+
+A card at the top of the list shows the result.
+Each store gets a line of counts, like "1 added, 2 changed".
+Below that it lists up to 4 key names.
+The card never shows the value of a key.
+Tap the **x** on the card to close it.
+
+Other stores show how they rebuilt from the old Storage.
+
+The test needs Storage on in the list of sources.
+The point must have saved Storage too.
+If one is missing, the card says why.
+
+Some builds can't reload on their own.
+Then the card asks you to reload by hand.
+Do it within 2 minutes to finish the test.
+
+The full report stays in memory only.
+Buoy saves a copy that has no values.
+After a restart, that copy shows one more time.
+
+### Desktop and the MCP
+
+Desktop and the MCP run the test with three actions.
+
+- `migrationTest` starts it. Pass the point's `id`.
+  You can also pass `settleMs`, `maxWaitMs`, `excludeKeys` and `restoreRoute`.
+  It replies with the restore outcome and a `bootedAt` time.
+- `migrationResult` gives the state and the report.
+  Ask again until it sends a new `bootedAt`.
+  Pass `waitMs` to wait for a check still running.
+- `migrationDismiss` closes the card.
+
+This report can hold values.
+Some keys have names like "token" or "password."
+Buoy hides the values of those keys.
+It also hides any value that looks like a token.
+
 ## Save your own data
 
 Data that only lives in memory needs its own source.

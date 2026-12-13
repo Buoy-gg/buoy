@@ -71,7 +71,7 @@ Each person signs in with Buoy in your app. They scan the QR code or type the co
 | --- | ---: | ---: |
 | Pro | 2,300 | 500 |
 | Business | 4,600 per seat, shared by the team | 1,000 per seat |
-| Trial | 1,000, once | 250 |
+| Trial | 1,000, once | 200 |
 
 Most asks use about 5 credits. A long, many-step ask uses more. One ask never uses more than 100. Credits reset each Monday at 00:00 UTC. Unused credits don't carry over.
 

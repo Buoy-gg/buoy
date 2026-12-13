@@ -78,6 +78,23 @@ For every request:
 
 ---
 
+## GraphQL Errors
+
+A GraphQL server often says 200 when the query failed. The errors sit in the reply body. Buoy reads the body and marks the row.
+
+- A red **GQL ERR** tag means the reply had errors and no data.
+- An amber **PARTIAL** tag means some data came back too.
+- The status still shows the real code, like `200`.
+- These rows count as errors. They show in the Errors filter and not in Success.
+- Open the row to see each error. You get the message, the path and the code.
+- A batch shows which call failed, like `op 2 GetUser`.
+
+Buoy only looks when the call looks like GraphQL. That means a `query` in the body, a saved query hash, `graphql` in the path, or the `X-Request-Client: graphql` tag. A REST reply with its own `errors` list is left alone. Buoy skips a body that was cut short.
+
+Desktop and the MCP get the count of errors in each row. They also see if some data came back. The error words go out only with the body.
+
+---
+
 ## Stepping Between Requests
 
 Open a request and the detail view gets a **Previous / Next** footer, so comparing two calls no longer means going back to the list and finding your place again.
@@ -112,9 +129,25 @@ Rules can also be driven from Buoy Desktop and from the `network_override` MCP t
 
 ---
 
+## Calls Buoy can't see
+
+Some web calls skip Buoy. Calls from `cupertino_http`, `cronet_http` or another isolate are like that. You can tell Buoy about them:
+
+```dart
+final call = trackNetworkCall(method: 'GET', url: url, client: 'cronet');
+try {
+  final res = await cronetClient.get(Uri.parse(url));
+  call.complete(status: res.statusCode, headers: res.headers, body: res.body);
+} catch (e) {
+  call.fail(e);
+}
+```
+
+The call shows up in the list like the rest. Set `client: 'graphql'` to get GraphQL names and errors too.
+
 ## Known Gaps
 
-Documented and on the roadmap: `cupertino_http` / `cronet_http` native clients, gRPC (raw sockets), secondary isolates, and Flutter web.
+Documented and on the roadmap: catching `cupertino_http` / `cronet_http` calls without `trackNetworkCall`, gRPC (raw sockets), secondary isolates, and Flutter web.
 
 ---
 

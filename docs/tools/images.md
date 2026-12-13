@@ -56,7 +56,7 @@ export default function App() {
 - **Diagnose failures** — instrumented `onError` events are captured with the error message; on iOS, RN core also gives you the HTTP status code and response headers.
 - **Act on any image** — hard reload (bypass caches + refetch), retry, or flash a red border on the on-screen image to locate it visually.
 - **Simulate the bad day** — force an error, an endless loading state, or a blank on any mounted image; swap its source URL in place; or flip app-wide modes: **Offline** (network images fail, bundled assets still load), **Cold** (every load bypasses caches like first launch), and Chrome-style **blank images**. Mass actions apply any of these to everything on screen at once.
-- **Prove the savings** — re-encode an oversized source at its displayed size as WebP *on the device*, get the real byte savings, and preview the optimized file in place before you touch your CDN.
+- **Prove the savings** — re-encode an oversized source at its displayed size as WebP *on the device*, get the real byte savings, and preview the optimized file in place before you touch your CDN. This needs `expo-image-manipulator` in your app.
 - **Clear caches** — expo-image memory and disk caches, one tap from the detail view.
 
 ## How it works
@@ -102,5 +102,3 @@ Browser capture observes DOM images and supports shared overrides and size analy
 ## Native iOS (Swift)
 
 Images is also part of [Buoy for Swift](../swift/overview) for SwiftUI and UIKit apps. Setup and what the Swift version covers are in the [Swift tools guide](../swift/tools#images).
-
-Buoy keeps its own images and tool previews out of this view.

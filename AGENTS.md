@@ -6,7 +6,7 @@ Buoy provides in-app tools for React Native and Expo. Use the complete [installa
 
 - Install core and the selected tool packages in the app workspace with its existing package manager. Check compatible versions and peer dependencies.
 - A Free or Pro account key is required. Use `npx --package=@buoy-gg/core buoy login` when sign-in is authorized, or reuse the app's configuration. Do not print keys.
-- Expo uses `Buoy.init({ licenseKey: process.env.EXPO_PUBLIC_BUOY_KEY })`. React Native CLI needs its own environment loader; writing `.env.local` alone does not configure the app.
+- Expo dev builds read `EXPO_PUBLIC_BUOY_KEY` by themselves. Test and store builds pass it with `Buoy.init({ licenseKey: process.env.EXPO_PUBLIC_BUOY_KEY })`. React Native CLI needs its own environment loader; writing `.env.local` alone does not configure the app.
 - Mount `FloatingDevTools` inside the existing providers. Register stores, atoms, storage backends, or tool callbacks as required. Avoid creating duplicate providers or stores for inspection.
 - Start with development-only access. Preserve existing authorized behavior; do not add production visibility or release sync without the user's authorization. Some tools remain development-only regardless of plan.
 

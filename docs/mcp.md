@@ -7,7 +7,7 @@ description: "Let AI agents like Claude Code and Cursor read your React Native o
 
 Drive your Buoy dev tools from an AI coding assistant. The Buoy MCP server lets Claude Code, Cursor, and other MCP clients read your app's live runtime — network requests, storage, routes, console, and framework state — and take actions against your running app.
 
-Works with **React Native and Flutter** on the same broker. Some capabilities below are React Native–only today (called out inline).
+Works with React Native, web, Flutter, Swift, Android and .NET MAUI apps on the same broker. Some features below work only in React Native. Each one says so.
 
 Want your AI to use websites in Chrome instead? That's [Buoy Web](./buoy-web). It comes in the same package. Set it up with `npx -y @buoy-gg/mcp@latest init --web`. It's free and needs no account.
 
@@ -17,7 +17,7 @@ Want your AI to use websites in Chrome instead? That's [Buoy Web](./buoy-web). I
 
 - **A Buoy account**, signed in on the app and on this computer. `buoy login` does both. Free works. Pro unlocks every tool (see [Free and Pro](#free-and-pro)). Device discovery is still subject to broker admission.
 - **Node.js 18+** on the machine running your editor.
-- **A running app** with Buoy devtools open on a device or simulator (React Native or Flutter).
+- **A running app** with Buoy devtools open on a device, simulator or browser. It can be React Native, web, Flutter, Swift, Android or MAUI.
 - **macOS + Xcode, or adb** — only for tools that work the simulator or phone from your computer: screenshots, real touches and app control. iOS needs Xcode. Android needs adb. Camera and TV input have their own needs; check their tool pages.
 
 ## Free and Pro
@@ -26,9 +26,10 @@ A free account gets the basic MCP. Your AI can use the app the way a person does
 
 - Read the screen: `describe_screen`, `native_inspect`
 - Tap, swipe and type: `tap_element`, `native_tap`, `native_swipe`, `native_type`, `native_pinch`
-- Run steps in a row: `run_flow`
+- Run steps in a row: `run_flow`. Turn saved steps into a Maestro test: `export_flow`
 - Take pictures and videos: `screenshot_component`, `screen_recording`
 - Work the device: `device_control`, `reload_app`, `navigate`, `get_routes`
+- Read a whole test phone: `phone_driver` (see [Phone Control](./tools/phone-control))
 - Read logs: `get_console`
 - See web calls: `get_network_requests` (the list, not the bodies)
 - Get a quick summary: `get_triage` (storage key names, not values)
@@ -39,6 +40,8 @@ Free also gets [Buoy Optimize](./optimize), with no cap on speed tests or sims. 
 - Speed tests: `run_benchmark_batch`, `get_batch_report`, `compare_reports`, `get_benchmark_settings` and the other Bench tools
 - Web speed tests: `run_web_benchmark`, `find_web_ceiling`, `screenshot_web_variants`
 - The [Sim Farm](./tools/sim-farm): every `sim_farm_*` tool
+- The [Chrome Farm](./tools/chrome-farm): every `chrome_farm_*` tool
+- [Buoy Lighthouse](./tools/lighthouse): every `lighthouse_*` tool
 - JS thread totals: `get_js_thread_top` gives busy % and freezes
 
 Free results have fps, CPU, memory, jank, frame gaps, time totals and render totals. They leave out the names: which components re-render and why, which scripts ran in slow frames, and which code used the JS thread. A free result ends with a short note that says what Pro would show for that run.
@@ -89,13 +92,15 @@ The generated npx entry launches `@buoy-gg/mcp@latest` and may need registry acc
 
 ### Corporate / private npm registries
 
-If your machine's `.npmrc` points npm at a private registry that isn't reachable (common on work laptops, e.g. off-VPN), `npx @latest` would hang trying to download the package on every editor launch. `init` probes that registry first and, when it's unreachable, automatically installs a **pinned local copy** from public npm and writes a `node <path>` config instead . Package download is removed from the local server launch path; account and broker connections can still use the network. You can also force the behavior:
+If your machine's `.npmrc` points npm at a private registry that isn't reachable (common on work laptops, e.g. off-VPN), `npx @latest` would hang trying to download the package on every editor launch. `init` probes that registry first and, when it's unreachable, automatically installs a **pinned local copy** from public npm and writes a `node <path>` config instead. Package download is removed from the local server launch path; account and broker connections can still use the network. You can also force the behavior:
 
 ```bash
 npx -y @buoy-gg/mcp@latest init --local             # install a pinned local server
 npx -y @buoy-gg/mcp@latest init --npx               # launch through npx @latest
 npx -y @buoy-gg/mcp@latest init --registry <url>    # registry the local install pulls from
 ```
+
+`--registry` does not turn on local mode by itself. It is only used when `init` makes a local copy. Add `--local` to be sure that happens.
 
 To update the local server, run `npx -y @buoy-gg/mcp@latest init --local`.
 
@@ -147,13 +152,15 @@ Ask your assistant to start with `list_devices` to see connected devices and the
 - **Physical iPhones** — on Xcode 26 or newer, screenshots, recording, quit, launch, open a link and reinstall also work on a plugged-in, unlocked iPhone running a development build. So do real taps, typing, swipes and pinches. Tapping by native `label` needs a simulator or the phone driver.
 - **See what's under a finger** — `native_inspect` lists every native element on screen. That includes native tab bars, alerts and system sheets that `describe_screen` can't see. Give it `x` and `y` to see what a tap there would hit. You see the native view and your app's React view. It also says if a Buoy panel is in the way. It works on the iOS Simulator and Android. On a physical iPhone, it lists the whole screen when the phone driver is on (see [Phone Control](./tools/phone-control)). Without it, you see only your app's side.
 - **Pinch and turn** — `native_pinch` uses two real fingers. Use it to zoom a map or photo in or out, or to turn it. After a map pinch, Buoy asks the map how far it turned and zoomed. For other views, it says how much changed and shows it. It works on the iOS Simulator and a physical iPhone. Android can't send two fingers yet.
-- **Long press, drag, rotate, shake and paste** — `native_tap` takes `holdMs` for a long press. `native_swipe` takes `drag`, or `untilEnd` to scroll to the end of a list and name its last row. With no app to ask, Buoy compares pictures of the screen to see when it stops. `device_control` rotates the device, shakes it (iOS Simulator and Android emulator), puts text on the clipboard so you can paste it for real, and passes or fails Face ID, Touch ID or a fingerprint.
+- **Long press, drag, rotate, shake and paste** — `native_tap` takes `holdMs` for a long press. `native_swipe` takes `drag`, or `untilEnd` to scroll to the end of a list and name its last row. With no app to ask, Buoy compares pictures of the screen to see when it stops. `device_control` rotates the device, shakes it (iOS Simulator and Android emulator), puts text on the clipboard so you can paste it for real, and passes or fails Face ID, Touch ID or a fingerprint. It can also change how the device looks, like dark mode or big text. `reset_poses` puts those settings back. `add_media` adds test photos. See [Phone Control](./tools/phone-control).
 - **The whole phone** — Buoy can drive more than your app. It can tap Apple's pop-ups, open Settings, unlock the phone and use other apps. It works on a physical iPhone and an Android phone, even with no Buoy app on it. Pair the phone once with `npx @buoy-gg/mcp phone-pair <udid or serial>`. Then `list_devices` shows it as `phone:<id>`. On an iPhone, `phone_driver` lets Buoy read every button on the screen. `device_control` can press `home` and `lock`, and `unlock` types a saved passcode. Buoy won't tap pay, buy or subscribe. Outside your app, it also won't tap send, delete, erase, reset or call. See [Phone Control](./tools/phone-control) for each step.
-- **Type passwords without showing them** — write `{{secret:NAME}}` in text you type. Buoy types the value of `BUOY_SECRET_NAME` from the MCP server's environment (set it in your editor's MCP config; at least 6 characters). Buoy hides the value in what it sends back, blacks out any field that shows it in pictures, and keeps it out of saved recordings. Typing a secret waits until no recording is running, because a video can't hide it. Buoy Web's `type` tool works the same way (see [Buoy Web](./buoy-web#test-passwords)).
+- **Expo SecureStore values** — AI tools see each key name and if it is set. They never see the value. A person still sees values in the app and in Buoy Desktop, like before. Screenshots and recordings can show a value on the screen.
+- **Type passwords without showing them** — write `{{secret:NAME}}` in text you type. Buoy types the value of `BUOY_SECRET_NAME` from the MCP server's environment (set it in your editor's MCP config; at least 6 characters). Buoy hides the value in what it sends back, blacks out any field that shows it in pictures, and keeps it out of saved recordings. Typing a secret waits until no recording is running, because a video can't hide it. A saved flow's name can't hold one. Buoy Web's `type` tool works the same way (see [Buoy Web](./buoy-web#test-passwords)).
 - **Find a component's code** *(React Native)* — `get_component_source` shows where a component on screen is used and where its own code starts, with its parent components. It needs a dev build and `@buoy-gg/highlight-updates`.
-- **Run flows in CI** — `npx @buoy-gg/mcp flow run` replays every saved flow in `.buoy/flows` (or the ones you name) against a running app and exits with code 1 when one fails. Snapshot steps fail it too. Add `--update-snapshots` to accept new screens.
-- **Record the screen** — `screen_recording` with `start`, then `stop`. You get an MP4 and a viewer page in `.buoy/recordings`. The viewer plays the video next to what the app did at each moment: web calls, query fetches, screen changes, store writes and console errors. Click an event to jump the video there. Each real touch shows as a dot on the video. With ffmpeg, you also get a copy of the MP4 with the dots drawn in. Share that one where the viewer page can't go. Pass `steps` with `start` to record a set of taps in one call: Buoy records, runs them, then stops and saves. It works on the iOS Simulator and Android, for up to 3 minutes. Recordings are kept out of git, and secrets in logs are hidden.
-- **Quit, open and reinstall the app** *(iOS Simulator / Android)* — `lifecycle_action` can `quit` the app and `launch` it again, even while it is closed. `reinstall` puts a fresh build on with no app data, like a new user. On iOS it keeps your Buoy sign-in. `boot_simulator` starts an iOS Simulator.
+- **Run flows in CI** — `npx @buoy-gg/mcp flow run` replays every saved flow in `.buoy/flows` (or the ones you name) against a running app and exits with code 1 when one fails. Snapshot steps fail it too. Add `--update-snapshots` to accept new screens. Add `--device <id>` to pick the app. It waits up to 60 seconds for the app to show up. Change that with `--wait <seconds>`. Add `--json` for JSON output.
+- **Export a flow to Maestro** — `export_flow` writes a saved flow, or `run_flow` steps, as a Maestro flow file. It fills in your app's `appId` from the saved flow, the bug link or the connected app. Pass `appId` when it can't tell. It saves the file in `.buoy/flows/maestro`. Steps Maestro can't play, like `snapshot` or `set`, are written as comments, and the reply lists them. Steps that work a little differently, like `reload`, are listed too. Maestro does not scroll on its own. So before each tap, typing step and check, the file scrolls down, then up, to find it. A timed wait and a Gone check do not scroll. A check needs only part of the text, like `run_flow`. So it can match more than one thing, and a test ID is the safest target. A tap needs all of the text. It can also export the taps from a [bug link](./tools/bug-links). Bug links never keep typed text, so it types x's in its place. Typed text is not put in the file. Each piece becomes `${INPUT_1}`, `${INPUT_2}` and so on. A comment names the field for each one. The top of the file lists them to pass with `-e`, like `-e INPUT_1=...`. A secret typed as `{{secret:NAME}}` becomes `${NAME}`. To put the typed text in the file, pass `keepTypedText: true`. It may hold passwords, so use it only for safe text. With it, typed text with `${` in it is left out, since Maestro would run it as code. Buoy does not run the file for you. Run it with `maestro test`.
+- **Record the screen** — `screen_recording` with `start`, then `stop`. You get an MP4 and a viewer page in `.buoy/recordings`. The viewer plays the video next to what the app did at each moment: web calls, query fetches, screen changes, store writes and console errors. Click an event to jump the video there. Each real touch shows as a dot on the video. With ffmpeg, you also get a copy of the MP4 with the dots drawn in. Share that one where the viewer page can't go. Pass `steps` with `start` to record a set of taps in one call: Buoy records, runs them, then stops and saves. It works on the iOS Simulator, a real iPhone and Android, for up to 3 minutes. Recordings are kept out of git, and secrets in logs are hidden.
+- **Quit, open and reinstall the app** *(iOS Simulator / Android)* — `lifecycle_action` can `quit` the app and `launch` it again, even while it is closed. `reinstall` puts a fresh build on with no app data, like a new user. On iOS it keeps your Buoy sign-in. Its `boot_simulator` action starts an iOS Simulator.
 - **Reload the app** *(React Native)* — `reload_app` restarts the JS bundle (see below). If the app is not connected, it asks the dev server to reload it. If the app had closed, it opens it again.
 
 A good starting prompt on React Native: **"buoy optimize"** starts a guided performance pass with the bundled skill. See [Buoy Optimize](./optimize).
@@ -201,7 +208,7 @@ Requests kept from an earlier run of the app come back with ids prefixed `saved:
 
 ## Network conditions
 
-**`network_conditions`** reads or sets the condition the device applies to new requests: `normal`, `offline`, `slow` (+500 ms) or `verySlow` (+2000 ms). Offline rejects intercepted HTTP(S) calls before they are sent, so an agent can walk your app's error and retry paths without a proxy and without touching the server. Latency adds one wait before dispatch; it does not cap bandwidth or change what NetInfo reports.
+**`network_conditions`** reads or sets the speed and link state for new web calls. The speeds are `normal`, `offline`, `slow` (+500 ms), `verySlow` (+2000 ms), `slow3g`, `slow4g` and `fast4g`. `slow` and `verySlow` only add a wait. The 3G and 4G ones also cap speed. Pass `connection` to set the link state the app reads: `auto`, `real`, `offline`, `wifi`, `cellular` or `noInternet`. That needs a NetInfo or Expo Network hook. Offline stops web calls before they are sent. So your AI can walk the app's error and retry paths. It needs no proxy and never touches the server. See [Network](./tools/network) for the details.
 
 ```
 network_conditions({ action: "set", profile: "offline" })
@@ -210,7 +217,7 @@ describe_screen()                                   → the error state the app 
 network_conditions({ action: "set", profile: "normal" })
 ```
 
-The condition lives in memory on the device. It resets on a full JS reload and is never persisted, so an agent that sets one should clear it when it's done rather than leave the next session offline. Setting a condition needs a development build and an admitted Free or Pro account; a release build refuses anything except `normal`. This control is a development preview, and native transports that bypass global fetch and React Native XHR are not affected by it.
+The condition lives in memory on the device. It resets on a full JS reload and is never persisted, so an agent that sets one should clear it when it's done rather than leave the next session offline. Setting a condition needs a development build. A release build refuses anything except `normal`. Through the MCP, `network_conditions` needs Buoy Pro. This control is a development preview, and native transports that bypass global fetch and React Native XHR are not affected by it.
 
 ## Reloading the app (React Native)
 
@@ -249,7 +256,7 @@ Run `npx -y @buoy-gg/mcp@latest init` from the app project, review the configura
 
 ### Do I need Buoy Pro for the MCP server?
 
-No. A free account gets the basic MCP: reading the screen, taps, flows, screenshots, logs and the web call list. It also gets Buoy Optimize and the Sim Farm, without the names that say why. Pro adds state, storage values, request bodies, mocks and the other tools. See [Free and Pro](#free-and-pro). The MCP process and the app both need a Buoy account.
+No. A free account gets the basic MCP: reading the screen, taps, flows, screenshots, logs and the web call list. It also gets Buoy Optimize, the Sim Farm, the Chrome Farm and Buoy Lighthouse, without the names that say why. Pro adds state, storage values, request bodies, mocks and the other tools. See [Free and Pro](#free-and-pro). The MCP process and the app both need a Buoy account.
 
 ### Does the MCP server work with Flutter?
 

@@ -46,6 +46,7 @@ function App() {
           name: "Counter",
           component: CounterDebugger,
           icon: "🗑️",
+          modal: { title: "Counter" },
         },
       ]}
     />
@@ -76,6 +77,12 @@ interface InstalledApp {
   /** The React component to render */
   component: React.ComponentType<any>;
 
+  /**
+   * Shows your tool in Buoy's window. It adds a header, close and
+   * minimize. Skip it only if your tool draws its own modal.
+   */
+  modal?: { title?: string; subtitle?: string; searchable?: boolean };
+
   /** Optional description shown in settings */
   description?: string;
 
@@ -97,6 +104,7 @@ interface InstalledApp {
       id: "auth",
       name: "Auth",
       component: AuthDebugger,
+      modal: { title: "Auth" },
       icon: "🔐",
       description: "View auth state",
     },
@@ -104,6 +112,7 @@ interface InstalledApp {
       id: "feature-flags",
       name: "Feature Flags",
       component: FeatureFlagViewer,
+      modal: { title: "Feature Flags" },
       icon: "🚩",
       description: "Toggle features",
     },
@@ -111,6 +120,7 @@ interface InstalledApp {
       id: "analytics",
       name: "Analytics",
       component: AnalyticsDebugger,
+      modal: { title: "Analytics" },
       icon: "📊",
       description: "Event tracking",
     },
@@ -156,6 +166,7 @@ apps={[
     name: "Feature Flags",
     component: FeatureFlagViewer,
     icon: "🚩",
+    modal: { title: "Feature Flags" },
     sync: {
       version: 1,
       getSnapshot: () => flagStore.getState(),          // JSON-serializable, keep it small

@@ -69,7 +69,7 @@ With it on:
 
 - `native_inspect` lists all that is on the screen. That includes Apple's pop-ups, Settings, the home screen and other apps.
 - `native_tap` with a `label` can tap any of it, like **Allow** on a pop-up.
-- `open_app` opens an app by its `bundleId`. Settings is `com.apple.Preferences`.
+- `phone_driver` with `action: "open_app"` opens an app by its `bundleId`. Settings is `com.apple.Preferences`.
 
 The first start builds the helper. That takes 1 to 2 minutes. Later starts take about 5 to 10 seconds. It even starts on the lock screen.
 
@@ -105,6 +105,42 @@ To keep a phone going while you're away:
 
 - **iPhone:** set Auto-Lock to Never, and keep it on a charger.
 - **Android:** `device_control` with `stay_awake` keeps the screen on while the phone charges. A cable, a wall plug or a charging pad all work. On battery, the screen can still sleep. Pass `on: false` to undo it.
+
+## Poses: change how the phone looks
+
+`device_control` with `action: "pose"` changes how the phone looks to your app. You can test dark mode or big text, and you don't have to open Settings.
+
+Pass one or more of these:
+
+| Pose | What it does | iOS Simulator | iPhone | Android |
+|---|---|---|---|---|
+| `appearance` | `light` or `dark` mode | Yes | Yes | Yes |
+| `textSize` | Text size, like `extra-large` | Yes | Yes | Yes, up to `accessibility-large` |
+| `contrast` | `high` or `normal` contrast | Yes | No | Yes, as high contrast text |
+| `rtl` | `true` lays the app out right to left | No | No | Yes |
+| `reduceMotion` | `true` turns on Reduce Motion | Yes | Yes | Yes, it turns animations off |
+
+Each reply shows the old value and the new one, like `appearance: light → dark`.
+
+Buoy saves the old value first. Then `action: "reset_poses"` puts back all it changed on that phone. Buoy keeps that list until the MCP stops, so reset before you stop it.
+
+If Buoy can't read a value, it won't change it. That way it can always put it back. If the phone drops off in the middle of a change, Buoy keeps the old value. Then `reset_poses` can try again. A pose that can't work on a phone says "not supported here".
+
+A few notes:
+
+- `textSize` uses the iOS names. `default` is the iOS size `large`. On Android, Buoy uses the font size that matches. The three biggest iOS sizes are too big for Android.
+- On a real iPhone, the phone must be unlocked. If Xcode is too old, Buoy says so.
+- After `rtl`, restart your app. Then it lays out right to left.
+
+## Test photos
+
+`device_control` with `action: "add_media"` puts photos and videos in the phone's library. Pass their paths in `files`.
+
+This fills the library. It does not open the photo picker or tap in it.
+
+- **iOS Simulator:** Buoy uses `simctl addmedia`. It takes `.vcf` contacts too. The photos stay after `reset_poses`.
+- **Android:** Buoy copies the files to `/sdcard/Pictures/Buoy`. Each copy gets a new name that starts with `buoy-`, so it never takes the place of a photo already there. Then Buoy tells the phone to look for new photos. `reset_poses` takes away only the files Buoy added.
+- **Real iPhone:** not supported.
 
 ## Flows and videos
 

@@ -47,26 +47,30 @@ export function DevTools() {
 Every state update is captured with rich metadata:
 
 - **Store Name** — Which store changed, color-coded for quick identification
-- **Category Badge** — `setState`, `replace`, `persist`, or `initial` — instant recognition of update type
+- **Category Badge** — SET, REPLACE or HYDRATE. HYDRATE marks a saved value coming back from disk.
 - **Changed Keys** — Top-level keys that changed in this update
 - **Diff Summary** — Quick overview of additions, removals, and modifications
-- **Timestamp** — When the change occurred with relative time
+- **Timestamp** — When the change happened
 - **Duration** — How long the update took (middleware mode only, flags >16ms)
+
+Free shows the 25 newest changes. Your search and filters run first.
 
 ---
 
 ## Detail View
 
-Tap any state change to see three detailed tabs:
+Tap any state change to see three tabs:
+
+### Change Tab
+See the store, the time, the keys that changed and the value passed to `set`. The Jump, Reset Store and Copy State buttons are here too.
 
 ### State Tab
-Explore the full state tree after this change with a collapsible JSON viewer. Navigate deeply nested state with ease.
+Look through the full state after this change. Each part of the tree opens and closes.
 
 ### Diff Tab
-Side-by-side comparison showing exactly what changed — additions (green), removals (red), and modifications (yellow) clearly highlighted. Choose between tree view or split view.
+See what changed, side by side. Added keys are green, removed keys are red and changed keys are yellow. Pick the tree view or the split view.
 
-### Store Tab
-Browse the complete current state of the store, including all keys and their current values.
+To see a store's current state, open its card on the Stores tab.
 
 ---
 
@@ -144,7 +148,8 @@ A store behind zustand's `persist` middleware changes on its own at startup,
 when its value comes back off disk. Buoy labels that update **HYDRATE** rather
 than drawing it as an ordinary `setState` — so the one change none of your code
 made is the one you can pick out of the log, and every later write to the same
-store is still marked **PERSISTED**.
+store is still marked **PERSISTED**. Only stores passed through `zustandStores`
+get the HYDRATE label. A store with only the `buoyDevTools` middleware does not.
 
 ### Store Color Coding
 Each store gets a consistent color across the UI for easy visual tracking when monitoring multiple stores.
@@ -164,7 +169,9 @@ Pause state capture when you need to focus, resume when ready.
 
 **Stores are not auto-discovered.** A Zustand store is a plain function with no registry to enumerate, so Buoy cannot find yours the way it finds a Redux store. Pass them to `FloatingDevTools` via `zustandStores`, or wrap a store with the `buoyDevTools` middleware. If nothing is registered, the tool says so rather than showing an empty list.
 
-**Action names and timing need the middleware.** The `zustandStores` route watches state and can tell you *what* changed. `buoyDevTools` sits inside the setter, so it also knows *which call* changed it. Without it you get the diff, not the label.
+**The value passed to `set` and timing need the middleware.** The `zustandStores` route watches state, so it can tell you *what* changed. `buoyDevTools` sits inside the setter, so it also records the value passed to `set` and how long the update took. Neither one records action names.
+
+**A store can use both.** Say a store has `buoyDevTools` and is also in `zustandStores`. Buoy logs each change just once. It shows the store under the middleware's `name`. Calls to `useStore.setState` from outside the store still show up too.
 
 ## What's Next
 

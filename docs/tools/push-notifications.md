@@ -9,7 +9,7 @@ Send APNs payloads to an installed iOS simulator app from Buoy Desktop. Inspect 
 
 The sender works without a connected Buoy app or an APNs token. Inspection requires an app integration. A successful simulator send confirms injection; the event list shows which app callbacks actually ran.
 
-::notifications-demo
+<!-- ::notifications-demo -->
 
 ## Install capture
 
@@ -204,6 +204,13 @@ This version has no direct APNs, FCM or Expo Push Service sender, Firebase/Notif
 Capture is disabled by default in release builds. Internal release tests can explicitly set `enableInRelease: true` in capture setup. Desktop sync retains its separate `externalSync.enableInRelease` and Pro requirements. Keep these options confined to the builds where notification inspection is intended.
 
 See [Expo notification setup](https://docs.expo.dev/push-notifications/push-notifications-setup/) and [Expo Notifications](https://docs.expo.dev/versions/v56.0.0/sdk/notifications/) for native configuration and platform limits.
+
+## Capacitor apps
+
+Capacitor apps need no setup code.
+In a debug build, capture starts when the package loads.
+Buoy saves the events your own push and local listeners get.
+See the [Capacitor guide](../capacitor#phone-plugin-tools).
 
 ## Native iOS (Swift)
 

@@ -11,9 +11,11 @@ Network and Console start with `Buoy.start`. The other tools need a line of conf
 
 Network capture uses URLProtocol registration and hooks for the default and ephemeral URLSession configurations. Install it before creating sessions or configurations that should be inspected. Libraries built on those configurations are captured too; check the client your app actually uses.
 
-WebSocket tasks are excluded. Do not assume coverage for background sessions, WebKit networking or other native transports. Body and history limits can affect the data available in a request's detail view or a remote snapshot.
+WebSocket tasks are excluded. Network's Sockets screen shows `URLSessionWebSocketTask` sockets instead. Do not assume coverage for background sessions, WebKit networking or other native transports. Body and history limits can affect the data available in a request's detail view or a remote snapshot.
 
 Response overrides can change app behavior. Test with a disposable request, check the matching rule, and turn the override off when you finish. A captured request does not by itself prove the backend received it.
+
+Network reads GraphQL replies too. A GraphQL server often says 200 when a query failed. The failure is in an `errors` list in the reply. Buoy reads that list. The row gets a red GQL ERR tag. If some data came back too, the tag says PARTIAL and turns orange. These rows count as errors. They show in the Errors filter and the error count. Tap a row to see each error with its path and code. For a batch, it says which call failed. Buoy only looks when the call looks like GraphQL. A plain JSON reply with its own `errors` list stays normal. Buoy skips a reply that was cut for size. Desktop and the MCP get the count of errors in each row. They also see if some data came back. The error words go out only with the body.
 
 Network throttling offers No throttling, Slow (+500 ms), Very slow (+2000 ms) and Offline. Open it from Network's menu. The floating controls stay active when Network is minimized or capture is paused; Close turns throttling off. Profiles reset when the app restarts. Slow profiles delay dispatch without limiting bandwidth, and Offline takes priority over response overrides. Overrides and throttling stay inactive until account access is established.
 
@@ -104,11 +106,27 @@ Time Machine captures UserDefaults and registered MMKV instances and keeps their
 
 Register additional state with `BuoyTimeMachine.registerProvider(BuoySnapshotProvider(...))`. A provider returns keyed `BuoySnapshotItem` values and implements `restoreItem`; a nil payload removes the item. Payloads must be JSON compatible.
 
+An MMKV instance ID can have a `/` in it. Each item still gets its own name. So instance `a` key `b/c` and instance `a/b` key `c` stay apart. Points saved by older builds still open and restore. Keys you chose to skip stay skipped.
+
+**Test old data** checks what your app does to old data when it starts. Open a restore point and tap it. Buoy loads that point's storage, like Restore does. Then the app reloads. Set a reload hook, or reload the app by hand within 2 minutes. Buoy waits until the data stops changing. Then a card lists each key your app added, removed or changed. The card shows key names only, never values. The MCP and Ask Buoy can run this test too. They use `migrationTest`, `migrationResult` and `migrationDismiss`. They also get each old and new value. Buoy hides a value if its name or text looks secret. Keychain values stay hidden. A very big value shows a short note. After a restart, they get key names only.
+
 Time Machine can save the Keychain keys you set up in Storage. It skips keys that need a face or fingerprint check. For reload restores, fresh-install baselines and wipe-all, set a reload hook with `BuoyTimeMachine.setReloadHandler(...)`.
+
+## Lifecycle
+
+Lifecycle can list the links that come into your app. Pass each link to Buoy in `onOpenURL`:
+
+```swift
+.onOpenURL { BuoyLifecycle.receiveDeepLink($0) }
+```
+
+Buoy adds the link to the list. Then it sends the link on to your `deepLink` hook. You see the list under **Links that came in**. Each row says if the link opened the app or came while it was open. It shows how Buoy read the link and which screen came next. Buoy waits 3 seconds for a new screen. For a link that opened the app, it waits 10 seconds from the start. The first link in the first 5 seconds counts as the one that opened the app. Pass `cold:` to say for sure.
+
+Buoy never shows what is in a link. Each value turns into `…`. So `myapp://reset/Xk9f?code=abc` shows as `myapp://reset/…?code=…`. Plain words like `orders` stay. Turn on Routes to match links to your screens. Desktop and the MCP get the list too. They see the same hidden shapes.
 
 ## Events
 
-Events combines captured Network, UserDefaults and MMKV, and Routes activity in one timeline, with source filters, search, pause, clear, copy and JSON detail. Exports support JSON, Markdown, plain text and Mermaid. Highlight's draws show up as a Render source. It starts off, like React Native. React store events are not there.
+Events combines captured Network, UserDefaults and MMKV, and Routes activity in one timeline, with source filters, search, pause, clear, copy and JSON detail. Exports support JSON, Markdown, plain text and Mermaid. Highlight's draws show up as a Render source. It starts off, like React Native. Turn on Sockets. Then you see a socket open, close or fail. You also see each test message Buoy sent in. You never see what a message says. React store events are not there.
 
 ## Assets
 
@@ -149,6 +167,92 @@ Buoy.start(config, askBuoy: AskBuoyConfig(
 ```
 
 A config with no `endpoint` also runs on Buoy's AI. Buoy drops `apiKey`, `headers`, `requestOverrides` and `anthropicVersion` from it first. Older code that passes `hostedAskBuoy()` still works.
+
+The AI gets the full tool list by default, like in React Native. You can send a short list instead. Set `toolLayout` to two-level:
+
+```swift
+Buoy.start(config, askBuoy: hostedAskBuoy(.init(toolLayout: ProviderToolLayout(layout: "two-level"))))
+```
+
+`AskBuoyConfig` takes `toolLayout` too. Network, storage and console stay in full. The AI finds the rest with `buoy_list_tools`, `buoy_describe_tool` and `buoy_call_tool`.
+
+## Database
+
+Database is in Beta. It lets you look at the SQLite files in your app. You can see each table, page through its rows, and run one SQL query. Buoy only reads. It can't change your data. It needs Buoy Pro and a dev build. In a release build it reads nothing.
+
+Tell Buoy where the file is. Give it a name and a file URL or a path:
+
+```swift
+#if DEBUG
+try BuoyDatabase.registerDatabase("main", url: storeURL)
+try BuoyDatabase.registerDatabase("cache", path: "/path/to/cache.sqlite")
+#endif
+```
+
+For Core Data, pass the store URL. You can get it from your container:
+
+```swift
+let storeURL = container.persistentStoreDescriptions.first?.url
+```
+
+For GRDB, pass the path of your queue or pool: `dbQueue.path`.
+
+`registerDatabase` gives back something you can call. Save it as `remove`. Then call `remove()` to take the file out of Buoy. You can also call `BuoyDatabase.unregisterDatabase("main")`. If you add a name twice, the new path wins.
+
+Open DATABASE in the Buoy menu. Pick a file if you have more than one. Tap a table to see its rows. Tap a column name to sort by it. Use Back and Next to move 50 rows at a time. Tap SQL to type a query and tap Run.
+
+Buoy opens its own link to the file. It does not touch your app's link. That link is read only, and SQLite also turns down writes on it. So you can't hurt your data from here.
+
+Some cells look like a password, a token or a key. Buoy hides those. Tap Show hidden to see them on the phone. Desktop, the MCP and Ask Buoy never see them.
+
+Limits:
+
+- The file must be on disk. An in-memory database won't work.
+- A query can be one SELECT, WITH, VALUES, EXPLAIN or a PRAGMA that only reads. It can be up to 20,000 characters long.
+- A query shows 100 rows at first, and at most 500.
+- A query that runs for more than 10 seconds is stopped.
+- A text cell shows its first 1,000 characters. A blob shows only its size.
+- A view's row count stops at 10,000.
+- There is no Desktop panel yet. The MCP and Ask Buoy can read it.
+
+## Sentry
+
+Sentry shows what your app sends to Sentry. Each batch Sentry sends is called an envelope. Buoy counts the envelopes, the events and the lost events. It shows one row for each envelope.
+
+`BuoySentry` comes inside Buoy. It is in Buoy-Swift 0.1.18 and later. You don't add a new package. Just use `import Buoy`. The tool stays hidden until you call `BuoySentry.register()`. Buoy does not pull in the Sentry SDK.
+
+Set it up where you start Sentry:
+
+```swift
+import Buoy
+
+SentrySDK.start { options in
+    options.dsn = "…"
+    options.beforeSend = BuoySentry.beforeSend { event in event }
+    options.urlSession = BuoySentry.urlSession()
+}
+BuoySentry.register()
+```
+
+`beforeSend` wraps your own hook. It gives back just what yours gives back. If yours gives back `nil`, Buoy counts a lost event. Buoy does not read that event. It keeps only the reason and a count.
+
+`urlSession()` lets Buoy read each envelope as it goes out. Then it sends the envelope on as it was. To keep your own session setup, pass it to `urlSession(configuration:)`. `tap(_:)` adds the reader to a setup you already have.
+
+Does your Sentry SDK have no `urlSession` option? Or do you get the bytes some other way? Pass them to `BuoySentry.record(envelope:)`. Zipped bytes work too.
+
+`BuoySentry.register()` adds SENTRY to the Buoy menu. It also lets Desktop and the MCP see the data. Call it once at launch.
+
+The panel shows how many envelopes, events and lost events there are. Below that is one row per envelope, newest first. Tap Clear to empty the list.
+
+Buoy hides secrets in the copy it keeps. A value under a key like `password`, `apiKey` or `Authorization` shows as `[hidden by Buoy]`. So does a login token. The short line for each item is hidden the same way. Long text is cut short. Buoy keeps the last 500 envelopes and the last 300 lost events. It saves none of them when the app closes.
+
+Desktop and the MCP get the same data as on React Native. Use `get_sentry_envelopes`, `get_sentry_cost` and `get_sentry_drops`. `sentry_action` clears the envelopes and the lost events. `status` says `searching` until you add a hook or something comes in. Then it says `attached`. `origin` is always `native`.
+
+Limits:
+
+- You add the hooks yourself.
+- The panel on the phone is small. It has no Cost, Dropped or Setup tabs. Desktop and the MCP show the cost and the lost events.
+- There is no setup check and no scan for private data yet.
 
 ## MCP
 

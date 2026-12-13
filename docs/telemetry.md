@@ -11,7 +11,7 @@ Buoy's install ping is separate from account validation and the connections you 
 
 Each Buoy SDK has a `telemetry` switch. Set it to false.
 
-React Native, web, Angular and Capacitor:
+React Native, TV, web, Angular, Solid, Vue and Capacitor:
 
 ```ts
 import { Buoy } from '@buoy-gg/core';
@@ -40,6 +40,12 @@ config.telemetry = false
 Buoy.start(config)
 ```
 
+Android:
+
+```kotlin
+Buoy.start(this, BuoyConfig(telemetry = false))
+```
+
 .NET MAUI:
 
 ```csharp
@@ -57,15 +63,15 @@ Turning it off stops this ping. It also stops the ping from saving its state. It
 
 ## What it sends
 
-The SDKs send five fields. Desktop and Buoy Web send `surface` too. Buoy Web sends no `framework`.
+The SDKs send five fields. Desktop and Buoy Web send `surface` too. They send no `framework`.
 
 | Field | Example | Meaning |
 | --- | --- | --- |
 | `installId` | `9f3c1d7a-…` | A random id saved on this machine |
 | `version` | `7.0.22` | The Buoy version you have |
 | `platform` | `ios` | The OS, like `ios`, `android` or `web` |
-| `tier` | `free` | `free` or `pro` once your account is checked. `locked` if no account is checked yet |
-| `framework` | `flutter` | The kind of app: `react-native`, `tv`, `web`, `angular`, `solid`, `capacitor`, `flutter`, `swift` or `maui` |
+| `tier` | `free` | `free` or `pro` once your account is checked. `locked` if no account is checked yet. Buoy Web always sends `locked` |
+| `framework` | `flutter` | The kind of app: `react-native`, `tv`, `web`, `angular`, `solid`, `vue`, `nuxt`, `capacitor`, `flutter`, `swift`, `kotlin` or `maui` |
 | `surface` | `desktop` | Sent only by Desktop (`desktop`) and Buoy Web (`web-mcp`). It says which app sent the ping |
 
 The id is made at random. It does not come from your machine or your account. It is saved with the ping's state. A reinstall may not clear it.
@@ -74,7 +80,7 @@ The id is made at random. It does not come from your machine or your account. It
 
 The ping payload does not include tool events, console messages, storage values, screenshots, email, account keys, app names, bundle IDs, repository names, or environment values.
 
-This payload restriction does not apply to other features. Account validation sends the information needed to validate access. Desktop and MCP exchange tool data over their configured connection. Ask Buoy sends conversation context and tool results to your configured model endpoint. Read each feature's setup and data guidance before enabling it.
+This payload restriction does not apply to other features. Account validation sends the information needed to validate access. Desktop and MCP exchange tool data over their configured connection. Ask Buoy sends the chat and tool results to Buoy's hosted AI. If you set your own model, they go there instead. Read each feature's setup and data guidance before enabling it.
 
 ## When it fires
 
@@ -82,7 +88,7 @@ Each SDK sends the ping only in dev builds. A shipped app never sends it. Deskto
 
 Each one sends at most one ping a day. If the ping fails, your app keeps going.
 
-The first time a new install sends it, Buoy prints a note. The note tells you how to turn it off. You see it once.
+The first time a new install sends it, the SDK prints a note. The note tells you how to turn it off. You see it once. Desktop writes the note to its log. Buoy Web prints no note.
 
 ## Why it exists
 

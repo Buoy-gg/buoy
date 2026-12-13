@@ -43,8 +43,9 @@ needs [Buoy Pro](https://buoy.gg/pricing).
 QR, PDF417, Aztec, DataMatrix, EAN-8/13, UPC-E, Code 128/39/93, ITF.
 Decoding support depends on the app scanner and capture path. The **Barcode** source generates supported formats from text you type; generation and decoding are separate checks.
 
-Generating QR is free. The rest — PDF417 (driving licences), Aztec, DataMatrix,
-Code 128 — need [Buoy Pro](https://buoy.gg/pricing).
+Generating QR is free. The rest — PDF417 (driving licences), Aztec and
+Code 128 — need [Buoy Pro](https://buoy.gg/pricing). Buoy cannot generate the
+other formats. Show them with an image, video or screen source.
 
 ## Compatibility
 

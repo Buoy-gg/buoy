@@ -28,7 +28,7 @@ Four things do talk to `buoy.gg`. Each one is small. Each has its own page.
 | Account check | What we need to check your plan | [Sign in with Buoy](./sign-in) |
 | Install ping | Five plain facts, once a day, in dev builds only | [Telemetry](./telemetry) |
 | A bug you share | The report, after private data is taken out on the phone | [Bug Links](./tools/bug-links) |
-| Ask Buoy | Your chat and tool results, sent to the AI model you pick | [Ask Buoy](./tools/ask-buoy) |
+| Ask Buoy | Your chat and tool results, sent to Buoy's hosted AI or your own model | [Ask Buoy](./tools/ask-buoy) |
 
 You can turn off the install ping. You never have to share a bug or use Ask Buoy.
 

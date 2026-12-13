@@ -11,10 +11,6 @@ Record FPS, CPU, memory, and jank while repeating a test on a device. Compare sa
 
 Start with one repeatable interaction. Record it before and after a change, then check the UI as well as the metrics.
 
-Web case fields fit side by side on small screens.
-Live numbers fit their text and leave room for hints.
-On web, Bench leaves its own views out of render counts.
-
 <!-- ::tool-film id="bench" -->
 
 <!-- ::perf-monitor-live-demo -->
@@ -31,6 +27,9 @@ Once installed, Bench appears in the floating menu. On [Buoy Desktop](../desktop
 
 ### Web
 
+Web case fields fit side by side on small screens.
+Live numbers fit their text and leave room for hints.
+On web, Bench leaves its own views out of render counts.
 Capacitor apps can copy and paste case lists.
 Install `@capacitor/clipboard`, then run `npx cap sync`.
 Bench uses that plugin when it is present.
@@ -63,6 +62,8 @@ PerfMonitorController.toggle();
 - **Compare** — Long-press to select two or more saved runs and see them side-by-side in the same bar-chart report batches get (duration, memory, JS FPS, CPU) to prove a change made things faster.
 - **Batch benchmarks** — Run the same flow across several variants and get a ranked report with per-metric leaders and at-risk flags.
 - **Render capture** — See *why* a run was slow: every recording also captures per-component render counts and durations (React-profiler-style), so reports show the top re-rendering components next to the FPS numbers.
+
+On the free plan, the Automate view holds up to 3 cases. Buoy Pro has no limit.
 
 ### The warmup case
 

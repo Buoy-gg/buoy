@@ -38,7 +38,7 @@ context: {
 
 Redux slices and Jotai atoms only send their names. If your data lives there, `types` is how Ask Buoy learns its shape. Add a type for each object it may create, most of all for lists that can be empty.
 
-**Why `screens` matters.** A path alone can't tell screens that sound alike apart. In one app, "my game library" went to the store, and "social hub" went to a page that does not exist. With a note for each screen, Ask Buoy picks by what the screen is. A plain "open X" that fits one screen moves there right away, with no AI call. A web app only lists the pages you have visited, so `screens` also fills in the rest.
+**Why `screens` matters.** A path alone can't tell screens that sound alike apart. In one app, "my game library" went to the store, and "social hub" went to a page that does not exist. With a note for each screen, Ask Buoy picks by what the screen is. Want it faster? Set `screenMatch: "local"`. Then a plain "open X" that fits one screen moves there right away, with no AI call. A web app only lists the pages you have visited, so `screens` also fills in the rest.
 
 Update these when your app changes. They guide the AI, but they don't check anything. Test the changes it makes.
 
@@ -188,9 +188,11 @@ Everything the `askBuoy` prop takes. With no `endpoint`, Ask Buoy uses Buoy's AI
 | `anthropicVersion` | — | The `anthropic-version` header. Not used with `"openai"`. |
 | `requestOverrides` | — | Extra fields added to every request body last, like `temperature`. |
 | `policy` | big changes ask | What it may do without asking. See [above](#rules-for-what-it-may-do). |
-| `context` | — | `{ notes, types, screens, procedures }`. See [above](#teach-it-your-data). Add `screenMatch: "off"` to turn off the quick screen pick. |
+| `context` | — | `{ notes, types, screens, procedures }`. See [above](#teach-it-your-data). `screenMatch` is `"off"` at first, so the AI picks the screen. `"hint"` sends it the best few screens. `"local"` moves on a plain "open X" with no AI call. |
 | `appName` | the app name | Shown in the header and told to the AI. |
 | `peek` | `true` | When it taps or changes screens, the sheet shrinks for a moment so you see the app. `false` keeps it still. |
 | `persistTranscript` | `true` | Keep the chat after a reload, restart or crash. `false` keeps it in memory only. |
 | `onEvent` | — | Gets every event: tool calls, results, checks, approvals, retries, errors and token use per request. Use it to log activity or track cost. It runs on the JS thread, so keep it fast. Errors in it are ignored. |
 | `tools` | — | Descriptors for your own tools. See [above](#let-it-drive-your-own-tools). |
+
+With the `askBuoy` prop, the AI always gets the full tool list. Swift, Android, Flutter and MAUI apps can send a short list. They use a `toolLayout` option. See how in each one's Ask Buoy page: [Swift](../../swift/tools#ask-buoy), [Android](../../android/tools#ask-buoy), [Flutter](../../flutter/tools/ask-buoy#send-a-short-tool-list) and [.NET MAUI](../../maui/ask-buoy#send-a-short-tool-list).

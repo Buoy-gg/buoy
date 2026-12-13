@@ -15,6 +15,7 @@ Call a tool's setup before `UseBuoy()` to give it options.
 - [Network](./tools/network): See web calls, headers, bodies, status, and timing.
 - [Env](./tools/env): See app values and check them against your rules.
 - [Storage](./tools/storage): Read, edit, and check known app keys.
+- [Database (Beta)](./tools/database): Let the MCP and Ask Buoy read your SQLite files.
 - [Events](./tools/events): See web calls and store events in one list.
 - [Console](./tools/console): See app logs with search and level filters.
 - [Clock](./tools/clock): Set a date or jump ahead.

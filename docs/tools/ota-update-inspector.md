@@ -4,7 +4,7 @@ id: tools-ota-update-inspector
 description: See which Expo update runs and why a new one did not run.
 ---
 
-This tool is in test. It is not on npm yet.
+This tool is in test.
 It needs Buoy Pro and `expo-updates` for SDK 56.
 It has passed tests on iOS and Android.
 
@@ -31,7 +31,10 @@ Buoy keeps that fact and shows the disabled state.
 
 ## Set up the tool
 
-Once this package ships, add `@buoy-gg/ota-inspector` to your app.
+Add `@buoy-gg/ota-inspector` to your app:
+
+<!-- ::PM npm="npm install @buoy-gg/ota-inspector" yarn="yarn add @buoy-gg/ota-inspector" pnpm="pnpm add @buoy-gg/ota-inspector" bun="bun add @buoy-gg/ota-inspector" -->
+
 Core finds it and mounts its Expo state hook.
 You do not need to keep the tool open.
 
@@ -120,6 +123,7 @@ Other actions are `check`, `fetch`, `setHeaders`, `setURL`, and `setExpected`.
 `setHeaders` takes `{requestHeaders: {...}}` or `{requestHeaders: null}`.
 `setURL` takes `{configOverride: {updateUrl, requestHeaders}}` or `{configOverride: null}`.
 `setExpected` takes `{runtimeVersion, channel}`. Empty text clears a target.
+A field you leave out stays the same.
 
 Release builds block Expo writes by default.
 This rule also applies to the on-device tool.

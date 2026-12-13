@@ -29,6 +29,8 @@ Events Timeline subscribes to supported event sources. Complete each source tool
 
 > **Auto-detection** — If you have the tool installed, its events automatically appear in the timeline.
 
+Buoy keeps its own saved keys and calls out of this view. They do not add to the row count.
+
 ---
 
 ## What You Can Do
@@ -99,6 +101,4 @@ For Swift setup and what the native version covers, see the [Swift tools guide](
 
 ## Scene file loads
 
-With `@buoy-gg/three`, this tool shows three.js file loads. Size and time come from the browser. Missing data stays unknown. Known cache hits show as cache hits.
-
-Buoy keeps its own saved keys and calls out of this view. They do not add to the row count.
+With `@buoy-gg/three`, this tool logs three.js file loads. Your AI reads them with `get_events` and the `three` source. The panel in the app has no badge for them yet. Size and time come from the browser. Missing data stays unknown. Known cache hits show as cache hits.

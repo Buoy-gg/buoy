@@ -46,6 +46,8 @@ export default function App() {
 - **Get real byte sizes** — in dev, every scale variant is measured from the Metro server, per variant and totaled. In release builds you still get decoded-memory estimates.
 - **Find assets not observed in the runtime registry** — compare the bundle graph with React Native asset registrations during this app run. Other loading paths may not be captured.
 - **Catch duplicate content** — identical bytes shipped under different names or paths, flagged by content hash. One of the most common (and cheapest to fix) app-size wins.
+
+  Tap **Duplicates** at the top of the list. It shows each asset with the same hash as another. The count has all copies. Tapping it clears the search. Tap **All**, or **Duplicates** again, to see the full list.
 - **Audit scale coverage** — images whose variants can't serve the current device's pixel ratio (blurry on 3x) are flagged per record.
 - **Spot WebP wins** — large PNG/JPEG candidates for conversion; measure the converted files before claiming savings.
 - **See every loaded font family** — build-time embedded and runtime loaded (via the expo-font native module when present).
@@ -89,11 +91,9 @@ In development, it compares the Metro bundle graph with React Native’s runtime
 
 Images shows what your app renders at runtime — per-load cache verdicts, timings, failures. Assets shows what your app ships in the bundle. The slow load is an Images problem; the megabytes are an Assets problem.
 
-Use **Duplicates** at the top of the asset list to show every asset that shares a content hash with another asset. The count includes all copies. Selecting it clears the search; select **All** or tap **Duplicates** again to return to the full list.
-
 ## Web support
 
-Browser capture observes loaded resources. Add the Vite asset manifest or register a manifest from your bundler to include files before they load. Import it from the package's `/web` entry (7.0.41 or later). See [Web installation](../web/installation#tool-setup) for registration, dependencies, and browser boundaries.
+Browser capture observes loaded resources. Add the Vite asset manifest or register a manifest from your bundler to include files before they load. Buoy's own image previews do not count as app loads. Cached images count when the app loads them too. Import it from the package's `/web` entry (7.0.41 or later). See [Web installation](../web/installation#tool-setup) for registration, dependencies, and browser boundaries.
 
 ## Native Swift status
 
@@ -106,9 +106,3 @@ For Swift setup and what the native version covers, see the [Swift tools guide](
 ## Scene file loads
 
 With `@buoy-gg/three`, this tool shows three.js file loads. Size and time come from the browser. Missing data stays unknown. Known cache hits show as cache hits.
-
-Buoy's own image previews do not count as app loads.
-
-Cached images count when the app loads them too.
-
-Buoy keeps its own files and tool previews out of this view.

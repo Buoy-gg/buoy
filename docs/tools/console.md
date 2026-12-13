@@ -34,6 +34,8 @@ export default function App() {
 
 It patches `console.*` directly, so logs from your own code and your dependencies are captured — no logger integration or Babel plugin required. Fatal/uncaught JS errors are captured too: the tool hooks React Native's global error handler (chaining any existing one), so a crash — even one during the app's very first render — lands in the log as a `[FATAL]`-tagged error entry instead of disappearing.
 
+Buoy keeps its own logs out of this view. The browser console still gets those logs.
+
 > **Upgrading?** Older versions required mounting `<ConsoleRoot />` manually and passing `consoleToolPreset` via `apps`. Both are automatic now; existing manual wiring is harmless and can be deleted.
 
 ---
@@ -43,8 +45,9 @@ It patches `console.*` directly, so logs from your own code and your dependencie
 - **See every log, live** — `log`, `info`, `warn`, and `error` stream in as they happen, color-coded by level.
 - **Filter by level** — Focus on just errors and warnings when you're chasing a bug.
 - **Search** — Filter messages by substring to find the exact log you care about.
-- **Read production logs** — Because Buoy runs on-device in any build, you can read console output from a release build with no cable and no Metro connection.
+- **Read production logs** — Because Buoy runs on-device in any build, you can read console output from a release build with no cable and no Metro connection. Release builds need Pro, and your app decides who gets access.
 - **Expand structured data** — Objects and arrays are formatted and expandable, just like the browser console.
+- **Keep logs after a reload** — Turn on **Preserve log** in the Console settings. Then logs stay when the app reloads.
 
 ---
 
@@ -79,5 +82,3 @@ Register this package’s /web namespace in FloatingDevTools modules to use its 
 ## Native iOS (Swift)
 
 Console is also part of [Buoy for Swift](../swift/overview) for SwiftUI and UIKit apps. Setup and what the Swift version covers are in the [Swift tools guide](../swift/tools#console).
-
-Buoy keeps its own logs out of this view. The browser console still gets those logs.

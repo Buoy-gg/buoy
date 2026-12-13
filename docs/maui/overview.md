@@ -37,6 +37,16 @@ The [tool guide](./tools) shows the steps and limits.
 | [Routes](./tools/routes) | See the page stack and open known paths. |
 | [Location](./tools/location) | Test places and trips through the Buoy wrapper. |
 | [Permissions](./tools/permissions) | Test what the app does with each grant. |
+| [Impersonate](./tools/impersonate) | Test your app as another user. |
+| [Perf Monitor](./tools/perf-monitor) | See how fast your app runs. |
+| [Images](./tools/images) | Find big or broken images. |
+| [Image Overlay](./tools/image-overlay) | Lay a design picture over your app. |
+| [Debug Borders](./tools/debug-borders) | Draw a box around each view. |
+| [Time Machine](./tools/time-machine) | Save your app's state and put it back. |
+| [Assets](./tools/assets) | See each image, font and file you ship. |
+| [Sentry](./tools/sentry) | See what your app sends to Sentry. |
+| [Scenarios](./tools/scenarios) | Set up a test state with one tap. |
+| [Notifications](./tools/push-notifications) | Send a test notification. |
 
 [Ask Buoy](./ask-buoy) adds chat inside your app.
 It needs Pro and uses the tools you add.

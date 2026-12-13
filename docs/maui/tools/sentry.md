@@ -55,9 +55,17 @@ Buoy reads each envelope as the SDK sends it.
 It sends the envelope on as it was.
 So Buoy does not change what Sentry gets.
 
+Buoy hides secrets in the copy it keeps.
+A value under a key like `password`, `apiKey` or `Authorization` shows as `[hidden by Buoy]`.
+So does a login token.
+The short line for each item hides them too.
+Emails stay, so the Audit tab can still find them.
+
 Buoy also wraps your `BeforeSend` and `BeforeSendTransaction`.
 It notes when they return `null`.
 Your callback's answer always goes through as it was.
+When yours returns `null`, Buoy does not read that event.
+It keeps only the reason and a count.
 
 The list starts fresh each time the app starts.
 The tool's window size is saved.

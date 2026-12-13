@@ -62,7 +62,7 @@ Sign in from your app folder, as shown below. Then start a debug build:
 flutter run --dart-define-from-file=.env.local
 ```
 
-Tap the floating button. Confirm that the menu opens and includes Network. To check capture, perform an action in your app that makes a new HTTP request, then open Network and inspect it. The minimal app above opens the menu but does not make a request.
+Buoy starts tucked, so tap the grip at the right edge. Then tap Buoy. Confirm that the menu opens and includes Network. To check capture, perform an action in your app that makes a new HTTP request, then open Network and inspect it. The minimal app above opens the menu but does not make a request.
 
 ## Available Packages
 
@@ -168,7 +168,7 @@ Keep `BuoyDevTools` mounted for the setup on this page. Removing it also removes
 
 ## Not on Flutter (yet)
 
-React Query, Redux, Zustand, render highlighting, debug borders, and JS Top are React Native tools. Check each Flutter tool page for supported features; a matching tool name does not imply complete feature parity. See the [roadmap](https://buoy.gg/roadmap) for proposed additions.
+React Query, Redux, Zustand and JS Top are React Native tools. Flutter has its own Highlight Updates and Debug Borders packages. Check each Flutter tool page for supported features; a matching tool name does not imply complete feature parity. See the [roadmap](https://buoy.gg/roadmap) for proposed additions.
 
 ## Next Steps
 

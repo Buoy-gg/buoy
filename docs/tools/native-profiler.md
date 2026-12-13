@@ -50,7 +50,7 @@ Android tries to take function samples at 100 Hz. If none are found, hot threads
 
 The report keeps ten hot functions and ten busy spans. Android also shows up to ten hot threads. Totals show how many were found. Missing CPU data stays unknown. Memory shows RSS at the start, peak, and end. Growth is end minus start, so it can be negative. iOS reads host RSS with `ps` four times per second. Its source is `host-ps-rss`; this is not heap size. Android reads RSS from `linux.process_stats` at the same rate. Its source is `perfetto-process-stats`.
 
-Android frame counts come from `frame-timeline`. They count app frames once across layers. Jank and drop counts need at least 30 frames. Fewer rows show "too few frames to judge" and the count. Their `status` is `too-few-frames`; jank and drop counts are `null`. With 30 or more, `status` is `captured`. These counts describe this trace, not the whole app. No frame rows means unknown, not zero dropped frames. These rows need Android 12 or newer. iOS frame counts stay unknown. Use [Bench](./perf-monitor.md) for its supported metrics. Use [JS TOP](./js-top.md) to check JS work.
+Android frame counts come from `frame-timeline`. They count app frames once across layers. Jank and drop counts need at least 30 frames. Fewer rows show "too few frames to judge" and the count. Their `status` is `too-few-frames`; jank and drop counts are `null`. With 30 or more, `status` is `captured`. These counts describe this trace, not the whole app. No frame rows means unknown, not zero dropped frames. These rows need Android 12 or newer. iOS frame counts stay unknown. Use [Bench](./perf-monitor) for its supported metrics. Use [JS TOP](./js-top) to check JS work.
 
 ## Files and limits
 

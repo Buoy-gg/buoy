@@ -32,6 +32,8 @@ Tap the BORDERS icon in the floating menu to cycle through modes:
 | **Borders** | Rainbow-colored borders on every component, colored by depth in the tree      |
 | **Labels**  | Borders + labels, but only for components with a `testID` or `accessibilityLabel` |
 
+Labels mode needs Buoy Pro. On the free plan, a tap goes from Off to Borders and back to Off.
+
 Borders are touch-through — they never interfere with interacting with your app — and they track layout changes automatically.
 
 ---

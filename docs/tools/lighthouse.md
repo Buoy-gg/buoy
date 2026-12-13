@@ -45,6 +45,23 @@ You can ask your agent in plain words:
 Run Lighthouse on http://localhost:3000 and fix the three worst pages.
 ```
 
+## Use it from a terminal
+
+```bash
+npx --package=@buoy-gg/lighthouse buoy-lighthouse run http://localhost:3000
+```
+
+Then look at your saved runs.
+Not installed? Put `npx --package=@buoy-gg/lighthouse` in front of each one.
+
+```bash
+buoy-lighthouse list                      # saved runs
+buoy-lighthouse show <run id>             # every page of a run
+buoy-lighthouse compare <old id> <new id> # what changed
+```
+
+Run `buoy-lighthouse help` for every option.
+
 ## Phone apps
 
 Google Lighthouse can't test a native app, so Buoy brings its own checks for those. They work on a connected React Native app.
@@ -61,7 +78,7 @@ Buoy goes to each screen the app's router lists. It waits until the screen stops
 
 It works with Expo Router and with plain React Navigation.
 
-There are 52 checks. Here are some of them.
+There are 53 checks. Here are some of them.
 
 - Buttons with no name, no role or a small tap target. `hitSlop` counts.
 - A button that is turned off, or a switch that is on, and does not say so to a screen reader.
@@ -86,6 +103,7 @@ Some checks are tips. A tip is a list for you to look at, and it never moves a s
 - An app that stays upright when the phone is on its side.
 - A video with no text tracks.
 - A row with swipe actions and no other way to do them.
+- Things you can tap that tests and AI can't find. They have no `testID`, no label and no text.
 
 A phone screen can stop a scan in ways a web page can't. Buoy handles these.
 

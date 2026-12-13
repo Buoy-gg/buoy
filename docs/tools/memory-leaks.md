@@ -10,11 +10,11 @@ Memory Leaks checks what stays alive when a screen leaves. Each result is a susp
 
 ## Install
 
-```bash
-pnpm add @buoy-gg/memory-leaks
-# Optional: timer counts and route loops
-pnpm add @buoy-gg/clock @buoy-gg/route-events
-```
+<!-- ::PM npm="npm install @buoy-gg/memory-leaks" yarn="yarn add @buoy-gg/memory-leaks" pnpm="pnpm add @buoy-gg/memory-leaks" bun="bun add @buoy-gg/memory-leaks" -->
+
+For timer counts and route loops, you can add these too:
+
+<!-- ::PM npm="npm install @buoy-gg/clock @buoy-gg/route-events" yarn="yarn add @buoy-gg/clock @buoy-gg/route-events" pnpm="pnpm add @buoy-gg/clock @buoy-gg/route-events" bun="bun add @buoy-gg/clock @buoy-gg/route-events" -->
 
 The tool shows up in the Buoy dial. Reads and checks need Pro. Capture works in native dev builds. Release imports do not start capture or patch app APIs. Web and Desktop show data from a linked device.
 

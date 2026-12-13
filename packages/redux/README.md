@@ -22,10 +22,6 @@ Import `@buoy-gg/redux` before the module that creates your store, and keep Redu
 
 The [Redux guide](https://buoy.gg/buoy/latest/docs/tools/redux) covers setup, what it captures and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
 
----
-
-<sub>Part of <a href="https://buoy.gg">Buoy</a>, developer tools that live inside your app. Proprietary software. © Buoy LLC. <a href="https://buoy.gg/terms">Terms</a></sub>
-
 ### Angular stores
 
 NgRx apps can use `provideBuoyNgRx` from `@buoy-gg/angular/ngrx`.
@@ -39,3 +35,7 @@ A store bridge can call `connectReduxAdapter(store)`.
 The store must read state and dispatch actions.
 It must also handle `@@buoy/JUMP_TO_STATE` with a state payload.
 Call the returned stop function when the adapter stops.
+
+---
+
+<sub>Part of <a href="https://buoy.gg">Buoy</a>, developer tools that live inside your app. Proprietary software. © Buoy LLC. <a href="https://buoy.gg/terms">Terms</a></sub>

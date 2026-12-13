@@ -27,8 +27,8 @@ Then add Buoy to your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    debugImplementation("gg.buoy:buoy-android:0.1.8")
-    releaseImplementation("gg.buoy:buoy-android-noop:0.1.8")
+    debugImplementation("gg.buoy:buoy-android:0.1.9")
+    releaseImplementation("gg.buoy:buoy-android-noop:0.1.9")
 }
 ```
 

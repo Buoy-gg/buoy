@@ -79,7 +79,9 @@ See [Custom Tools](./custom-tools) for the full schema and desktop-sync adapters
 
 ## Draggable Button
 
-The floating button can be dragged anywhere on screen. It remembers its position between sessions, so it stays where your team likes it, and it tucks out of the way on its own while the dial or a tool is open. Tools you minimize dock above it and come back with a tap.
+Buoy starts tucked at the right edge. Only a small grip shows. It stays tucked each time the app opens, until you tap or drag it. After that, it opens the way you left it.
+
+You can drag the button anywhere on screen. It remembers the spot. It tucks out of the way while the dial or a tool is open. Tools you minimize dock above it and come back with a tap.
 
 ## Beyond the in-app menu
 
@@ -98,6 +100,25 @@ BuoyDevTools(
 ```
 
 The current sync target and connection state show up in the menu's Settings tab under desktop sync.
+
+### How the MCP finds your Android app
+
+The MCP has to know which app on which phone is yours. On Android it reads the app's install id with `run-as`. That needs a debug build.
+
+Buoy keeps the id in shared_preferences. On Android it also writes a copy to a file. It does this in debug and profile builds. The file is `files/react-buoy/@react_buoy_sync_device_id.json`, and the MCP reads it. The id and the `deviceId` do not change.
+
+- An app update keeps the same id.
+- `reinstall` with `keepBuoy` wipes the app data but puts this file back. Buoy reads the id from it, so the same `deviceId` still works. You still need to sign in to Buoy again.
+- A new install gets a new id.
+- A `deviceId` that does not match the file is turned down. Nothing is done to the app.
+
+iOS does not have this copy yet.
+
+### Lighthouse on Flutter
+
+The MCP's `lighthouse_app` reads your screen. It checks that each thing you can tap has a name. A button with text has a name. An `IconButton` needs a `tooltip`. A bare `GestureDetector` around an icon needs a `Semantics(label: ...)`.
+
+Some checks need facts Flutter does not send yet, like colors and text size. Those checks are skipped. They do not cost you points.
 
 ## Debug builds by default
 

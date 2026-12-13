@@ -78,22 +78,33 @@ type EnvVarType = "string" | "number" | "boolean" | "array" | "object" | "url";
 type EnvToolOptions = {
   name?: string;                    // default: "ENV"
   description?: string;
-  colorPreset?: "orange" | "cyan" | "purple" | "pink" | "yellow" | "green"; // default: "green"
   id?: string;                      // default: "env"
   requiredEnvVars?: RequiredEnvVar[];
-  enableSharedModalDimensions?: boolean;
+  enableSharedModalDimensions?: boolean; // default: true
 };
 ```
 
 ## Features
 
-- **Automatic Discovery** - Collects runtime-visible `EXPO_PUBLIC_` variables
+- **Automatic Discovery** - Lists every string value in the runtime `process.env`
 - **Required Variable Validation** - Define which vars must exist with expected values/types
-- **Type Detection** - Auto-detects: string, number, boolean, array, object, url, json
+- **Type Detection** - Auto-detects: string, number, boolean, array, object, url
 - **Search & Filtering** - Real-time search + filters for "All", "Missing", "Issues"
-- **Health Status** - Health percentage (0-100%) with HEALTHY/WARNING/ERROR/CRITICAL states
+- **Health Status** - Health percentage (0-100%) with HEALTHY/WARNING/ERROR/CRITICAL states. With no required vars, it shows NOTHING TO CHECK.
 - **Statistics** - Total count, required count, missing count, wrong value/type counts
-- **Copy to Clipboard** - Copy any value with one tap
+
+### How Types Are Detected
+
+Every env value is a string. The tool reads the text to guess its type:
+
+- `true`, `false`, `yes`, `no`, `on`, `off`, `enabled` and `disabled` count as boolean.
+- Text that `Number()` can read counts as number. So `"007"` is a number.
+- Text that starts with `http://` or `https://` counts as url.
+- JSON in `{ }` is an object. JSON in `[ ]` is an array.
+- Any other text with a comma counts as array.
+- Everything else is a string.
+
+The list tidies some values first. `"007"` shows as `7`. `"TRUE"` shows as `true`. JSON loses its extra spaces. The desktop sync sends the raw text.
 
 ## Variable Status Types
 
@@ -108,7 +119,8 @@ type EnvToolOptions = {
 ## Validation Visual Indicators
 
 - **Green** - Variable exists and matches expected value/type
-- **Yellow** - Variable exists but value/type differs from expected
+- **Orange** - Variable exists but its value is not the expected one
+- **Light blue** - Variable exists but its type is not the expected one
 - **Red** - Required variable is missing
 
 ## Try It Out
@@ -121,7 +133,7 @@ Use the interactive builder below to create your environment validation config. 
 
 ## What It Can't Do
 
-Discovery reads the runtime `process.env` object and filters for `EXPO_PUBLIC_` names. Declaring a required name adds a validation target; it does not inject a value into the runtime.
+Discovery reads the runtime `process.env` object. It shows every name it finds there. In an Expo app, those are mostly `EXPO_PUBLIC_` names. Declaring a required name adds a validation target; it does not inject a value into the runtime.
 
 [Expo substitutes statically referenced environment values](https://docs.expo.dev/guides/environment-variables/) during bundling. Runtime enumeration cannot reliably recover those substitutions. Check a known value in your actual build before using this inspector as a completeness check.
 

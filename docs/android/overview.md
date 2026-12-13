@@ -45,6 +45,7 @@ One package brings in every tool:
 | [Bench](./tools#bench) | A speed HUD, and test runs you can save and compare |
 | [Highlight](./tools#highlight) | Redraws of views marked with `buoyTrackRenders` |
 | [Debug Borders](./tools#debug-borders) | Lines around views, to check the layout |
+| [Sentry](./tools/sentry) | What the app sends to Sentry, with secrets hidden |
 | [Ask Buoy](./tools#ask-buoy) | Ask about the app in plain words. It can use the tools. |
 
 Some tools only exist for JavaScript.

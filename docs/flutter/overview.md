@@ -28,18 +28,32 @@ Some tasks need app integration. Impersonation requires your backend to authoriz
 
 | Tool | What It Does |
 |------|--------------|
-| **Network** | Inspect supported HTTP requests — `package:http`, dio, image loads, GraphQL |
-| **Storage** | Browse and edit `shared_preferences` in real-time |
-| **Environment** | Validate env/config with type checking and a health score |
-| **Console** | A Chrome-DevTools-style console for every `print` / `debugPrint` / `log` |
-| **Perf Monitor** | Live on-device HUD — FPS, jank, CPU, and memory |
-| **Images** | Captured image loads with cache verdict, timing, oversize audit & failure diagnosis |
-| **Riverpod** | Inspect provider state, live values, diffs, and history |
-| **Route Inspector** | Track go_router navigation and browse your route structure |
-| **Events Timeline** | Unified timeline across all tools with LLM-ready export |
-| **Impersonate** | Inject configured headers for backend-authorized impersonation |
-| **Image Overlay** | Overlay design mockups on your app for pixel-perfect comparison |
-| **Ask Buoy** | AI chat that reads and changes app state through your tools, with Undo |
+| **[Network](./tools/network)** | Inspect supported HTTP requests: `package:http`, dio, image loads, GraphQL |
+| **[Storage](./tools/storage)** | Browse and edit `shared_preferences` in real-time |
+| **[Environment](./tools/env)** | Validate env/config with type checking and a health score |
+| **[Console](./tools/console)** | A Chrome-DevTools-style console for every `print` / `debugPrint` / `log` |
+| **[Perf Monitor](./tools/perf-monitor)** | Live on-device HUD: FPS, jank, CPU, and memory |
+| **[Images](./tools/images)** | Captured image loads with cache verdict, timing, oversize audit & failure diagnosis |
+| **[Riverpod](./tools/riverpod)** | Inspect provider state, live values, diffs, and history |
+| **[Route Inspector](./tools/routes)** | Track go_router navigation and browse your route structure |
+| **[Events Timeline](./tools/events)** | Unified timeline across all tools with LLM-ready export |
+| **[Impersonate](./tools/impersonate)** | Inject configured headers for backend-authorized impersonation |
+| **[Image Overlay](./tools/image-overlay)** | Overlay design mockups on your app for pixel-perfect comparison |
+| **[Ask Buoy](./tools/ask-buoy)** | AI chat that reads and changes app state through your tools, with Undo |
+| **[Database](./tools/database)** (Beta) | See your SQLite tables and rows. It only reads. |
+| **[Clock](./tools/clock)** | Fake the time in your app. Stop it, jump ahead or speed it up. |
+| **[Time Machine](./tools/time-machine)** | Save your `shared_preferences` data. Put it back later. |
+| **[Scenarios](./tools/scenarios)** | Save a test setup. Turn it on or off with one tap. |
+| **[Location](./tools/location)** | Fake where the phone is. Make the signal weak or turn location off. |
+| **[Permissions](./tools/permissions)** | Fake the answer to a permission ask. Then test each answer. |
+| **[Notifications](./tools/notifications)** | List each alert you log and each tap on one, in order |
+| **[Lifecycle](./tools/lifecycle)** | See each link that came into your app. Log app state changes and fake app events. |
+| **[Sentry](./tools/sentry)** | See what your app sends to Sentry. Flag private data, like an email. |
+| **[Assets](./tools/assets)** | List the files your app ships and how big they are |
+| **[Highlight Updates](./tools/highlight-updates)** | Flash a box where a widget rebuilds |
+| **[Debug Borders](./tools/debug-borders)** | Draw a box around each widget to check the layout |
+| **[Focus Inspector](./tools/focus-inspector)** | See where key focus goes. Find spots where it gets stuck. |
+| **Bug Links** | Save a bug with one tap and copy a link to it. Open a teammate's bug link. |
 
 ## Why Buoy
 
