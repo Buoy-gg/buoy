@@ -1,16 +1,16 @@
 # @buoy-gg/bottom-sheet
 
-A React Native component with bottom-sheet and floating-window modes, configurable headers and footers, and drag-to-resize gestures.
+A React Native sheet that can also float as a window. You can set its header, footer and colors. Drag it to change its size.
 
 ## Features
 
-- 📱 **Dual Modes** - Bottom sheet and floating window modes
-- 🎨 **Fully Customizable** - Custom headers, themes, and styles
-- ✋ **Touch Gestures** - Drag to resize, double-tap to toggle mode, triple-tap to close
-- 🔄 **Smooth Transitions** - Spring-based animations for natural feel
-- 📐 **Smart Boundaries** - Respects safe areas and screen boundaries
-- **Dependencies** - Requires React and React Native and uses Buoy’s shared UI package
-- 🎯 **TypeScript** - Full type safety and IntelliSense support
+- **Two modes.** Use it as a bottom sheet or a floating window.
+- **Your look.** Set your own header, colors and styles.
+- **Touch moves.** Drag to resize. Double-tap the header to switch modes. Triple-tap it to close.
+- **Spring motion.** It moves with spring animations.
+- **Stays on screen.** It keeps clear of safe areas and screen edges.
+- **What it needs.** React, React Native and Buoy's shared UI package.
+- **TypeScript.** It ships its own types.
 
 ## Installation
 
@@ -53,11 +53,11 @@ function MyComponent() {
 }
 ```
 
-Open the sheet, drag its header, switch modes, and close it to check the basic integration.
+To check it works, open the sheet and drag its header. Then switch modes and close it.
 
 ## Advanced Usage
 
-These snippets reuse `visible`, its setter, and your own content or save handler from the surrounding component.
+These snippets use `visible` and `setVisible` from the code above. `YourContent` and `handleSave` stand for your own code.
 
 ### Custom Theme
 
@@ -161,6 +161,7 @@ These snippets reuse `visible`, its setter, and your own content or save handler
 | `footerHeight` | `number` | `0` | Height of footer for content padding |
 | `onBack` | `() => void` | `undefined` | Callback for back action (enables top-left corner tap) |
 | `theme` | `Partial<Theme>` | `defaultTheme` | Custom color theme |
+| `background` | `boolean` | `true` | Draws Buoy's tool background behind the body |
 
 ### BottomSheetHeaderConfig
 
@@ -169,7 +170,7 @@ These snippets reuse `visible`, its setter, and your own content or save handler
 | `title` | `string` | Header title text |
 | `subtitle` | `string` | Header subtitle text |
 | `customContent` | `ReactNode` | Custom header content (replaces title/subtitle) |
-| `hideCloseButton` | `boolean` | Hide the close button |
+| `hideCloseButton` | `boolean` | Does nothing for now. The header has no close button. |
 
 ## Gestures
 
@@ -183,11 +184,11 @@ These snippets reuse `visible`, its setter, and your own content or save handler
 
 ## Performance
 
-The component uses React Native animations and gestures. Actual frame rate depends on device load, sheet contents, and your app. Profile dragging and resizing with representative content.
+The sheet uses React Native's own animations and gestures. How smooth it runs depends on the phone, what is in the sheet and your app. Test drag and resize with real content.
 
 ## TypeScript
 
-Full TypeScript support with exported types:
+These types are exported:
 
 ```tsx
 import {
@@ -200,8 +201,8 @@ import {
 
 ## License
 
-MIT
+Proprietary software. See the [Buoy terms](https://buoy.gg/terms).
 
 ## Credits
 
-Based on the proven JsModal component from the React Native Buoy toolkit.
+Based on the JsModal component from the React Native Buoy toolkit.

@@ -489,6 +489,10 @@
           "to": "tools/design-review"
         },
         {
+          "label": "Buoy Proof",
+          "to": "tools/proof"
+        },
+        {
           "label": "Lighthouse",
           "to": "tools/lighthouse"
         }

@@ -90,6 +90,8 @@ Then it uses these actions of `design_review`:
 
 To show a state like an error, the agent sets up the app first. It uses other Buoy tools, like `network_override`, `scenario_action` and `run_flow`. Then it takes the shot.
 
+Before taking shots, the agent turns off Buoy UI. That keeps the Buoy sign-in card and menu out of the shots. It puts Buoy back once the shots are done.
+
 For a web app, the agent saves a screenshot of the page. Then it passes that file to `shot` as `fromFile`.
 
 The `board.jpg` needs Google Chrome on this computer. You can paste it in a ticket.
@@ -132,6 +134,8 @@ Then it:
 2. Takes new shots of the states the note is about.
 3. Runs `upload` again. This sends round 2. Only new pictures go up.
 4. Runs `reply` on each note. It says what it changed.
+
+Right after upload, the agent can run `npx -y @buoy-gg/mcp review wait <review>` in the background. It waits with no AI tokens used. When you or your designer sends notes, that chat wakes up and fixes them. If that chat is closed, Buoy Desktop pings you with a one-click prompt.
 
 A "fixed" reply needs a newer round first. buoy.gg won't take it before then.
 

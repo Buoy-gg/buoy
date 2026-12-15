@@ -2,7 +2,7 @@
 
 # @buoy-gg/debug-borders
 
-Show layout borders and component labels over your React Native app. Tap a label to inspect the component's available properties.
+Draw a border around each part of your React Native app. You can show each part's name too. Tap a name to see that part's props.
 
 On web, borders also show on plain DOM nodes. They do not show objects inside the 3D scene.
 
@@ -18,9 +18,9 @@ On web, borders also show on plain DOM nodes. They do not show objects inside th
 npm install @buoy-gg/core @buoy-gg/debug-borders
 ```
 
-Tap the Borders icon in the menu to cycle through off, borders and labels.
+Tap the Borders icon in the menu. Each tap moves to the next mode: off, borders, then labels.
 
-The [Debug Borders guide](https://buoy.gg/buoy/latest/docs/tools/debug-borders) covers setup, what it captures and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
+The [Debug Borders guide](https://buoy.gg/buoy/latest/docs/tools/debug-borders) covers setup, what it shows and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
 
 ---
 

@@ -2,7 +2,7 @@
 
 # @buoy-gg/ask-buoy
 
-An AI chat inside your React Native app. It can inspect and act through your installed Buoy tools, subject to your policy and each tool's integration.
+An AI chat inside your React Native app. It can look at your app and act on it through the Buoy tools you installed. Your rules decide what it may do. Each tool's setup decides what it can reach.
 
 <a href="https://buoy.gg/buoy/latest/docs/tools/ask-buoy"><b>Ask Buoy guide</b></a> &nbsp;·&nbsp; <a href="https://buoy.gg">buoy.gg</a> &nbsp;·&nbsp; <a href="https://github.com/Buoy-gg/buoy">All tools</a>
 
@@ -18,9 +18,9 @@ An AI chat inside your React Native app. It can inspect and act through your ins
 npm install @buoy-gg/core @buoy-gg/ask-buoy
 ```
 
-Ask Buoy needs Pro, Business or a trial. It runs on Buoy's hosted AI by default. To use your own model, pass its endpoint to `<FloatingDevTools />` through the `askBuoy` prop. It reports the actions it takes and offers undo where it can; some changes can't be undone.
+Ask Buoy needs Pro, Business or a trial. It runs on Buoy's hosted AI by default. To use your own model, pass its endpoint to `<FloatingDevTools />` with the `askBuoy` prop. It tells you each action it takes. It offers undo when it can. Some changes can't be undone.
 
-The [Ask Buoy guide](https://buoy.gg/buoy/latest/docs/tools/ask-buoy) covers setup, what it captures and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
+The [Ask Buoy guide](https://buoy.gg/buoy/latest/docs/tools/ask-buoy) covers setup, what it sees and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
 
 ---
 

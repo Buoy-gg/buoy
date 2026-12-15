@@ -2,7 +2,7 @@
 
 # @buoy-gg/assets
 
-Inspect assets visible to the runtime registry and, in development, the Metro dependency graph. Compare sizes and find possible duplicates.
+See the images, fonts and other files your app ships. It reads the runtime list. In dev, it also reads Metro's file graph. Compare sizes and find files that may be copies.
 
 <a href="https://buoy.gg/buoy/latest/docs/tools/assets"><b>Assets guide</b></a> &nbsp;·&nbsp; <a href="https://buoy.gg">buoy.gg</a> &nbsp;·&nbsp; <a href="https://github.com/Buoy-gg/buoy">All tools</a>
 
@@ -18,16 +18,12 @@ Inspect assets visible to the runtime registry and, in development, the Metro de
 npm install @buoy-gg/core @buoy-gg/assets
 ```
 
-Assets appears in the menu once installed. SVG previews use `expo-image` when it's available.
+Assets shows up in the menu once it is installed. SVG previews use `expo-image` when your app has it.
 
-On web, tool image previews do not count as app loads.
+Cached images count when the app loads them too. On web, the tool's own image previews do not count as app loads. Buoy keeps its own files and tool previews out of this view.
 
-The [Assets guide](https://buoy.gg/buoy/latest/docs/tools/assets) covers setup, what it captures and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
+The [Assets guide](https://buoy.gg/buoy/latest/docs/tools/assets) covers setup, what it sees and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
 
 ---
 
 <sub>Part of <a href="https://buoy.gg">Buoy</a>, developer tools that live inside your app. Proprietary software. © Buoy LLC. <a href="https://buoy.gg/terms">Terms</a></sub>
-
-Cached images count when the app loads them too.
-
-Buoy keeps its own files and tool previews out of this view.

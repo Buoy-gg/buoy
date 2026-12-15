@@ -2,7 +2,7 @@
 
 # @buoy-gg/env
 
-Inspect the environment values available to your app at runtime and check required variables against expected types and values.
+See the env values your app has while it runs. Check that the ones you need are there, with the right type and value.
 
 <a href="https://buoy.gg/buoy/latest/docs/tools/env"><b>Env guide</b></a> &nbsp;·&nbsp; <a href="https://buoy.gg">buoy.gg</a> &nbsp;·&nbsp; <a href="https://github.com/Buoy-gg/buoy">All tools</a>
 
@@ -18,9 +18,9 @@ Inspect the environment values available to your app at runtime and check requir
 npm install @buoy-gg/core @buoy-gg/env
 ```
 
-Env appears in the menu once installed. To check required variables, build the tool with `createEnvTool` and pass it through `apps`.
+Env shows up in the menu once it is installed. To check the values you need, build the tool with `createEnvTool`. Then pass it in with `apps`.
 
-The [Env guide](https://buoy.gg/buoy/latest/docs/tools/env) covers setup, what it captures and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
+The [Env guide](https://buoy.gg/buoy/latest/docs/tools/env) covers setup, what it sees and its limits. New to Buoy? Start with the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start).
 
 ---
 
