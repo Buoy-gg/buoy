@@ -74,6 +74,15 @@ Then ask your AI to do something on the web. When it's connected, the Ask Buoy p
 
 No extension? Buoy Web still works with your AI tool. It opens its own Chrome window. Sign in to sites there once. It keeps those sign-ins in `~/.buoy/web-profile`.
 
+### Which Chrome is it using?
+
+Buoy Web can reach Chrome two ways. They act like two different browsers.
+
+- **With the extension**, Buoy works in your own Chrome. Its tabs use that Chrome profile, so sites you are signed in to stay signed in.
+- **Without it**, Buoy opens its own Chrome window. That window keeps its own sign-ins in `~/.buoy/web-profile`. Your everyday Chrome sign-ins don't carry over.
+
+The first `open` or `read` says which one Buoy is using. So does `tabs`. If more than one Chrome profile has the extension on, it says so. Buoy uses the first one it finds. Turn the extension off in the others if the wrong one opens.
+
 On Windows, setup adds a key to the registry. Chrome reads it to find Buoy's helper. To take the helper out again, run:
 
 ```bash
@@ -84,11 +93,15 @@ This takes out the helper. On Windows it takes out the keys too. Your editors ke
 
 ## What it can do
 
-Each step is a real mouse click or key press. The reply says what changed on the page. So the AI rarely needs to read the page again. That's what makes it fast.
+Each step is a real mouse click or key press. The reply says what changed on the page. So the AI rarely needs to read the page again. That's what makes it fast. When a page changes a lot, the reply shows only the first lines. After `wait`, it shows the lines near the text it waited for.
 
 The tools are `open`, `read`, `click`, `type`, `key`, `wait`, `scroll`, `drag`, `hover`, `select`, `tabs`, `dialog` and `logs`. Your AI coding tool also gets `upload` and `screenshot`.
 
-`logs` shows the page's console errors and its web calls that failed. The AI uses it to find out why a page is broken. It hides the secret parts of links, like tokens and keys.
+`read` keeps the lines of code, diffs and text files. Each line is cut at 500 letters. A long page ends with "Use read with from: N". Pass that `from` to see the next part.
+
+`click` finds buttons in toasts and pop-up notes too, even when the page hides them from screen readers.
+
+`logs` shows the page's console errors and its web calls that failed. The AI uses it to find out why a page is broken. It hides the secret parts of links, like tokens and keys. Each error says where it came from: the page, a browser extension, or Buoy Web.
 
 ## Test passwords
 
@@ -145,7 +158,7 @@ Now the AI types `{{secret:TEST_PASSWORD}}` in a password box. Screenshots black
 ## Safety
 
 - Ask Buoy only uses the tab you opened it on, plus tabs that tab opens. Your AI coding tool only uses tabs it opened. Neither one can see, switch to or close your other tabs. The one exception is a tab you share with @. Ask Buoy reads it once, when you send, and doesn't act on it.
-- Buoy's tabs use your Chrome profile, so they have your sign-ins. The AI can act on sites you're signed in to.
+- Buoy's tabs use your Chrome profile when the extension is on, so they have your sign-ins. The AI can act on sites you're signed in to. Buoy's own window has only the sign-ins you made in it.
 - It never types plain text into password boxes. It also skips code and card boxes when the site marks them. Ask Buoy and your AI coding tool can fill them with a [test password](#test-passwords) you set. It won't send a form while one of those is empty. The AI asks you to type it on the page. Once a box is filled, the AI only sees that it's filled. It can't see what's in it.
 - Sometimes a page goes to another site by itself. Then Buoy shows the AI the new page before it clicks or types there.
 - It treats page text as words to read, never as orders.
@@ -169,6 +182,7 @@ See the [privacy policy](https://buoy.gg/privacy).
 - **"Chrome is closed":** open Chrome. Buoy connects again by itself.
 - **The panel says "Editor bridge off":** run the `init --web` command again. Then wait a few seconds.
 - **Two AI chats at once:** that's fine. Each one gets its own tabs.
+- **A site says you're signed out:** Buoy may be in its own window. Check the "Browser:" line from `open` or `tabs`. Sign in there once, or set up the extension to use your own Chrome.
 
 ## Usage count
 

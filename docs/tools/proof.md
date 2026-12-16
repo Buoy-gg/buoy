@@ -83,6 +83,7 @@ If any read fails, it says **Can't tell**. It never guesses Fixed.
 | `proof_settings` | Reads and saves your review picks | Free |
 | `proof_post` | Posts the kept cards to your GitHub PR | Free |
 | `proof_watch` | Lists, adds or stops the PRs Buoy watches | Free |
+| `proof_close` | Closes a run when you are done, opens it again, or deletes it | Free |
 | `proof_video` | Films one new take of a card | Pro |
 
 The MCP also has 3 prompts: `proof-review`, `proof-quick` and `proof-fix`.
@@ -91,16 +92,21 @@ The MCP also has 3 prompts: `proof-review`, `proof-quick` and `proof-fix`.
 
 - The top line says how many bugs, like "2 bugs in Haiven".
 - It shows only the cards you kept.
-- Each card has its number and title, then one plain line.
+- Each card has a kind tag, like Serious or Nit. Then come its number and title, then one plain line.
 - If you added a note, it shows as a "Note:" line.
 - Then comes the screen, with a red hand-drawn circle on the bug.
 - A `count` bug check gets one circle for each copy.
 - Text fields that hold text are blacked out. Password fields always are.
 - After a fix, each title ends with **Fixed**, **Still broken** or **Can't tell**.
-- Under it, "Before" has a red circle and "Now" has a green one.
+- "Before" has a red circle. "Now" has a green circle for **Fixed**. It has a red circle for **Still broken** or **Can't tell**.
 - A long picture is split into more files, like `sheet-2.png`.
+- In the HTML sheet, click a picture to see it big. Hold Ctrl or Cmd and scroll to zoom. You can also use the + and - buttons. Scroll or drag to move the picture.
 
 Each run saves its files in `.buoy/proof/<run>/`.
+
+## Not checked
+
+Pass `planned` to `proof_sheet` with the screens you meant to test. Pass `notChecked` with the ones you skipped and why. Each one takes the place of the saved list, so pass the whole list each time. Pass `[]` to clear one. Leave one out to keep it. Buoy adds each planned screen that had no check.
 
 ## Picking screens from a diff
 
@@ -109,6 +115,8 @@ Each run saves its files in `.buoy/proof/<run>/`.
 ## Starting fresh each try
 
 Each try reloads the app's code first. If a reload fails, Buoy closes the app and opens it again. The card notes when that happened.
+
+`overrides` can fake a web call on each try. It needs Buoy Pro, even on a recheck.
 
 ## Videos
 
@@ -126,10 +134,17 @@ Every run shows up in the **Proof** tab in Buoy Desktop. It stays on your Mac. N
 - Swipe right, or press → or K, to keep a bug.
 - Swipe left, or press ← or D, to drop it.
 - N adds a note under that bug. E fixes the title or the line. Z undoes. G shows all cards.
+- Pinch or use Cmd and the wheel to zoom in on a picture. Drag to move it. Double-click zooms in and out. The bar on the picture has full screen.
 
-Each card has a kind. Serious, Major and Minor bugs start kept. Nits and Old bugs (there before this PR) start dropped. A bug seen 1 time out of 2 is "flaky". It starts dropped too. You can swipe any card either way.
+Each card has a kind. Serious, Major and Minor bugs start kept. Nits and Old bugs (there before this PR) start dropped. A bug seen 1 time out of 2 is "flaky". It starts dropped too. You can swipe any card either way. The run list shows the kinds, like "2 serious · 1 nit".
 
 No Buoy Desktop? Ask your agent to list the cards. Say which to keep, like "drop 3".
+
+## Closing a run
+
+Done with a run? Tap **Close run** at the top of the deck, or **Close** on its row. After you post, tap **Close this run**. You can also say "close this run" in chat.
+
+A closed run moves to the **Closed** list under your open runs. Nothing is deleted, and Buoy stops watching its PR. Tap **Reopen** to bring it back. Tap **Delete** to remove its pictures and report for good. When a PR merges, Buoy Desktop closes its run for you.
 
 ## Posting to a PR
 
@@ -137,7 +152,7 @@ Tap **Post 4 to GitHub** on the last screen. Or say "post it" in chat.
 
 The post is just a bold title and the picture:
 
-- **4 bugs** when it finds bugs.
+- **4 bugs** (1 serious, 3 major) when it finds bugs.
 - **4 bugs fixed**, or **3 of 4 bugs fixed**, after a fix.
 
 Buoy's code writes the post, not the agent. It takes out lines like "Generated with" and "Co-Authored-By". It posts with your own `gh` login, so the post is from you. It never uses a bot or a GitHub app.
@@ -182,7 +197,16 @@ What to test, screens to skip and team rules are not picks. Your agent works tho
 
 For a plain website, use `proof_web` in [Buoy Web](../buoy-web). Open the page first. Each try loads the page fresh in Buoy's tab. Web cards go on the same sheet as app cards. After a fix, call `proof_web` with `recheck: true`.
 
-Web steps are `click`, `type`, `key`, `wait` and `waitMs`. `matchCase` and `count` checks work in `proof_web` too. Web counts copies in the page text.
+Web steps are `click`, `type`, `key`, `wait` and `waitMs`. `matchCase`, `count` and `state` checks work in `proof_web` too. Web counts copies in the page text.
+
+### Buoy Web or Chrome Farm?
+
+Your agent picks the one that fits:
+
+- **Buoy Web** with `proof_web`: for a site that needs your sign-in or cookies. Also for sites with bot checks, like Walmart or GitHub, and sites with no Buoy SDK.
+- **Chrome Farm** with `proof_issue`: for a local web app with the Buoy SDK. Use it when a test needs a clean start, fresh storage, many tabs or speed numbers.
+
+If one is not set up, the agent uses the other one. It doesn't stop.
 
 ## Good to know
 
