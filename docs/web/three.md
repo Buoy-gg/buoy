@@ -29,14 +29,18 @@ See [web setup](./installation) to add more tools.
 
 ## Sign in
 
-Run this in your app's folder:
+Sign in to Buoy Desktop, or run this in any folder:
 
 ```sh
 npx --package=@buoy-gg/core buoy login
 ```
 
 Your browser opens buoy.gg. Click Allow.
-The CLI writes `VITE_BUOY_KEY` to `.env.development.local`.
+Keep Buoy Desktop or the MCP open.
+Then your dev server on `localhost` gets a dev token by itself.
+You don't need a key file.
+To use a file, run the command in your app's folder.
+Then the CLI writes `VITE_BUOY_KEY` to `.env.development.local`.
 It is a dev token. It works in dev builds for 30 days.
 Both examples below pass it to Buoy as `licenseKey`.
 

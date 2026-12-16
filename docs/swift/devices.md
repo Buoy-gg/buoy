@@ -25,7 +25,7 @@ Replace the example IP address with your computer's address, and keep your app's
 
 ## Sign in on a device
 
-Your `buoy login` token works on an iPhone or iPad too, when Xcode runs a dev build. The Run scheme passes `BUOY_LICENSE_KEY` to the device. An ad hoc, TestFlight or App Store build turns the token down. Those builds sign in with a code. See [Test builds](./installation#test-builds).
+In the Simulator, Buoy gets a dev token from Buoy Desktop or the MCP on your Mac. A real iPhone or iPad can't ask for one. So it uses the token from `buoy login` in your project folder, when Xcode runs a dev build. The Run scheme passes `BUOY_LICENSE_KEY` to the device. An ad hoc, TestFlight or App Store build turns the token down. Those builds sign in with a code. See [Test builds](./installation#test-builds).
 
 ## Info.plist entries
 

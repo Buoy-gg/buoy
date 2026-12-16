@@ -68,8 +68,8 @@ Then add Buoy to your app module:
 
 ```kotlin
 dependencies {
-    debugImplementation("gg.buoy:buoy-android:0.1.9")
-    releaseImplementation("gg.buoy:buoy-android-noop:0.1.9")
+    debugImplementation("gg.buoy:buoy-android:0.1.10")
+    releaseImplementation("gg.buoy:buoy-android-noop:0.1.10")
 }
 ```
 
@@ -108,13 +108,28 @@ Leave out your copy in debug builds, where Buoy runs.
 
 ## Sign in
 
-Run this in your project folder:
+Open Buoy Desktop and sign in.
+Or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
 Your browser opens buoy.gg. Click Allow.
+Keep Desktop or the MCP open.
+Then a debug build on the emulator, or a phone on USB, asks it for a dev token.
+Buoy saves it and gets a new one before it runs out.
+You need no key in `local.properties`.
+See [Sign in once on your computer](../sign-in#sign-in-once-on-your-computer).
+
+Sign out of Desktop, and the app signs out within about 15 seconds.
+Sign in again, and Buoy comes back by itself.
+See [Sign out or switch accounts](../sign-in#sign-out-or-switch-accounts).
+
+### A token in your project
+
+A phone on Wi-Fi can't ask your computer for a token.
+For one, run `buoy login` in your project folder.
 Then the command puts a dev token in `local.properties` as `buoy.key`.
 The [Quick Start](./quick-start) has the Gradle lines.
 They pass the token to the app as `BuildConfig.BUOY_LICENSE_KEY`:
@@ -125,7 +140,9 @@ Buoy.start(this, BuoyConfig(licenseKey = BuildConfig.BUOY_LICENSE_KEY.ifEmpty { 
 
 A Free account works in debug builds.
 The token lasts 30 days.
-Then run `buoy login` again, and build the app again.
+When it has less than 10 days left, `buoy login` writes a new one.
+Desktop and the MCP do too.
+Then build the app again.
 Keep `local.properties` out of git.
 
 ### Test builds
@@ -207,7 +224,8 @@ Java code can call `Buoy.start(context)` or `Buoy.start(context, config)`.
 Open [Buoy Desktop](../desktop) and sign in.
 On the emulator, Buoy looks for it at `http://10.0.2.2:42831`.
 That address is your computer.
-Your network config must allow plain HTTP to it, as the Quick Start shows.
+The app asks for its dev token on `127.0.0.1` first, then on `10.0.2.2`.
+Your network config must allow plain HTTP to them, as the Quick Start shows.
 If it allows only `localhost`, run `adb reverse tcp:42831 tcp:42831` once.
 
 For a real phone, see [Physical Devices](./devices).

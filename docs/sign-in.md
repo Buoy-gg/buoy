@@ -7,19 +7,86 @@ id: sign-in
 
 <!-- ::tool-film id="sign-in" -->
 
-Your Buoy account turns on Buoy, the same way a key does. You sign in once on each computer, browser or site.
+Your Buoy account turns on Buoy, the same way a key does.
 
-## Your dev builds
+## Sign in once on your computer
 
-Run this in your app's folder:
+Sign in one time on your computer. Pick one way:
+
+- Open Buoy Desktop and click **Sign in with buoy.gg**.
+- Or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Your browser opens buoy.gg. Click Allow. The CLI then writes a dev token to your project. It uses the name a key used to have.
+Your browser opens buoy.gg. Click Allow.
 
-A dev token only works in dev builds and sims. If one ends up in a shipped app, it opens nothing there. It lasts 30 days. After that, Buoy asks you to run `buoy login` again.
+Buoy Desktop, the CLI, the MCP and Buoy Web share this one sign-in. They all show the same account. Sign out in any of them, and the sign-in ends on buoy.gg. Then all of them are signed out on this computer. Buoy Web needs the small helper that comes with the MCP. Set it up once with `npx -y @buoy-gg/mcp@latest init --web`. `buoy login` sets it up too, if the MCP is installed next to it.
+
+### Apps on this computer get Buoy by themselves
+
+Keep Buoy Desktop or the MCP running. Then run a dev build of your app. Buoy turns on by itself in:
+
+- iOS sims
+- Android emulators
+- Android phones on USB
+- web dev servers on `localhost`
+
+The app asks Desktop or the MCP for a dev token. So you don't need an env file, a key in your Xcode scheme, `local.properties`, `--dart-define` or `BUOY_KEY`. Does your app already have a working key or file token? Buoy uses that one first.
+
+Only dev builds ask. A release build never does.
+
+On the web, a page asks only when its dev server sets `NODE_ENV` to `development`. `vite`, `next dev`, webpack in dev mode and Expo do this. A package you linked from another folder gets it too. Does your shell set `NODE_ENV=production`? Then the page won't ask. Unset it and start the dev server again. `vite preview` and a built site never ask.
+
+An Android phone on USB reaches your computer through `adb reverse`. Buoy Desktop runs it for you. The MCP runs it too, when Desktop is not open. To stop the MCP from doing it, set `BUOY_ADB_REVERSE=0`.
+
+An iPhone on USB, or any phone on Wi-Fi, can't ask your computer for a token. On those, sign in one time with the QR code card, like before. See [Phones and test builds](#phones-and-test-builds). Or run `buoy login` in your app's folder, so the token goes in a file.
+
+### Sign out or switch accounts
+
+Your test apps follow the sign-in on your computer. They check with Desktop or the MCP when they start. They check when you come back to the app. They also check every 15 seconds.
+
+- Sign out of Desktop, and your test apps sign out too. `buoy logout` does the same.
+- Sign in as someone else, and your test apps switch to that account.
+- Sign in again, and your apps turn Buoy back on by themselves.
+
+This counts for a token from Desktop or the MCP. It counts for a dev token in a file, too. That holds even when your code passes it in. An account key or bot key in code stays on.
+
+Is Desktop closed, or is the phone unplugged? Then the app keeps its token. So it still works with no Desktop to ask. When Desktop and the MCP don't answer, React Native and web apps check less often. They slow down to once every 2 minutes.
+
+### How long a dev token lasts
+
+A dev token lasts 30 days. While Desktop or the MCP runs, apps get a new one before it runs out. You don't do a thing.
+
+A token in a file gets new days too. Buoy keeps a list of the files it wrote, in `~/.buoy/projects.json`. When a token in one has less than 10 days left, Buoy writes a new one. `buoy login` and `buoy whoami` do this. Desktop and the MCP do it when they start, and every 12 hours.
+
+This keeps working after you sign out and sign in again. A file made for a different account stays as it is. Buoy gives it no new days.
+
+Does a token have less than 5 days left, with no new one? Then the app shows a note: "Your dev token runs out in 4 days. Open Buoy Desktop, or run buoy login."
+
+A dev token only works in dev builds and sims. If one ends up in a shipped app, it opens nothing there.
+
+### See which apps got Buoy
+
+In Buoy Desktop, click the button next to the Wi-Fi button at the bottom. It opens **Apps given Buoy**. You see each app that asked, its platform and when it last asked.
+
+- Click **Stop** next to an app, and Desktop stops giving it a token. Click **Allow** to undo that.
+- Turn off **Give apps on this computer a Buoy token**, and no app gets one. Then apps ask you to sign in.
+
+Desktop keeps these choices after a restart. An app tells Desktop its own name, so **Stop** is there to keep things tidy. It can't keep out an app that lies about its name.
+
+The MCP follows these choices too, even when Desktop is closed. They live in `~/.buoy/desk-settings.json`. A company can lock the switch off. Use a [company policy file](./desktop#lock-it-for-a-whole-company) with `"allowDevTokenDesk": false`.
+
+### Put a token in one app
+
+Run `buoy login` in your app's folder to write a dev token there too. This helps on an iPhone on USB, or when a build reads its key from a file.
+
+In your home folder, or a folder with no app, `buoy login` only signs in your computer. It writes no file, and it says so.
+
+In a monorepo's root folder, it lists the apps it finds. Pick one with `--project <name>` or `--dir <path>`. In a terminal, it asks you to pick a number.
+
+The CLI prints the full path of the file and the name it wrote. It never prints the token.
 
 Where the token goes depends on your project:
 
@@ -62,9 +129,13 @@ This computer stays signed out, so `whoami` says so. It also names the file that
 
 ## Desktop and the MCP
 
-In Buoy Desktop, click Sign in with buoy.gg. Desktop keeps your sign-in in your computer's keychain, and you stay in after restarts. Sign out ends it on buoy.gg too. Your settings follow you to Desktop as well.
+Desktop and the MCP use the same sign-in as `buoy login`. Sign in with one, and the other is signed in too. You don't need a key in your project for the MCP.
 
-The MCP uses the sign-in from `buoy login`. You don't need a key in your project for the MCP. If this computer is not signed in, the MCP looks for a key in the env files of the folder it runs in. It checks that key with buoy.gg, so Node must be able to reach buoy.gg.
+Not signed in yet? The MCP opens the sign-in page in your browser the first time a tool needs it. Click Allow, then try again. It saves the same sign-in `buoy login` does. It won't open a browser in CI, over SSH, on Linux with no screen, or with `BUOY_NO_BROWSER=1`.
+
+Is this computer not signed in? Then the MCP looks for a key in the env files of its folder. It checks that key with buoy.gg, so Node must be able to reach buoy.gg.
+
+Your settings follow you to Desktop as well.
 
 ## Your live site
 
@@ -111,7 +182,7 @@ BuoyDevTools(
 )
 ```
 
-On Flutter, Buoy runs in debug builds. So this lets you skip `buoy login` there.
+On Flutter, Buoy runs in debug builds. So on a phone, this lets you skip `buoy login`.
 
 ### Swift
 
@@ -144,7 +215,11 @@ MAUI reads the app id from your bundle id or package name.
 
 ## How long you stay in
 
-You stay signed in as long as you use Buoy at least once every 60 days. Buoy renews your sign-in in the background.
+You stay signed in until you sign out. Buoy renews your sign-in in the background. A sign-in ends only if no one uses it for 365 days.
+
+On a Mac, Buoy keeps your sign-in key in Keychain. Other users can't read it. A backup of your Buoy files won't have it. Apps you run can still read the key.
+
+On other computers, Buoy saves the key in `~/.buoy`. Only your user can read that file.
 
 With no internet, Buoy keeps working for 7 days. Then the tools lock until it can check in.
 
@@ -185,9 +260,11 @@ One warning: don't build a key into a live website. A site's code is public, so 
 
 A key turns Buoy on, but it does not say who you are. Some tools need to know. Ask Buoy on Buoy's AI needs your sign-in. So do Bug Links, team Scenarios and saved settings. In a build with a key, open the dial's settings and go to the Pro tab. Tap Sign in. You get a code, the same as in [Phones and test builds](#phones-and-test-builds). The key stays on. Buoy still opens for people who don't sign in.
 
-To change accounts on a phone, open the dial's settings and go to the Pro tab. Tap Sign out. This ends your sign-in on this device, and it turns off any key too. A key built into the app stays off, even after a restart. Then sign in with a code, or tap "Use the Buoy key again". The code sign-in needs `app:` plus your app's id at buoy.gg/dashboard/sites.
+To change accounts on a phone, open the dial's settings and go to the Pro tab. Tap Sign out. This ends your sign-in on this device, and it turns off any key too. A key built into the app stays off, even after a restart. Then sign in with a code, or tap "Turn Buoy back on". The code sign-in needs `app:` plus your app's id at buoy.gg/dashboard/sites.
 
-The web works the same way. After you sign out, click "Sign in" in the corner of the page. Sign in there, or click "Use the Buoy key again".
+After any sign-out, the app stops using dev tokens. This counts when you sign out of just the sign-in, too. A token in a file stays there, but the app doesn't use it. Dev tokens come back when you sign in again, tap "Turn Buoy back on" or set a key.
+
+The web works the same way. After you sign out, click "Sign in" in the corner of the page. Sign in there, or click "Turn Buoy back on".
 
 ## Keys for bots and CI
 

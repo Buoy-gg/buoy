@@ -62,6 +62,29 @@ Two apps on two machines can't share one device id. The second one is turned awa
 
 [Who can connect](./desktop#who-can-connect)
 
+## Who can read your sign-in key?
+
+On a Mac, Buoy keeps your sign-in key in Keychain. Other users can't read it. A backup of your Buoy files won't have it. Apps you run can still read the key.
+
+On Windows and Linux, Buoy saves the key in `~/.buoy`. Only your user can read that file.
+
+## Dev tokens for apps on this computer
+
+Buoy Desktop and the MCP give a dev token to a dev build that asks. That way, apps in sims don't need a key. These rules keep it safe:
+
+- The call has to come from this computer. Buoy only sets up a link for phones on USB.
+- On a Mac or Linux, the app has to run as your own user.
+- A web page only gets one if it is on `localhost`.
+- A dev token only works in dev builds and sims. It lasts 30 days at most.
+- Desktop and the MCP keep the token in memory. They never write it to disk.
+- The app checks the token before it uses it.
+
+You can stop it for one app, or for all of them, in Desktop. A company can turn it off for good.
+
+Sign out of Desktop, or run `buoy logout`. Then your test apps sign out within about 15 seconds. They check with Desktop or the MCP for this. An account key or bot key in code stays on. See [Sign out or switch accounts](./sign-in#sign-out-or-switch-accounts).
+
+[Apps given Buoy](./desktop#apps-given-buoy)
+
 ## Phones on Wi-Fi
 
 Buoy listens on your Wi-Fi so a real phone can connect with no setup. That data is not encrypted. Use a network you trust.
@@ -95,11 +118,12 @@ An AI agent uses Buoy through the MCP. The MCP adds its own guard.
 An admin can put one small file on each Mac or PC. A person who is not an admin can't undo it.
 
 ```json
-{ "allowNetworkDevices": false, "allowShowSecrets": false }
+{ "allowNetworkDevices": false, "allowShowSecrets": false, "allowDevTokenDesk": false }
 ```
 
 - The first rule keeps Buoy on one Mac or PC. No phones on Wi-Fi.
 - The second rule keeps secrets hidden. No one can show them.
+- The third rule stops Desktop and the MCP from giving dev tokens to apps.
 
 Buoy Desktop and the MCP both follow this file.
 
@@ -119,6 +143,7 @@ We would rather tell you than have you find out.
 
 - **Wi-Fi data is not encrypted.** A phone on Wi-Fi sends its data as plain text on your network. Secrets are hidden first. You can turn Wi-Fi phones off.
 - **Programs you run are trusted.** Any program that runs as you can read the token file. It can then read your app's data, with secrets hidden. It can't show the secrets while Buoy Desktop is open. If Desktop is closed, such a program could take its place and ask your app for them.
+- **Any app on your computer can ask for a dev token.** That means any app in your sims, and any program that runs as you. An app names itself, so **Stop** can't keep out one that lies. On Windows, Buoy can't yet check which user made the call.
 - **The secret filter can miss.** Think of a secret with no digit, under a plain name like `v`. It can get through until Buoy has seen it in a header.
 - **Buoy Desktop for Windows is not signed yet.**
 - **npm can't yet prove a package came from our build.** That proof needs a public build. Our code is private.

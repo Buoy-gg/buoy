@@ -32,7 +32,7 @@ Get Buoy Web from the [Chrome Web Store](https://chromewebstore.google.com/detai
 
 1. Add the Buoy Web extension to Chrome.
 2. Go to the tab you want help with. Click the Buoy icon. The Ask Buoy panel opens on the side of that tab. Other tabs don't show it.
-3. Click **Sign in with Buoy**. Then approve the code on buoy.gg.
+3. Did you sign in to Buoy Desktop or `buoy login`, with the [Buoy Web helper](#your-ai-coding-tool) set up? Then Buoy Web uses that sign-in. Sign out in Buoy Web, and Desktop, the CLI and the MCP sign out too. So do your test apps. No helper? Click **Sign in with Buoy**. Then approve the code on buoy.gg. See [Sign in with Buoy](./sign-in).
 
 Now ask it to do something, like "Find the weather in Provo this weekend." It works in that tab and tells you what it found. Its tabs sit in a green "Buoy" tab group. The page glows green while it works.
 

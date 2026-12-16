@@ -7,7 +7,8 @@ description: "Point your phone at Buoy Desktop on your computer. Check the addre
 
 MAUI can sync tools with the Desktop app.
 Use a Debug build for your first link.
-Sign in to [Buoy Desktop](../desktop) and your app.
+Sign in to [Buoy Desktop](../desktop).
+Debug builds in sims, emulators and Android phones on USB get Buoy from it by themselves.
 Your phone must be able to reach that app.
 
 ## Set the host

@@ -37,6 +37,11 @@ npx --package=@buoy-gg/core buoy login
 ```
 
 Sign in with a Free or Pro account.
+Or sign in to Buoy Desktop.
+Keep Buoy Desktop or the MCP open.
+Then `ng serve` on `localhost` gets a dev token by itself.
+
+To use a file, run the command in your app's folder.
 In a workspace, add `--project <app-name>` here too.
 The CLI writes a dev token to a file that Git ignores.
 The builder reads it. Do not paste keys in code.

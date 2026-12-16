@@ -30,7 +30,8 @@ Make its package entry Debug-only as shown in [Release builds](./release-builds)
 
 ## 2. Sign in
 
-Run this in the same app folder.
+Open [Buoy Desktop](../desktop) on your computer and sign in.
+Or run this in any folder:
 
 ```sh
 npx --package=@buoy-gg/core buoy login
@@ -38,7 +39,15 @@ npx --package=@buoy-gg/core buoy login
 
 Your browser opens.
 Sign in with your Free or Pro account, then click Allow.
-The command writes a dev token to a local env file.
+Keep Desktop or the MCP open.
+Then run a Debug build in an iOS sim or an Android emulator.
+It gets a dev token by itself.
+You don't need `BUOY_KEY`.
+
+An iPhone, or a phone on Wi-Fi, needs one more step.
+An Android phone on USB does not.
+Run the same command in your app folder.
+It writes a dev token to a local env file.
 Buoy reads that file when the app builds.
 Keep that file out of source control.
 

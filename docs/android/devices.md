@@ -15,7 +15,10 @@ Plug in the phone and turn on USB debugging.
 With Buoy Desktop open, that's all.
 Desktop runs `adb reverse` for each phone on USB.
 
-Using the MCP without Desktop? Then run it yourself:
+Using the MCP without Desktop? The MCP runs it too.
+The app on the phone gets its dev token over the same link.
+
+Still no phone? Run it yourself:
 
 ```bash
 adb reverse tcp:42831 tcp:42831
@@ -28,6 +31,9 @@ Run it again after you plug the phone back in.
 ## Over Wi-Fi
 
 Tell Buoy your computer's address.
+A phone on Wi-Fi can't get a dev token from your computer.
+Run `buoy login` in your project folder to get a token.
+Or sign in with a code.
 There are three ways. Pick one.
 
 In code, before `Buoy.start`:
@@ -63,6 +69,7 @@ Add your computer's address to the debug network security config from the [Quick
 ```xml
 <domain-config cleartextTrafficPermitted="true">
     <domain includeSubdomains="false">localhost</domain>
+    <domain includeSubdomains="false">127.0.0.1</domain>
     <domain includeSubdomains="false">10.0.2.2</domain>
     <domain includeSubdomains="false">192.168.1.20</domain>
 </domain-config>

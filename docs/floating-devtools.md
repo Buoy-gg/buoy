@@ -26,9 +26,13 @@ function App() {
 }
 ```
 
-First, sign in. Run `npx --package=@buoy-gg/core buoy login` in your app's folder. It writes a dev token for dev builds. On Expo, Buoy reads it by itself. Other apps pass it in with the `licenseKey` prop. Your account key works there too, as a backup. Then install the tools you need. Keep `FloatingDevTools` inside the providers those tools use. See [Sign in with Buoy](./sign-in).
+First, sign in on your computer. Open Buoy Desktop and sign in, or run `npx --package=@buoy-gg/core buoy login`. Keep Desktop or the MCP open. Then a dev build in a sim, an emulator or an Android phone on USB gets a dev token by itself. You don't pass a key.
 
-Without a verified account, the launcher shows **Sign in**. Open it to copy `npx --package=@buoy-gg/core buoy login`, run the command in your project, then reload your app. **Check connection** retries verification and shows feedback if your account is still disconnected. The sign-in card and launcher share their design across native and web.
+A phone on Wi-Fi or an iPhone on USB can't ask your computer. For one, run `buoy login` in your app's folder. It writes a dev token to a file. On Expo, Buoy reads it by itself. Other apps pass it in with the `licenseKey` prop. Your account key works there too.
+
+Then install the tools you need. Keep `FloatingDevTools` inside the providers those tools use. See [Sign in with Buoy](./sign-in).
+
+Without a verified account, the launcher shows **Sign in**. Open it to copy `npx --package=@buoy-gg/core buoy login`. Run it in any folder, or sign in to Buoy Desktop. Then tap **Check connection**. It checks again and tells you if your account is still not linked. The sign-in card and launcher share their design across native and web.
 
 ## Sign in with a code
 
@@ -150,7 +154,7 @@ Buoy shows a few tips the first time you use it. No tip shows while Buoy is tuck
 - open the [Buoy Desktop](./desktop) dashboard and inspect the same live app on a full screen, or
 - point an AI agent at your app with the [MCP server](./mcp).
 
-Just connect either one to your running app. The broker address is derived automatically from the Metro dev server that served the bundle, so physical devices reach your machine with zero config (Android over USB: run `adb reverse tcp:42831 tcp:42831` once); pass `socketURL` in the `externalSync` prop only for tunnels or a broker on another machine. The current sync target and connection state show up in the menu's Settings tab under **DESKTOP SYNC**. Each install identifies itself with a per-device id minted on first connect, so a phone and a simulator (or a whole QA team) on the same build show up as separate devices; pass `deviceName`/`deviceId` in `externalSync` only to pin a label, and never the same `deviceId` on two devices. Sync is dev-only unless you ask for it — see [release builds](./desktop#release-builds) to profile a release build you own.
+Just connect either one to your running app. The broker address is derived automatically from the Metro dev server that served the bundle, so physical devices reach your machine with zero config (Android over USB: Desktop and the MCP run `adb reverse` for you); pass `socketURL` in the `externalSync` prop only for tunnels or a broker on another machine. The current sync target and connection state show up in the menu's Settings tab under **DESKTOP SYNC**. Each install identifies itself with a per-device id minted on first connect, so a phone and a simulator (or a whole QA team) on the same build show up as separate devices; pass `deviceName`/`deviceId` in `externalSync` only to pin a label, and never the same `deviceId` on two devices. Sync is dev-only unless you ask for it — see [release builds](./desktop#release-builds) to profile a release build you own.
 
 ## Headless (sync-only) mode
 
@@ -160,7 +164,7 @@ For builds that ship to non-developers — field or associate builds where the d
 <FloatingDevTools headless />
 ```
 
-`headless` keeps every tool's sync adapter and route tracking running (so Buoy Desktop and the MCP server see the full session) but renders no floating button, dial, or overlays. Headless mode still requires a verified account. It shows no sign-in screen, so run `buoy login` first. On Expo, Buoy reads the dev token by itself in dev builds. Other apps pass a token or key with `Buoy.init` or `licenseKey`. `requireLicense: false` does not bypass account admission. Sync still follows the same rule as any other build: on in dev, and in a release build only with [`externalSync.enableInRelease`](./desktop#release-builds) plus a Pro license, which is what a field build wants.
+`headless` keeps every tool's sync adapter and route tracking running (so Buoy Desktop and the MCP server see the full session) but renders no floating button, dial, or overlays. Headless mode still requires a verified account. It shows no sign-in screen, so sign in on your computer first. With Desktop or the MCP open, a dev build gets a dev token by itself. This works in a sim, an emulator or an Android phone on USB. On an iPhone or a phone on Wi-Fi, run `buoy login` in your app's folder first. On Expo, Buoy reads that dev token by itself in dev builds. Other apps pass a token or key with `Buoy.init` or `licenseKey`. `requireLicense: false` does not bypass account admission. Sync still follows the same rule as any other build: on in dev, and in a release build only with [`externalSync.enableInRelease`](./desktop#release-builds) plus a Pro license, which is what a field build wants.
 
 ## Next Steps
 

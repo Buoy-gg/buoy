@@ -184,7 +184,9 @@ npm install @buoy-gg/ask-buoy
 ```
 
 You can also use a dev token for other tools.
-Run `npx --package=@buoy-gg/core buoy login` in your app folder.
+Keep Buoy Desktop or the MCP open.
+Then the Vite dev server in your browser gets one by itself.
+Or run `npx --package=@buoy-gg/core buoy login` in your app folder.
 It writes the token to `.env.development.local` as `VITE_BUOY_KEY`.
 `BuoyDevTools` reads it when your app runs from the Vite dev server.
 That is the browser, or the phone with live reload.
@@ -195,9 +197,9 @@ Plan limits still apply to each tool and action.
 ## Desktop and MCP
 
 Install `@buoy-gg/external-sync`, as in the install step.
-Open [Buoy Desktop](./desktop) and sign in there too.
+Open [Buoy Desktop](./desktop).
 Set up [MCP](./mcp) for your editor if you need it.
-MCP uses the sign-in from `buoy login` on your computer. Free has the basic MCP and Buoy Optimize. Pro adds the full MCP.
+Desktop, the CLI and the MCP share one sign-in on your computer. Free has the basic MCP and Buoy Optimize. Pro adds the full MCP.
 Run `list_devices` and pick your app before using tools.
 It shows as `ios` or `android` with a saved device ID.
 
@@ -205,19 +207,19 @@ It shows as `ios` or `android` with a saved device ID.
 | --- | --- |
 | iOS Simulator | The default works: `http://localhost:42831`. |
 | Android emulator | Buoy uses `http://10.0.2.2:42831`. Allow web calls below. |
-| Android phone on USB | Run `adb reverse tcp:42831 tcp:42831`. Use localhost. |
+| Android phone on USB | Use localhost. Desktop and the MCP run `adb reverse` for you. |
 | Live reload with `server.url` | Buoy uses the dev server's host. |
-| Phone on Wi-Fi | Set `socketURL` to your Mac's LAN address. |
+| Phone on Wi-Fi | Set `socketURL` to your computer's LAN address. |
 | Android with a custom `server.hostname` | Set `socketURL` yourself. |
 
-For a phone on Wi-Fi, use your own Mac's address:
+For a phone on Wi-Fi, use your own computer's address:
 
 ```tsx
 <BuoyDevTools signIn
   externalSync={{ socketURL: 'http://192.168.1.20:42831' }} />
 ```
 
-The phone must be able to reach that Mac.
+The phone must be able to reach that computer.
 Android can block plain HTTP and WebSocket calls.
 Use these settings for debug builds only:
 

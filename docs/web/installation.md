@@ -138,7 +138,11 @@ A tool that needs callbacks from your app is configured as a preset and passed t
 
 ## Sign in
 
-A Free or Pro account is required. For Vite, run this from the app directory and finish the browser sign-in:
+You need a Free or Pro account. Sign in on your computer. Open Buoy Desktop and sign in. Or run `npx --package=@buoy-gg/core buoy login` in any folder. Keep Desktop or the MCP open. Then a dev build on `localhost` gets a dev token by itself. You need no key file. See [Sign in once on your computer](../sign-in#sign-in-once-on-your-computer).
+
+Sign out of Desktop, and the app signs out within about 15 seconds. Sign in again, and Buoy comes back by itself. See [Sign out or switch accounts](../sign-in#sign-out-or-switch-accounts). With no Desktop to ask, a page checks every 2 minutes.
+
+To put a token in a file, run this in the app folder. Then sign in in your browser:
 
 ```bash
 npx --package=@buoy-gg/core buoy login

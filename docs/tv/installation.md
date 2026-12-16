@@ -40,7 +40,9 @@ For plain Markdown readers, the command is:
 npm install @buoy-gg/core @buoy-gg/external-sync
 ```
 
-Sign in with `npx --package=@buoy-gg/core buoy login`. It writes a dev token. On Expo, Buoy reads it by itself in dev builds. React Native CLI apps pass it in with the `licenseKey` prop, from their own env setup.
+Sign in on your computer. Open Buoy Desktop and sign in, or run `npx --package=@buoy-gg/core buoy login`. Keep Desktop or the MCP open. Then a dev build in a sim or emulator gets a dev token by itself.
+
+On a real TV, run `buoy login` in your app's folder. It writes a dev token to a file. On Expo, Buoy reads it by itself in dev builds. React Native CLI apps pass it in with the `licenseKey` prop, from their own env setup.
 
 
 The two TV-specific tools:
@@ -111,7 +113,7 @@ Recording needs none of this — capture is pure JavaScript and works on retail 
 
 A verified Free or Pro account is required. Desktop is free to use. Production access requires Pro. Free has the basic MCP, and Pro adds the full MCP.
 
-**Headless has no sign-in screen.** So sign in before you run the app. Run `npx --package=@buoy-gg/core buoy login` in your app's folder. It writes a dev token for dev builds. On Expo, Buoy reads it by itself. React Native CLI apps pass it with `Buoy.init` or the `licenseKey` prop.
+**Headless has no sign-in screen.** So sign in on your computer before you run the app. Keep Desktop or the MCP open, and a dev build in a sim or emulator gets a dev token by itself. On a real TV, run `npx --package=@buoy-gg/core buoy login` in your app's folder. It writes a dev token for dev builds. On Expo, Buoy reads it by itself. React Native CLI apps pass it with `Buoy.init` or the `licenseKey` prop.
 
 A release build can't use a dev token. Headless can't show a sign-in code either. So a headless release build needs a Pro key, passed the same way.
 

@@ -27,8 +27,8 @@ Then add Buoy to your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    debugImplementation("gg.buoy:buoy-android:0.1.9")
-    releaseImplementation("gg.buoy:buoy-android-noop:0.1.9")
+    debugImplementation("gg.buoy:buoy-android:0.1.10")
+    releaseImplementation("gg.buoy:buoy-android-noop:0.1.10")
 }
 ```
 
@@ -38,14 +38,24 @@ See [Release Builds](./release-builds) for why.
 
 ## 2. Sign in
 
-Sign in from your project folder:
+Open [Buoy Desktop](../desktop) on your computer and sign in.
+Or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
 Your browser opens. Click Allow.
-Then the command puts a dev token in `local.properties` as `buoy.key`.
+Keep Desktop or the MCP open.
+Then run a debug build on the emulator.
+It gets a dev token by itself.
+So does a phone on USB.
+You don't need a key in `local.properties`.
+If you skip the key, call `Buoy.start(this)` in step 3.
+
+A phone on Wi-Fi can't ask your computer for a token.
+For it, run the same command in your project folder.
+It puts a dev token in `local.properties` as `buoy.key`.
 Git leaves that file out.
 The token works in debug builds for 30 days.
 
@@ -127,6 +137,7 @@ Make `app/src/debug/res/xml/buoy_network.xml`:
 <network-security-config>
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
         <domain includeSubdomains="false">10.0.2.2</domain>
     </domain-config>
 </network-security-config>
@@ -162,5 +173,6 @@ If the call is missing, check three things:
 
 Open [Buoy Desktop](../desktop) on your computer and sign in.
 The emulator finds it at `10.0.2.2`, which is your computer.
+The app gets its dev token there too.
 The app shows up in Desktop.
 For a real phone, see [Physical Devices](./devices).

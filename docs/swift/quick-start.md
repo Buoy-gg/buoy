@@ -28,15 +28,17 @@ Use the dependency rule **Up to Next Minor Version** from `0.1.0` and add the **
 
 ## 2. Sign in
 
-Sign in from your project folder:
+Open [Buoy Desktop](../desktop) on your Mac and sign in. Or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Your browser opens. Click Allow. Then the command writes a dev token to `.env.local` as `BUOY_LICENSE_KEY`.
+Your browser opens. Click Allow. Keep Desktop or the MCP open. Now run a Debug build in the iOS Simulator. It gets a dev token from Desktop or the MCP. You don't add a key to your Xcode scheme.
 
-In Xcode, open **Product > Scheme > Edit Scheme > Run > Arguments**. Add `BUOY_LICENSE_KEY` there, under Environment Variables. Its value is in `.env.local`. Buoy reads it by itself. Xcode passes it only when it runs the app from that scheme. Leave **Shared** off for the scheme, so the token stays out of git.
+A real iPhone can't ask your Mac for a token. For one, run the same command in your project folder. It writes a dev token to `.env.local` as `BUOY_LICENSE_KEY`.
+
+For that iPhone, open **Product > Scheme > Edit Scheme > Run > Arguments** in Xcode. Add `BUOY_LICENSE_KEY` there, under Environment Variables. Its value is in `.env.local`. Buoy reads it by itself. Xcode passes it only when it runs the app from that scheme. Leave **Shared** off for the scheme, so the token stays out of git.
 
 The token works in dev builds for 30 days. For TestFlight builds, see [Test builds](./installation#test-builds).
 

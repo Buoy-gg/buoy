@@ -13,7 +13,7 @@ Every Buoy SDK speaks the **same protocol**. So React Native, web, Flutter, Swif
 
 ## Requirements
 
-- A Buoy account, signed in on Desktop and in the app. In Desktop, click **Sign in with buoy.gg**. For the app, run `npx --package=@buoy-gg/core buoy login` in its folder. A connected device does not sign Desktop in. Desktop takes a key too, under **Already have a key?**
+- A Buoy account, signed in on Desktop. Click **Sign in with buoy.gg**. Did you run `buoy login` on this computer already? Then Desktop is signed in. Then apps get Buoy from Desktop by themselves. That works in sims, emulators, Android phones on USB and web pages on `localhost`. An iPhone on USB or a phone on Wi-Fi signs in with a code. Or run `buoy login` in the app's folder. See [Sign in once on your computer](./sign-in#sign-in-once-on-your-computer). A connected device does not sign Desktop in. Desktop takes a key too, under **Already have a key?**
 - **A running app** with Buoy devtools installed and open on a device, simulator or browser. It can be React Native, web, Flutter, Swift, Android or MAUI.
 - **React Native and web:** the `@buoy-gg/external-sync` package installed in the app — it's the sync client, and it ships separately from the tools (see below).
 - The app and the desktop dashboard on the **same machine or local network**.
@@ -46,6 +46,16 @@ Your apps come back in a few seconds. Desktop keeps your choice the next time it
 
 You can also start Desktop with `BUOY_BROKER_HOST=127.0.0.1`. Then the switch is locked.
 
+#### Apps given Buoy
+
+Desktop gives a dev token to each dev build on this computer that asks. To see them, click the button next to the Wi-Fi button. It opens **Apps given Buoy**.
+
+The list shows each app, its platform and when it last asked. Click **Stop** to stop giving one app a token, or **Allow** to undo it. To stop it for every app, turn off **Give apps on this computer a Buoy token**. Desktop keeps your choices the next time it starts. They live in `~/.buoy/desk-settings.json`. The MCP reads that file too.
+
+Your test apps follow Desktop's sign-in. Sign out of Desktop, and they sign out within about 15 seconds. Sign in as someone else, and they switch to that account. An account key or bot key in code stays on. See [Sign out or switch accounts](./sign-in#sign-out-or-switch-accounts).
+
+Only calls from this computer get a token. On a Mac or Linux, the app must run as your own user. Phones on Wi-Fi never get one.
+
 #### Lock it for a whole company
 
 An admin can set rules for every Buoy on a Mac or PC. Put a file named `policy.json` in a folder that only an admin can change.
@@ -57,15 +67,17 @@ An admin can set rules for every Buoy on a Mac or PC. Put a file named `policy.j
 | Linux | `/etc/buoy/policy.json` |
 
 ```json
-{ "allowNetworkDevices": false, "allowShowSecrets": false }
+{ "allowNetworkDevices": false, "allowShowSecrets": false, "allowBuoyWeb": false, "allowDevTokenDesk": false }
 ```
 
 - `allowNetworkDevices: false` means Buoy only hears this Mac or PC. No one can turn **Phones on Wi-Fi** back on.
 - `allowShowSecrets: false` means no one can turn on **Show secrets**.
+- `allowBuoyWeb: false` means the Buoy Web add-on can't connect.
+- `allowDevTokenDesk: false` means Desktop and the MCP give apps no dev tokens. No one can turn **Give apps on this computer a Buoy token** back on. Apps then need a key. Or they use a token from `buoy login` in their folder.
 
 A rule you leave out stays allowed. Buoy Desktop and the MCP both read this file.
 
-If the file has a typo, Buoy turns both rules off. They stay off until you fix it. Desktop shows a note.
+If the file has a typo, Buoy turns all the rules off. They stay off until you fix it. Desktop shows a note.
 
 A tool like Jamf can copy this file to each Mac or PC.
 
@@ -86,7 +98,7 @@ Restart Metro after installing it. In development, `FloatingDevTools` detects th
 Need to point somewhere else? Pass `socketURL` in the `externalSync` prop:
 
 - **Expo tunnel mode** — the derived host is the tunnel domain, which has no broker; pass your machine's LAN IP explicitly.
-- **Android over USB** — just run `adb reverse tcp:42831 tcp:42831` once per cable session; no `socketURL` needed (the derived `localhost` is kept as-is on physical devices — the `10.0.2.2` rewrite only applies to emulators).
+- **Android over USB:** Desktop and the MCP run `adb reverse` for you. You don't need a `socketURL`. A real phone keeps `localhost`. Only emulators use `10.0.2.2`.
 - **Broker on another machine** — pass that machine's `http://<ip>:42831`.
 
 ```tsx
@@ -241,7 +253,7 @@ Download Buoy Desktop for macOS, Windows, or Linux and open your app with Buoy r
 
 ### Which port does Buoy Desktop use?
 
-Buoy tools sync to a local broker on port 42831. Launch Buoy Desktop first — it starts the broker and auto-detects devices. For Android over USB, run `adb reverse tcp:42831 tcp:42831` once per cable session.
+Buoy tools sync to a local broker on port 42831. Launch Buoy Desktop first — it starts the broker and auto-detects devices. For Android phones on USB, Desktop and the MCP run `adb reverse` for you.
 
 ### Can I use it with a release build?
 

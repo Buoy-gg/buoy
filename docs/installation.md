@@ -39,7 +39,17 @@ Each package adds one tool to the floating menu. Install only the ones you need.
 
 Buoy needs a Free or Pro account. The plans have different history limits and features, and production access and Ask Buoy require Pro. Free has the basic MCP and Buoy Optimize. Pro adds the full MCP. See [pricing](https://buoy.gg/pricing) for details.
 
+### Sign in on your computer
+
+Open Buoy Desktop and sign in. Or run `npx --package=@buoy-gg/core buoy login` in any folder. Keep Desktop or the MCP open.
+
+Now run a dev build in an iOS sim, an Android emulator or an Android phone on USB. The app asks Desktop or the MCP for a dev token. You need no env file. Desktop or the MCP gives it a new token before the old one runs out. See [Sign in once on your computer](./sign-in#sign-in-once-on-your-computer).
+
+Your test apps follow the sign-in on your computer. Sign out of Desktop, and they sign out within about 15 seconds. Sign in again, and Buoy comes back by itself. See [Sign out or switch accounts](./sign-in#sign-out-or-switch-accounts).
+
 ### Sign in from your project
+
+Use this for an iPhone on USB or a phone on Wi-Fi. These can't ask your computer for a token. Run this in your app's folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
@@ -47,7 +57,7 @@ npx --package=@buoy-gg/core buoy login
 
 This opens your browser and signs you in. Then it writes a dev token to an env file. It adds that file to `.gitignore` too, if it isn't there yet. On Expo the name is `EXPO_PUBLIC_BUOY_KEY`. On bare React Native it is `BUOY_KEY`. Keep the prefix: Expo only puts `EXPO_PUBLIC_` names in your app.
 
-A dev token works in dev builds and sims for 30 days. Then run `buoy login` again. On Expo it goes in `.env.development.local`. Expo reads that file for `expo start` only. Bare React Native gets `.env.local`. A dev token opens nothing in a TestFlight, QA or store build. For those, your testers sign in with a code. See [Test builds](#test-builds).
+A dev token works in dev builds and sims for 30 days. Desktop, the MCP and `buoy login` renew it when it has less than 10 days left. On Expo it goes in `.env.development.local`. Expo reads that file for `expo start` only. Bare React Native gets `.env.local`. A dev token opens nothing in a TestFlight, QA or store build. For those, your testers sign in with a code. See [Test builds](#test-builds).
 
 On Expo, Buoy reads `EXPO_PUBLIC_BUOY_KEY` by itself in dev builds. You only mount the menu. Keep it inside the same providers as your screens.
 
@@ -139,11 +149,11 @@ npx expo start --clear
 
 ### Buoy asks for account setup
 
-Buoy didn't get your dev token or key. Run `npx --package=@buoy-gg/core buoy login` in your app's folder. On Expo, check that the name starts with `EXPO_PUBLIC_`. Then restart with `npx expo start --clear`. On React Native CLI, check that your env loader passes `BUOY_KEY` to `Buoy.init`.
+Buoy didn't get your dev token or key. In a sim, an emulator or an Android phone on USB, open Buoy Desktop and sign in. The app turns Buoy on within about 15 seconds. Did you tap **Sign out** in the app's Pro tab? Then tap "Turn Buoy back on". On an iPhone or a phone on Wi-Fi, run `npx --package=@buoy-gg/core buoy login` in your app's folder. On Expo, check that the name starts with `EXPO_PUBLIC_`. Then restart with `npx expo start --clear`. On React Native CLI, check that your env loader passes `BUOY_KEY` to `Buoy.init`.
 
 ### An Android device over USB can't reach Desktop
 
-Forward the broker port:
+Desktop and the MCP run `adb reverse` for you. Still can't connect? Forward the broker port yourself:
 
 ```bash
 adb reverse tcp:42831 tcp:42831

@@ -97,19 +97,27 @@ Individual tool packages need their registration calls. Adding a dependency alon
 
 ## Sign In
 
-Use a Free or Pro Buoy account. See [pricing](https://buoy.gg/pricing) for what each plan has. Sign in from your app folder:
+Use a Free or Pro Buoy account. See [pricing](https://buoy.gg/pricing) for what each plan has. Sign in on your computer. Open Buoy Desktop and sign in, or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Your browser opens buoy.gg. Click Allow. Then the command writes a dev token to `.env.local` as `BUOY_KEY`. It adds that file to your `.gitignore`, if you have one. Pass the file to `flutter run`:
+Your browser opens buoy.gg. Click Allow.
+
+Keep Desktop or the MCP open. Then a debug build asks it for a dev token. This works in iOS sims, Android emulators and Android phones on USB. The widget saves the token and gets a new one before it runs out. You don't pass `--dart-define`. See [Sign in once on your computer](../sign-in#sign-in-once-on-your-computer).
+
+Sign out of Desktop, and the app signs out within about 15 seconds. Sign in again, and Buoy comes back by itself. See [Sign out or switch accounts](../sign-in#sign-out-or-switch-accounts).
+
+### A token in your project
+
+An iPhone, or a phone on Wi-Fi, can't ask your computer for a token. For one, run `buoy login` in your app folder. Then the command writes a dev token to `.env.local` as `BUOY_KEY`. It adds that file to your `.gitignore`, if you have one. Pass the file to `flutter run`:
 
 ```bash
 flutter run --dart-define-from-file=.env.local
 ```
 
-Add the same flag to your IDE's run setup. The widget reads `BUOY_KEY` by itself. The token works in debug builds for 30 days. Then run `buoy login` again. To use a new token, stop the app and run it again.
+Add the same flag to your IDE's run setup. The widget reads `BUOY_KEY` by itself. The token works in debug builds for 30 days. When it has less than 10 days left, `buoy login` writes a new one. Desktop and the MCP do too. To use a new token, stop the app and run it again.
 
 ### Sign in with a code
 

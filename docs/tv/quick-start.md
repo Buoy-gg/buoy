@@ -26,7 +26,9 @@ For plain Markdown readers, the command is:
 npm install @buoy-gg/core @buoy-gg/external-sync
 ```
 
-Sign in with `npx --package=@buoy-gg/core buoy login`. It writes a dev token. On Expo, Buoy reads it by itself in dev builds. React Native CLI apps pass it in with the `licenseKey` prop, from their own env setup.
+Sign in on your computer. Open Buoy Desktop and sign in, or run `npx --package=@buoy-gg/core buoy login`. Keep Desktop or the MCP open. Then a dev build in a sim or emulator gets a dev token by itself.
+
+On a real TV, run `buoy login` in your app's folder. It writes a dev token to a file. On Expo, Buoy reads it by itself in dev builds. React Native CLI apps pass it in with the `licenseKey` prop, from their own env setup.
 
 
 ## 2. Mount it headless
@@ -96,7 +98,7 @@ Then open **Focus** and drive the app: reported focus moves can be compared with
 
 - `react-native-tvos` and the New Architecture (Fabric).
 - Restart Metro after adding JavaScript tools. Your TV runtime and host input tools have separate setup requirements.
-- Headless has **no sign-in screen**. Run `buoy login` before you mount the headless tools. The
+- Headless has **no sign-in screen**. Sign in on your computer before you mount the headless tools. Keep Desktop or the MCP open. The
   desktop dashboard works at the free tier; the basic MCP server is free. Pro adds the full MCP.
 
 More detail in [Installation](./installation).

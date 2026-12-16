@@ -44,18 +44,34 @@ Guard that entry with the [release guide](./release-builds).
 
 ## Sign in
 
-Run this beside the app's `.csproj`.
+Open Buoy Desktop on your computer and sign in.
+Or run this in any folder:
 
 ```sh
 npx --package=@buoy-gg/core buoy login
 ```
 
 Your browser opens buoy.gg. Click Allow.
+Keep Desktop or the MCP open.
+Then a Debug build asks it for a dev token. This works in iOS sims, Android emulators and Android phones on USB.
+Buoy saves it in SecureStorage and gets a new one before it runs out.
+You don't need `BUOY_KEY`.
+See [Sign in once on your computer](../sign-in#sign-in-once-on-your-computer).
+
+Sign out of Desktop, and the app signs out within about 15 seconds.
+Sign in again, and Buoy comes back by itself.
+See [Sign out or switch accounts](../sign-in#sign-out-or-switch-accounts).
+
+### A token in your project
+
+An iPhone, or a phone on Wi-Fi, can't ask your computer for a token.
+For one, run `buoy login` beside the app's `.csproj`.
 Then the command writes a dev token to `.env.development.local`.
 Buoy reads it when your app builds.
 The token works in Debug builds for 30 days.
-Then run `buoy login` again.
-Build your app again after you sign in.
+When it has less than 10 days left, `buoy login` writes a new one.
+Desktop and the MCP do too.
+Build your app again after you get a new token.
 Keep the file out of source control.
 
 ### Sign in with a code

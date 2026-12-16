@@ -27,13 +27,15 @@ Install the core menu and Network Monitor from your app's directory:
 
 <!-- ::pm npm="npm install @buoy-gg/core @buoy-gg/network" yarn="yarn add @buoy-gg/core @buoy-gg/network" pnpm="pnpm add @buoy-gg/core @buoy-gg/network" bun="bun add @buoy-gg/core @buoy-gg/network" -->
 
-Then sign in to your Buoy account:
+Then sign in to Buoy on your computer. Open Buoy Desktop and sign in, or run:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-The command opens your browser, writes a dev token to an env file and adds that file to `.gitignore`. In Expo, it goes to `.env.development.local` as `EXPO_PUBLIC_BUOY_KEY`, and Buoy reads it by itself. React Native CLI apps get `BUOY_KEY` in `.env.local`. The token works in dev builds for 30 days. [Installation](./installation#sign-in-from-your-project) has the details.
+Keep Desktop or the MCP open, and run your app in a sim. It gets Buoy by itself, with no key file.
+
+An iPhone on USB, or a phone on Wi-Fi, needs one more step. Run the same command in your app's folder. It writes a dev token to an env file and adds that file to `.gitignore`. In Expo, it goes to `.env.development.local` as `EXPO_PUBLIC_BUOY_KEY`, and Buoy reads it by itself. React Native CLI apps get `BUOY_KEY` in `.env.local`. The token works in dev builds for 30 days. [Installation](./installation#sign-in-from-your-project) has the details.
 
 ## 2. Mount the menu
 
@@ -78,7 +80,9 @@ export default function App() {
 
 #### React Native CLI
 
-Mount the menu in your root component. React Native doesn't load `.env.local` into `process.env` by itself, so pass `BUOY_KEY` in through the environment setup your app already uses.
+Mount the menu in your root component. In a sim with Desktop or the MCP open, you can leave out `Buoy.init`. Buoy gets a token by itself.
+
+For a key file, use `Buoy.init`. React Native doesn't load `.env.local` into `process.env` by itself. So pass `BUOY_KEY` in with the env setup your app already uses.
 
 ```tsx
 import { Buoy, FloatingDevTools } from "@buoy-gg/core";
@@ -139,7 +143,7 @@ Start in development. Before enabling access in a shipped app, review the [compo
 
 ### Do I need a license key to use React Buoy?
 
-No. You need a Free or Pro Buoy account. Run `npx --package=@buoy-gg/core buoy login` from your app's folder to sign in. Keys still work if you'd rather use one, and CI uses a bot key. Plan limits and paid features are listed on [pricing](https://buoy.gg/pricing).
+No. You need a Free or Pro Buoy account. Sign in on your computer with Buoy Desktop, or run `npx --package=@buoy-gg/core buoy login`. Keys still work if you'd rather use one, and CI uses a bot key. Plan limits and paid features are listed on [pricing](https://buoy.gg/pricing).
 
 ### Does Buoy phone home?
 

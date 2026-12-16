@@ -21,7 +21,7 @@ MaterialApp(
 )
 ```
 
-The [`buoy` umbrella](./installation) registers its bundled tools when it mounts. To sign in, run `npx --package=@buoy-gg/core buoy login`. Then run the app with `flutter run --dart-define-from-file=.env.local`. The widget reads the token by itself. See [Sign In](./installation#sign-in).
+The [`buoy` umbrella](./installation) registers its bundled tools when it mounts. To sign in, run `npx --package=@buoy-gg/core buoy login`, or sign in to Buoy Desktop. Keep Desktop or the MCP open. Then a debug build in a sim, an emulator or an Android phone on USB gets a dev token by itself. On an iPhone or a phone on Wi-Fi, run `buoy login` in your app folder. Then run the app with `flutter run --dart-define-from-file=.env.local`. The widget reads the token by itself. See [Sign In](./installation#sign-in).
 
 Mount it from `MaterialApp.builder` (or `MaterialApp.router`) so it sits above your Navigator and survives every route change.
 

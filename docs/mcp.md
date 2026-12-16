@@ -15,7 +15,7 @@ Want your AI to use websites in Chrome instead? That's [Buoy Web](./buoy-web). I
 
 ## Requirements
 
-- **A Buoy account**, signed in on the app and on this computer. `buoy login` does both. Free works. Pro unlocks every tool (see [Free and Pro](#free-and-pro)). Device discovery is still subject to broker admission.
+- **A Buoy account**, signed in on this computer. Run `buoy login` once, or sign in to Buoy Desktop. If not, the MCP opens the sign-in page for you when it needs it. Then apps get Buoy from the MCP by themselves. That works in sims, emulators, Android phones on USB and web pages on `localhost`. Free works. Pro unlocks every tool (see [Free and Pro](#free-and-pro)). Device discovery is still subject to broker admission.
 - **Node.js 18+** on the machine running your editor.
 - **A running app** with Buoy devtools open on a device, simulator or browser. It can be React Native, web, Flutter, Swift, Android or MAUI.
 - **macOS + Xcode, or adb** — only for tools that work the simulator or phone from your computer: screenshots, real touches and app control. iOS needs Xcode. Android needs adb. Camera and TV input have their own needs; check their tool pages.
@@ -63,13 +63,15 @@ Every Saturday and Sunday, a free account gets everything Pro does. This is the 
 
 ## Install
 
-First, sign in. Run this in your app's folder:
+First, sign in. You can run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Your browser opens buoy.gg. Click Allow. This signs in your computer, and the MCP uses that sign-in. You don't need a key for the MCP. If this computer isn't signed in, the MCP looks for a key in the env files of the folder it runs in. That is the backup. See [Sign in with Buoy](./sign-in#desktop-and-the-mcp).
+Your browser opens buoy.gg. Click Allow. This signs in your computer, and the MCP uses that sign-in.
+
+You can also skip this step. The first time a tool needs an account, the MCP opens the sign-in page in your browser. Click Allow, then ask your AI to try again. The reply has the link too, if no page opens. The MCP opens it one time at most each run. If you close it without signing in, it can open again after 10 minutes. It never opens a browser in CI, over SSH, or on Linux with no screen. Set `BUOY_NO_BROWSER=1` to stop it. Then run `buoy login` by hand. Buoy Desktop uses the same one. You don't need a key for the MCP. If this computer isn't signed in, the MCP looks for a key in the env files of the folder it runs in. That is the backup. See [Sign in with Buoy](./sign-in#desktop-and-the-mcp).
 
 Run setup from the app project. Use a trusted development network for the broker.
 
@@ -85,8 +87,18 @@ Setup writes `.mcp.json` and `.cursor/mcp.json`, and updates `.vscode/mcp.json` 
 
 Then restart your editor (or reconnect the MCP server) and open your app with Buoy devtools running:
 
-- **React Native:** install `@buoy-gg/external-sync`, restart Metro, and mount `<FloatingDevTools />`. The dev token from `buoy login` opens it. Buoy gets the broker address from Metro, so a real phone usually finds it on its own. Profiling a **release build**? Sync is off there unless you opt in. See [release builds](./desktop#release-builds).
-- **Flutter:** mount `BuoyDevTools` and run a debug build with `--dart-define-from-file=.env.local`. That passes in the dev token from `buoy login`. Sims connect on their own. A real phone passes `socketUrl: 'http://<lan-ip>:42831'`.
+- **React Native:** install `@buoy-gg/external-sync`, restart Metro, and mount `<FloatingDevTools />`. In a sim, the app gets a dev token from the MCP, so no key file is needed. Buoy gets the broker address from Metro, so a real phone usually finds it on its own. Profiling a **release build**? Sync is off there unless you opt in. See [release builds](./desktop#release-builds).
+- **Flutter:** mount `BuoyDevTools` and run a debug build. In a sim, the app gets a dev token from the MCP. On a real phone, pass `--dart-define-from-file=.env.local` with the token `buoy login` wrote, or sign in with a code. Sims connect on their own. A real phone passes `socketUrl: 'http://<lan-ip>:42831'`.
+
+### Apps get a dev token from the MCP
+
+When Buoy Desktop is not open, the MCP runs its own broker. Then it gives dev tokens to apps on this computer, like Desktop does. Each one shows as a line in the MCP log. See [Sign in once on your computer](./sign-in#apps-on-this-computer-get-buoy-by-themselves).
+
+Your test apps follow this sign-in too. Run `buoy logout`, and they sign out within about 15 seconds. See [Sign out or switch accounts](./sign-in#sign-out-or-switch-accounts).
+
+Its broker also runs `adb reverse` for each Android phone on USB, every 5 seconds. So a USB phone finds the MCP with no Desktop. Set `BUOY_ADB_REVERSE=0` to turn that off.
+
+The MCP also renews the dev tokens that `buoy login` wrote into your apps. It does this when it starts, and every 12 hours.
 
 The generated npx entry launches `@buoy-gg/mcp@latest` and may need registry access. Review package updates and verify the connected device after restarting your editor.
 

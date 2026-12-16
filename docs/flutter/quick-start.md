@@ -41,19 +41,21 @@ MaterialApp(
 
 A small grip shows at the right edge of your app. Tap it to bring Buoy out. Then tap Buoy to open the menu.
 
-Sign in from your app folder. Your browser opens, and you click Allow. This writes a dev token to `.env.local`:
+Sign in on your computer. Open [Buoy Desktop](../desktop) and sign in, or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Then run the app with that file. `BuoyDevTools` reads the token by itself:
+Your browser opens, and you click Allow. Keep Desktop or the MCP open. Then run a debug build in an iOS sim or an Android emulator. `BuoyDevTools` gets a dev token from Desktop or the MCP by itself. You don't need `--dart-define`.
+
+An iPhone, or a phone on Wi-Fi, needs one more step. An Android phone on USB does not. Run the same command in your app folder. It writes a dev token to `.env.local`. Then run the app with that file:
 
 ```bash
 flutter run --dart-define-from-file=.env.local
 ```
 
-The token works for 30 days. Then run `buoy login` again.
+The token works for 30 days. Desktop, the MCP and `buoy login` write a new one when it has less than 10 days left. Run the app again to use it.
 
 See [Installation](./installation) for a complete app example and SDK requirements.
 
@@ -135,4 +137,4 @@ Run `flutter pub add buoy`, then wrap your app in `BuoyDevTools` via `MaterialAp
 
 ### Do I need a license key to try it?
 
-No. Sign in with a Free or Pro account, using `buoy login`. A key still works if you have one. Pro adds paid features, like the full MCP. It does not turn on the Flutter widget in profile or release mode.
+No. Sign in with a Free or Pro account, in Buoy Desktop or with `buoy login`. A key still works if you have one. Pro adds paid features, like the full MCP. It does not turn on the Flutter widget in profile or release mode.

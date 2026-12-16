@@ -60,7 +60,7 @@ npm install @buoy-gg/core @buoy-gg/network
 npx --package=@buoy-gg/core buoy login
 ```
 
-Mounting the menu, loading your key and adding more tools are covered in the [Quick start](https://buoy.gg/buoy/latest/docs/quick-start). You need a debug build and a Free or Pro Buoy account. Core and Network run in Expo Go.
+Keep Buoy Desktop or the MCP open on your computer. Then an app in a sim gets Buoy by itself. You don't need a key file. Sign out of Desktop, and your test apps sign out too. See [Sign in with Buoy](https://buoy.gg/buoy/latest/docs/sign-in). The [Quick start](https://buoy.gg/buoy/latest/docs/quick-start) shows how to mount the menu and add more tools. It also shows how to load a key on a real phone. You need a debug build and a Free or Pro Buoy account. Core and Network run in Expo Go.
 
 ## See it work
 

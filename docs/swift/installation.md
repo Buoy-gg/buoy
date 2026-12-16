@@ -39,19 +39,27 @@ Import it with `import Buoy`. Every tool is part of that one module.
 
 ## Sign in
 
-Sign in from your project folder:
+Sign in on your Mac. Open Buoy Desktop and sign in, or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Your browser opens buoy.gg. Click Allow. Then the command writes a dev token to `.env.local` as `BUOY_LICENSE_KEY`. It adds that file to your `.gitignore`, if you have one.
+Your browser opens buoy.gg. Click Allow.
+
+Keep Desktop or the MCP open. Then a Debug build in the iOS Simulator asks it for a dev token. Buoy saves the token in the Keychain and gets a new one before it runs out. You don't need a key in your Xcode scheme. See [Sign in once on your computer](../sign-in#sign-in-once-on-your-computer).
+
+Sign out of Desktop, and the app signs out within about 15 seconds. Sign in again, and Buoy comes back by itself. See [Sign out or switch accounts](../sign-in#sign-out-or-switch-accounts).
+
+### A token in your project
+
+An iPhone or iPad can't ask your Mac for a token. For a device, run `buoy login` in your project folder. Then the command writes a dev token to `.env.local` as `BUOY_LICENSE_KEY`. It adds that file to your `.gitignore`, if you have one.
 
 Now put the token in your Xcode Run scheme. Open **Product > Scheme > Edit Scheme > Run > Arguments**. Add `BUOY_LICENSE_KEY` under Environment Variables. Its value is in `.env.local`. Leave **Shared** off for the scheme, so the token stays out of git.
 
 Buoy reads `BUOY_LICENSE_KEY` by itself when `Buoy.start` runs. Xcode sets it only when it runs the app from that scheme. After you get a new token, run the app from Xcode again.
 
-A dev token works in dev builds for 30 days. Then run `buoy login` again. It opens nothing in a TestFlight or App Store build.
+A dev token works in dev builds for 30 days. `buoy login` writes a new one to `.env.local` when it has less than 10 days left. Desktop and the MCP do too. Copy the new value to your scheme. A dev token opens nothing in a TestFlight or App Store build.
 
 ### Test builds
 

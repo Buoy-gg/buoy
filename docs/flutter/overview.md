@@ -71,7 +71,7 @@ MaterialApp(
 )
 ```
 
-The umbrella registers its bundled tools. If you add tools one by one, call each one's register function. Sign in with `npx --package=@buoy-gg/core buoy login`. Then run `flutter run --dart-define-from-file=.env.local`. See [Sign In](./installation#sign-in).
+The umbrella registers its bundled tools. If you add tools one by one, call each one's register function. Sign in with `npx --package=@buoy-gg/core buoy login`, or in Buoy Desktop. Keep Desktop or the MCP open, and a debug build in a sim gets a dev token by itself. On an iPhone or a phone on Wi-Fi, run `buoy login` in your app folder. Then run `flutter run --dart-define-from-file=.env.local`. See [Sign In](./installation#sign-in).
 
 ## Build Your Own Tools
 

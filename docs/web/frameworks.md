@@ -231,10 +231,10 @@ Buoy reads the rest from the phone app on its own:
 ### Connect to Desktop
 
 - **iOS Simulator:** works as is.
-- **Android emulator:** works once you add the settings below. Buoy reaches your Mac at `10.0.2.2`.
-- **Android phone over USB:** run `adb reverse tcp:42831 tcp:42831`.
+- **Android emulator:** works once you add the settings below. Buoy reaches your computer at `10.0.2.2`.
+- **Android phone over USB:** uses `localhost`. Desktop and the MCP run `adb reverse` for you.
 - **Live reload (`server.url`):** Buoy uses your dev server's host.
-- **Anything else,** such as an iPhone without live reload: pass `externalSync={{ socketURL: 'http://192.168.1.20:42831' }}` with your Mac's address.
+- **Anything else,** such as an iPhone without live reload: pass `externalSync={{ socketURL: 'http://192.168.1.20:42831' }}` with your computer's address.
 - **Android with a custom `server.hostname`:** pass `socketURL` too. Buoy can't tell that page from live reload.
 
 Android blocks plain `http` and `ws` from the app by default. Allow them in debug builds only:
@@ -426,6 +426,8 @@ The Desktop connection has its own production switch: pass `externalSync={{ enab
 `buoy login` writes the dev token to a variable your framework shows to the browser. It picks the name from your `package.json`. Vite, React Router and TanStack Start use `VITE_BUOY_KEY`. Next.js uses `NEXT_PUBLIC_BUOY_KEY`.
 
 `BuoyDevTools` reads either one by itself. In Next.js, `FloatingDevTools` reads `NEXT_PUBLIC_BUOY_KEY` by itself too. A Vite app that uses `FloatingDevTools` passes `licenseKey={import.meta.env.VITE_BUOY_KEY}`.
+
+You may not need the file at all. Keep Buoy Desktop or the MCP open. Then a dev server on `localhost` gets a dev token by itself. See [Sign in with Buoy](../sign-in#apps-on-this-computer-get-buoy-by-themselves).
 
 ## Other frameworks
 

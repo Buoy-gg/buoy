@@ -22,7 +22,7 @@ npm install @buoy-gg/core @buoy-gg/network
 npx --package=@buoy-gg/core buoy login
 ```
 
-Put `<FloatingDevTools />` inside your app's providers. The login command signs you in. It writes a dev token for dev builds. On Expo, the token goes in `.env.development.local`. Buoy reads it by itself. React Native CLI apps get `BUOY_KEY` in `.env.local`. Pass it to `Buoy.init` with your own env setup. A key from buoy.gg still works as a backup.
+Put `<FloatingDevTools />` inside your app's providers. The login command signs in your computer. Or sign in from Buoy Desktop. Keep Buoy Desktop or the MCP open. Then dev builds in sims, emulators, Android phones on USB and on `localhost` get a dev token by themselves. You don't need a key file. Sign out on your computer, and your test apps sign out too. In an app folder, the command also writes a dev token for dev builds. Use that on a real iPhone on USB or a phone on Wi-Fi. On Expo, the token goes in `.env.development.local`. Buoy reads it by itself. React Native CLI apps get `BUOY_KEY` in `.env.local`. Pass it to `Buoy.init` with your own env setup. A key from buoy.gg still works as a backup, for CI and release builds too. See [Sign in with Buoy](https://buoy.gg/buoy/latest/docs/sign-in).
 
 The [Quick start](https://buoy.gg/buoy/latest/docs/quick-start) walks through the full setup, and [every tool](https://buoy.gg/buoy/latest/docs/overview) has its own guide.
 

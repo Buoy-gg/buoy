@@ -30,13 +30,15 @@ Add other tools the same way. Your app doesn't need React Native or Expo.
 
 ## 2. Sign in
 
-From the app directory:
+Open [Buoy Desktop](../desktop) on your computer and sign in. Or run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-In a Vite app, the CLI writes a dev token as `VITE_BUOY_KEY` in `.env.development.local`. Restart the dev server afterward. The token works in dev builds for 30 days. Keys still work too: see [Sign in with Buoy](../sign-in#keys-still-work).
+Keep Desktop or the MCP open. Then a dev server on `localhost` gets a dev token from it by itself. You don't need a key file. Your dev server must set `NODE_ENV` to `development`. Vite does this, so don't set `NODE_ENV=production` in your shell. See [Sign in once on your computer](../sign-in#sign-in-once-on-your-computer).
+
+To put a token in a file instead, run the same command in the app directory. In a Vite app, the CLI writes a dev token as `VITE_BUOY_KEY` in `.env.development.local`. Restart the dev server afterward. The token works in dev builds for 30 days. Keys still work too: see [Sign in with Buoy](../sign-in#keys-still-work).
 
 ## 3. Add the Vite plugin
 
@@ -72,7 +74,7 @@ export function App() {
 }
 ```
 
-`BuoyDevTools` reads the `VITE_BUOY_KEY` that `buoy login` wrote.
+`BuoyDevTools` reads the `VITE_BUOY_KEY` that `buoy login` wrote. With no key, it asks Desktop or the MCP for one.
 It shows Buoy in dev builds.
 Release builds don't load Buoy's tools or menu.
 They still load the early hook.

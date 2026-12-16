@@ -14,13 +14,15 @@ Connect an MCP client to supported Buoy tools in a running app. Read captured st
 
 ## Install
 
-Sign in first. Run this in your app's folder:
+Sign in first. You can run this in any folder:
 
 ```bash
 npx --package=@buoy-gg/core buoy login
 ```
 
-Your browser opens buoy.gg. Click Allow. This signs in your computer. The MCP uses that sign-in, so it needs no key. As a backup, it reads a key from the env files in the folder it runs in.
+Your browser opens buoy.gg. Click Allow. This signs in your computer. The MCP uses that sign-in, so it needs no key. Buoy Desktop and Buoy Web share it too. Sign out in any of them, and all of them sign out. Not signed in yet? The MCP opens the sign-in page for you the first time a tool needs it.
+
+When Desktop is not open, the MCP gives dev tokens to dev builds. This works in sims, emulators, Android phones on USB and web dev servers on `localhost`. It runs `adb reverse` for USB phones too. Set `BUOY_ADB_REVERSE=0` to turn that off. Your test apps follow your computer's sign-in. Sign out, and they sign out within about 15 seconds. As a backup, the MCP reads a key from the env files in the folder it runs in. See [Sign in with Buoy](https://buoy.gg/buoy/latest/docs/sign-in).
 
 Then set up the MCP:
 
