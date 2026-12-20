@@ -115,7 +115,30 @@ The farm runs `chrome-headless-shell` from Chrome for Testing, at one fixed vers
 | Programs | 7 | 4 |
 | Ready to use | 0.6 to 1.3 s | about 0.4 s |
 
-On a Mac, each Chrome draws with the Mac's GPU, like a lone Chrome. Without the GPU, Chrome draws on the CPU. Then pages with lots of WebGL or canvas run far slower. On our test Mac, a WebGL page with 20,000 lights ran at 11 fps on the CPU. It ran at 60 fps on the GPU. Our test app used the same memory either way. To draw on the CPU anyway, add `--no-gpu`. Don't compare speed that way.
+## Profiles: fast, slim and full
+
+Chrome Farm v2 starts each Chrome with lean GPU and slim memory flags by default (`--profile fast`). It uses Metal on Mac and Direct3D 11 on Windows. It also trims V8 memory and puts the web helper in the main app.
+
+Pick a profile for your box:
+
+| Profile | Flag | Best for | What it does |
+|---|---|---|---|
+| **fast** (default) | `--profile fast` | Fast tests on most computers | Lean GPU, full V8 heap, 28% to 68% less RAM, 95% less Windows VRAM |
+| **slim** | `--slim` | Small RAM boxes (16 to 32 GB), CI runners, 100+ open tabs | Adds low-memory mode. Cuts Chrome RAM by about half |
+| **full** | `--gpu-full` | Heavy 2D canvas speed checks | Turns full GPU compositing back on |
+
+On our M5 Max (18 cores, 128 GB), we ran 1,218 real browser tests across 8 parallel shards:
+
+| Mode (8 shards) | Time | Chrome RAM | Programs |
+|---|---|---|---|
+| Stock Chrome (no farm) | 88.3 s | 13.1 GB | 57 |
+| Chrome Farm v1 (`--gpu-full`) | 80.7 s | 11.0 GB | 36 |
+| **Chrome Farm v2 (`fast`, default)** | **62.8 s** | **8.4 GB** | **28** |
+| **Chrome Farm v2 (`--slim`)** | **70.5 s** | **6.0 GB** | **28** |
+
+On a 16 GB Linux CI box running 1,211 tests, stock Chrome and v1 both hit the low-RAM guard. Only `--slim` finished every test, with 5 to 6.5 GB still free.
+
+To draw on the CPU anyway, add `--no-gpu`. Heavy WebGL and canvas pages run slower that way, so do not compare speed with `--no-gpu`.
 
 Every Chrome gets its own profile, so storage and cookies never mix. A fixed version means no surprise updates and no Chrome experiments that change results between runs.
 
@@ -199,19 +222,20 @@ Each Chrome is a full copy of your app. If your app calls a server when it start
 ## Farm commands
 
 ```bash
-npx -y @buoy-gg/mcp@latest farm chrome setup            # get the farm's Chrome
-npx -y @buoy-gg/mcp@latest farm chrome up 8 --url <app> # start 8
-npx -y @buoy-gg/mcp@latest farm chrome list             # memory, CPU and addresses
-npx -y @buoy-gg/mcp@latest farm chrome reset --all      # clear storage, reload the app
-npx -y @buoy-gg/mcp@latest farm chrome pause --all      # keep pages, use no CPU
-npx -y @buoy-gg/mcp@latest farm chrome resume --all     # wake them
-npx -y @buoy-gg/mcp@latest farm chrome shot <id> a.png  # save a screenshot
-npx -y @buoy-gg/mcp@latest farm chrome down --all       # close them
-npx -y @buoy-gg/mcp@latest farm chrome doctor           # cores, memory, suggested counts
-npx -y @buoy-gg/mcp@latest farm chrome stop             # close all and stop the farm
+npx -y @buoy-gg/mcp@latest farm chrome setup                    # get the farm's Chrome
+npx -y @buoy-gg/mcp@latest farm chrome up 8 --url <app>         # start 8 (fast profile)
+npx -y @buoy-gg/mcp@latest farm chrome up 8 --url <app> --slim  # lowest RAM profile
+npx -y @buoy-gg/mcp@latest farm chrome list                     # memory, CPU and addresses
+npx -y @buoy-gg/mcp@latest farm chrome reset --all              # clear storage, reload the app
+npx -y @buoy-gg/mcp@latest farm chrome pause --all              # keep pages, use no CPU
+npx -y @buoy-gg/mcp@latest farm chrome resume --all             # wake them
+npx -y @buoy-gg/mcp@latest farm chrome shot <id> a.png          # save a screenshot
+npx -y @buoy-gg/mcp@latest farm chrome down --all               # close them
+npx -y @buoy-gg/mcp@latest farm chrome doctor                   # cores, real free RAM, suggested counts
+npx -y @buoy-gg/mcp@latest farm chrome stop                     # close all and stop the farm
 ```
 
-Add `--desktop` for a 1280 × 800 window. The default is a phone: 402 × 874 at 3x, with touch.
+Add `--desktop` for a 1280 × 800 window. The default is a phone: 402 × 874 at 3x, with touch. Add `--slim` for tight-RAM boxes or `--gpu-full` for full GPU compositing.
 
 ## From an agent
 
@@ -231,6 +255,7 @@ An agent's quiet windows and `all: true` only reach its own Chromes. Other agent
 
 ## Limits
 
-- Mac first. Linux and Windows are not tested yet. There the farm doesn't pick the GPU yet. Quiet windows and pausing use Unix signals, so Windows needs more work.
+- Works on macOS, Windows (10 and 11), and Linux (x64 and ARM64). Pause works on Mac and Linux with Unix signals. On Windows it uses `NtSuspendProcess`.
+- `--boost` needs a Mac with Xcode's command line tools.
 - Chromes run without a window. You see them through screenshots.
 - Speed numbers come from your computer. Compare ideas inside one run.

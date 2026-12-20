@@ -4,6 +4,7 @@ This is the engine behind Ask Buoy. It has no screen of its own. It does not imp
 
 Here is what it holds:
 
+- **Short requests.** Ask Buoy can fix a typo like `go offlne` on the device. Set `context.askFix` to `"off"` to skip this step.
 - **Tool list.** All Buoy tool actions come from one source file. Each action has a JSON Schema for its params. The params are checked before the action runs. Each action is marked as a read, a write or a destructive change. Some actions need a dev build. In a release build, the engine turns those down and says why. It never fakes a win.
 - **Turn loop.** It streams from the model in the Anthropic or OpenAI wire shape. It uses prompt caching when the provider has it. It runs tools and lets reads that don't depend on each other run side by side. It hides secrets in results by field name and by how the value looks. It drops Buoy's own web calls. It spots loops. It shrinks old history before it drops rounds. It caps steps and time. Every `done` has a `stopReason`. Rounds that hold a change still in place are dropped last. A throttled or too-big request is tried again only if the stream gave nothing back, so nothing runs twice.
 - **Evidence store.** It keeps every result in full, after secrets are hidden. Results over 24k get cut for the model. `ask-buoy.retrieve` can read any part of the full result. It can also show what the model saw before a write. It lives in memory for one session and is never saved.

@@ -5,7 +5,7 @@ id: tools-sim-farm
 description: "Run Buoy Optimize on many slim iOS simulators or Android emulators at once. Your AI agent gives each speed idea its own sim, checks looks and memory on all of them, then times the best on one quiet sim."
 ---
 
-The Sim Farm runs many iOS sims and Android phones on one Mac for [Buoy Optimize](../optimize). Optimize has your AI agent build many ideas to make a slow screen faster. The farm gives each idea its own sim, so the agent can check them all at once. It's free with a Buoy account.
+The Sim Farm runs many slim iOS sims and Android phones on one computer. Use it to split slow test suites across many phones, or to test many speed ideas at once with [Buoy Optimize](../optimize). It is free with a Buoy account.
 
 <!-- ::tool-film id="sim-farm" -->
 
@@ -40,7 +40,7 @@ Use buoy optimize and the sim farm on the chat screen. Stop after 30 minutes.
 
 ## Start
 
-1. Set up the [Buoy MCP](../mcp) in your editor. Run `npx -y @buoy-gg/mcp@latest init` in your app's folder. It also adds the `buoy-optimize` skill.
+1. Set up the [Buoy MCP](../mcp) in your editor. Run `npx -y @buoy-gg/mcp@latest init` in your app's folder. It adds the `buoy-sim-farm` and `buoy-optimize` skills.
 2. Add [Bench](./perf-monitor) (`@buoy-gg/perf-monitor`) to your app. Optimize uses it to time each idea.
 3. Build your app as a development build: for the iOS simulator (the farm needs the `.app` file), or for Android (a debug `.apk`, see [Android](#android)).
 4. Ask your agent to use buoy optimize and the sim farm on your slow screen or component.
@@ -98,24 +98,45 @@ We checked these numbers on a real iPhone SE. A test app grew until the phone cl
 
 The profile never stops a launch. If it can't load, the app starts as a plain sim app, and `sim_farm_status` says why.
 
+## What works where
+
+| OS | iOS sims | Android phones | Notes |
+|---|---|---|---|
+| macOS (Apple Silicon and Intel) | Yes (needs Xcode) | Yes (Apple Metal GPU) | Use macOS 27+ for iOS 26.5 sims; use iOS 26.3 on macOS 26 |
+| Windows 10 and Windows 11 | No | Yes (WHPX or AEHD, shared `ram.img`) | Needs Windows Hypervisor Platform or AEHD |
+| Linux | No | Yes (KVM, shared `ram.img`) | Auto software drawing on headless servers with no GPU |
+
+## Run tests on many sims
+
+You do not need Optimize to use the farm. Ask your agent to split a slow test suite across many phones:
+
+```text
+Use the buoy sim farm to run our e2e tests across 8 Android phones.
+```
+
+The `buoy-sim-farm` skill tells the agent how to queue test files, give each worker its own sim id or Android serial, retry flakes, and close every phone when done.
+
 ## Android
 
 <!-- ::tool-film id="sim-farm-android" -->
 
-The farm runs Android too. Ask your agent the same way:
+The farm runs Android on Mac, Windows, and Linux. Ask your agent the same way:
 
 ```text
 Use buoy optimize and the sim farm on our slow feed screen on Android.
 ```
 
-The agent makes a template from your app's debug `.apk`. The template boots a slim Android phone once. It installs your app and saves the phone. Each copy then starts from that save in about 2 s, with your app on it. A copy throws its changes away when it closes, so every idea starts clean.
+The agent makes a template from your app's `.apk`. The template boots a slim Android phone once. It installs your app and saves the phone. Each copy then starts from that save in about 1 to 2 s, with your app ready. A copy drops its changes when it closes, so every run starts clean.
 
-- **Phone.** A copy acts like a real Android phone: a 3 GB low-end phone by default. It has that phone's RAM, cores, screen and app memory limit. If Android closes the app for memory, the agent marks that idea out.
-- **GPU.** Copies draw with your Mac's GPU, even with no window.
+- **Phone presets.** Pick the phone size that fits the job:
+  - `android-3gb` (default): a real 3 GB low-end phone for speed and memory tests.
+  - `android-slim-1536` (or `slim`): 1.5 GB RAM, 2 cores, 30 Hz screen. Great for running tests on many copies.
+  - `android-slim-1024` (or `ultra-slim`): 1 GB RAM, 2 cores, 540x960, 30 Hz screen. Packs many light copies.
+  - `android-slim-360` (or `compact`): 1 GB RAM, 2 cores, 360x800 at 160 dpi, 30 Hz screen. Keeps the normal app layout with the fewest pixels and fastest shots (tested up to 68 smooth live copies on a 128 GB Mac). Never time fps on slim presets because their 30 Hz screen caps frame rate.
+- **Pause and wake.** Call `farm android pause --all` (or `sim_farm_action` `pause`) to freeze idle copies at near-zero CPU. Wake them in under a second with `resume`.
+- **GPU.** Copies use your computer's GPU when present, and fall back to software drawing on headless Linux or Windows hosts with no GPU.
+- **Shared memory on Windows and Linux.** Copies share one copy-on-write `ram.img` file so each copy uses about 1 GB of real RAM.
 - **Your other tools.** The farm runs its own adb server (port 5137), so `adb kill-server` in another tool can't drop a copy. Android Studio doesn't list them.
-- **Room.** A copy uses about 4.3 GB of your Mac's memory, more than a slim iOS sim. `sim_farm_status` says how many more fit.
-
-On our test Mac, a clean phone took 3.4 s instead of 35 s. The app started in 486 ms instead of 1,362 ms. A second phone took 2 s. In Android Studio, you copy the phone, then boot it and add your app. That took over 39 s.
 
 First, get the Android tools once. The farm can use Android Studio's SDK, or download its own (about 1.2 GB). Without Android Studio, this shows Google's license and the line to accept it:
 
@@ -126,8 +147,10 @@ npx -y @buoy-gg/mcp@latest farm android setup
 Then you can also run copies yourself:
 
 ```bash
-npx -y @buoy-gg/mcp@latest farm android template --apk app-debug.apk --reverse 8081:8081
-npx -y @buoy-gg/mcp@latest farm android up 2      # two copies in a few seconds
+npx -y @buoy-gg/mcp@latest farm android template --apk app-debug.apk --phone android-slim-1536 --reverse 8081:8081
+npx -y @buoy-gg/mcp@latest farm android up 4      # four copies in a few seconds
+npx -y @buoy-gg/mcp@latest farm android pause --all
+npx -y @buoy-gg/mcp@latest farm android resume --all
 npx -y @buoy-gg/mcp@latest farm android list
 npx -y @buoy-gg/mcp@latest farm android down --all
 ```
@@ -157,10 +180,11 @@ The phone must be unlocked and trust your Mac. The tiny app needs a paid Apple D
 
 ## Limits
 
-- Macs only. Android is tested on Apple Silicon Macs.
+- iOS sims need a Mac with Xcode. Android copies run on macOS, Windows 10/11, and Linux.
 - Buoy Desktop shows pictures of Android copies, but they have no window to open.
 - The farm reads each copy's Buoy id from a debug build. A release build can join Buoy, but the farm can't tell which copy runs it.
-- The phone profile doesn't make the app slower. Speed still comes from your Mac.
+- Slim Android presets (`android-slim-1536`, `android-slim-1024`, `android-slim-360`) turn off GPS and cap refresh at 30 Hz. Use `android-3gb` for speed or GPS tests.
+- The phone profile doesn't make the app slower. Speed still comes from your computer.
 - Web views in your app run in their own process, and the phone profile doesn't cover them.
 - Compare fixes inside one run. Numbers from an older run may not match.
 
@@ -168,14 +192,14 @@ The phone must be unlocked and trust your Mac. The tiny app needs a paid Apple D
 
 | Tool | What it does |
 |---|---|
-| `sim_farm_status` | Sims, free memory and disk, what's in use, each app's peak memory |
-| `sim_farm_setup` | Makes a template from your `.app` or `.apk`, or adds and removes iOS sims |
-| `sim_farm_acquire` | Takes sims for a run, with a goal and a label for each sim. `platform: "android"` takes Android copies |
-| `sim_farm_action` | Resets, rebuilds, launches, opens a URL, takes a picture, or installs a new `.apk` on a copy |
-| `sim_farm_lock` | Holds the speed-test lock |
-| `sim_farm_report` | Sends a short note you can read in Desktop |
+| `sim_farm_status` | Host OS and warnings, sims, free memory and disk, room per preset, what's in use |
+| `sim_farm_setup` | Makes a template from your `.app` or `.apk` (auto-picks iOS runtime; supports slim Android presets), or resizes iOS pool |
+| `sim_farm_acquire` | Takes sims or Android copies for a run, with a goal, labels, targeting hints, and cleanup reminder |
+| `sim_farm_action` | Resets, rebuilds, launches, opens a URL, takes a picture, installs an `.apk`, or pauses/resumes Android copies |
+| `sim_farm_lock` | Holds the speed-test lock (`perf-slot`) |
+| `sim_farm_report` | Sends a short note and test counts you can read in Desktop |
 | `sim_farm_extend` | Asks for more time on a run |
-| `sim_farm_release` | Gives sims back |
-| `sim_farm_finish` | Ends a run with a result |
+| `sim_farm_release` | Gives sims back inside a run |
+| `sim_farm_finish` | Ends a run with a result and closes/frees all held sims |
 
-The `buoy-optimize` skill tells the agent when to use each tool. The agent can also take farm sims for other work, like running your tests on many sims.
+The `buoy-sim-farm` and `buoy-optimize` skills tell the agent when to use each tool.

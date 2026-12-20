@@ -98,7 +98,8 @@ The MCP also has 3 prompts: `proof-review`, `proof-quick` and `proof-fix`.
 - A `count` bug check gets one circle for each copy.
 - Text fields that hold text are blacked out. Password fields always are.
 - After a fix, each title ends with **Fixed**, **Still broken** or **Can't tell**.
-- "Before" has a red circle. "Now" has a green circle for **Fixed**. It has a red circle for **Still broken** or **Can't tell**.
+- "Before" has a red circle. "Now" (or "After" on a new-PR run) has a green circle for **Fixed**. It has a red circle for **Still broken** or **Can't tell**.
+- Portrait and square comparison pairs (Before / After, Before / Now, Before step / After step) sit side-by-side automatically (`layout: "auto"`). Wide desktop and web screenshots stack at full width so text stays sharp. Pass `layout: "side_by_side"` or `"stacked"` to `proof_sheet` to override.
 - A long picture is split into more files, like `sheet-2.png`.
 - In the HTML sheet, click a picture to see it big. Hold Ctrl or Cmd and scroll to zoom. You can also use the + and - buttons. Scroll or drag to move the picture.
 

@@ -122,6 +122,16 @@ Your server must check the token and the user. It should limit which models and 
 
 Send *"List the installed tools."* You should see a short list of your tools. Nothing in the app should change. Then ask it to read one web call. Check that the answer matches the Network tool.
 
+## Short requests
+
+Ask Buoy checks short requests for typos on your device. It uses words from your app. For example, `go offlne` can turn off web calls. If the AI gets your request, it sees what you typed.
+
+You can set these options in `askBuoy.context`.
+
+- `askFix` starts at `"on"`. Set it to `"off"` to skip typo checks.
+- `screenMatch` starts at `"local"`. A clear match can open a screen right away. Use `"hint"` to let the AI pick from a list. Use `"off"` to skip the match.
+- `controlMatch` starts at `"hint"`. Buoy tells the AI which controls fit. Use `"local"` to let Buoy tap a match or fill a search box on its own. Use this only if you know what each tap does. Use `"off"` to skip the match.
+
 ## Changes and Undo
 
 By default it reads and makes normal changes right away. Big changes, like wiping storage, wait for your tap. The changes bar at the top counts what it changed. Tap **Undo** to put most of it back. A change it can't undo is marked **permanent**. You can also type *"undo that"*.

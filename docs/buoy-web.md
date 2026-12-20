@@ -95,7 +95,9 @@ This takes out the helper. On Windows it takes out the keys too. Your editors ke
 
 Each step is a real mouse click or key press. The reply says what changed on the page. So the AI rarely needs to read the page again. That's what makes it fast. When a page changes a lot, the reply shows only the first lines. After `wait`, it shows the lines near the text it waited for.
 
-The tools are `open`, `read`, `click`, `type`, `key`, `wait`, `scroll`, `drag`, `hover`, `select`, `tabs`, `dialog` and `logs`. Your AI coding tool also gets `upload` and `screenshot`.
+The tools are `open`, `read`, `click`, `type`, `key`, `wait`, `scroll`, `drag`, `hover`, `select`, `tabs`, `dialog` and `logs`. Your AI coding tool also gets `upload`, `screenshot` and `close`.
+
+Call `close` to shut the tabs Buoy opened. Buoy also closes them when your editor ends the session. In Chrome, click Cancel on the debug bar to keep a tab.
 
 `read` keeps the lines of code, diffs and text files. Each line is cut at 500 letters. A long page ends with "Use read with from: N". Pass that `from` to see the next part.
 
