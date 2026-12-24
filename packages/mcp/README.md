@@ -22,7 +22,7 @@ npx --package=@buoy-gg/core buoy login
 
 Your browser opens buoy.gg. Click Allow. This signs in your computer. The MCP uses that sign-in, so it needs no key. Buoy Desktop and Buoy Web share it too. Sign out in any of them, and all of them sign out. Not signed in yet? The MCP opens the sign-in page for you the first time a tool needs it.
 
-When Desktop is not open, the MCP gives dev tokens to dev builds. This works in sims, emulators, Android phones on USB and web dev servers on `localhost`. It runs `adb reverse` for USB phones too. Set `BUOY_ADB_REVERSE=0` to turn that off. Your test apps follow your computer's sign-in. Sign out, and they sign out within about 15 seconds. As a backup, the MCP reads a key from the env files in the folder it runs in. See [Sign in with Buoy](https://buoy.gg/buoy/latest/docs/sign-in).
+When Desktop is not open, the MCP gives dev tokens to dev builds. This works in sims, emulators, Android phones on USB and web dev servers on `localhost`. It runs `adb reverse` for USB phones and emulators too. Set `BUOY_ADB_REVERSE=0` to turn that off. Your test apps follow your computer's sign-in. Sign out, and they sign out within about 15 seconds. As a backup, the MCP reads a key from the env files in the folder it runs in. See [Sign in with Buoy](https://buoy.gg/buoy/latest/docs/sign-in).
 
 Then set up the MCP:
 
@@ -101,6 +101,17 @@ npx -y @buoy-gg/mcp@latest phone-pair <udid or serial>
 ```
 
 See the [Phone Control guide](https://buoy.gg/buoy/latest/docs/tools/phone-control).
+
+## Buoy Proof
+
+Use `proof_sheet` to save a check in Buoy Desktop.
+Set `runKind` to `review` to check a PR.
+Use `pr` to make one from your branch.
+Use `showSteps` on `proof_issue` or `proof_web` to pick the shots.
+For a lost draft, type, leave, then come back.
+Pass `[1, 2]` to show the first two steps.
+Proof adds the last shot. Pass `[]` if that shot says it all.
+See the [Proof guide](https://buoy.gg/buoy/latest/docs/tools/proof).
 
 ## Design review
 

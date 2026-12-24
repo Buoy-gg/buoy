@@ -121,7 +121,7 @@ Install `@buoy-gg/storage` and open the Storage tool from the floating menu — 
 
 ### Does it support MMKV?
 
-Yes. Register each MMKV instance, then select it with the backend filter. SecureStore requires explicit key registration too.
+Yes. Register each MMKV instance, then select it with the backend filter. Your app does not need AsyncStorage for this. SecureStore requires explicit key registration too.
 
 ## Web support
 

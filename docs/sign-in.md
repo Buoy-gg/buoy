@@ -39,7 +39,7 @@ Only dev builds ask. A release build never does.
 
 On the web, a page asks only when its dev server sets `NODE_ENV` to `development`. `vite`, `next dev`, webpack in dev mode and Expo do this. A package you linked from another folder gets it too. Does your shell set `NODE_ENV=production`? Then the page won't ask. Unset it and start the dev server again. `vite preview` and a built site never ask.
 
-An Android phone on USB reaches your computer through `adb reverse`. Buoy Desktop runs it for you. The MCP runs it too, when Desktop is not open. To stop the MCP from doing it, set `BUOY_ADB_REVERSE=0`.
+An Android phone on USB reaches your computer through `adb reverse`. Emulators can use it too. Buoy Desktop runs it for you. The MCP runs it too, when Desktop is not open. To stop the MCP from doing it, set `BUOY_ADB_REVERSE=0`.
 
 An iPhone on USB, or any phone on Wi-Fi, can't ask your computer for a token. On those, sign in one time with the QR code card, like before. See [Phones and test builds](#phones-and-test-builds). Or run `buoy login` in your app's folder, so the token goes in a file.
 

@@ -98,7 +98,8 @@ Restart Metro after installing it. In development, `FloatingDevTools` detects th
 Need to point somewhere else? Pass `socketURL` in the `externalSync` prop:
 
 - **Expo tunnel mode** — the derived host is the tunnel domain, which has no broker; pass your machine's LAN IP explicitly.
-- **Android over USB:** Desktop and the MCP run `adb reverse` for you. You don't need a `socketURL`. A real phone keeps `localhost`. Only emulators use `10.0.2.2`.
+- **Android over USB:** Desktop and the MCP run `adb reverse` for you. You don't need a `socketURL`. A real phone keeps `localhost`.
+- **Android emulator:** Desktop and the MCP run `adb reverse` here too. A React Native app tries `localhost` first. If nothing answers, it tries `10.0.2.2`. The address Metro gave comes last. If `localhost` can't be used and the link breaks, it can take about 20 seconds to come back.
 - **Broker on another machine** — pass that machine's `http://<ip>:42831`.
 
 ```tsx
@@ -253,7 +254,7 @@ Download Buoy Desktop for macOS, Windows, or Linux and open your app with Buoy r
 
 ### Which port does Buoy Desktop use?
 
-Buoy tools sync to a local broker on port 42831. Launch Buoy Desktop first — it starts the broker and auto-detects devices. For Android phones on USB, Desktop and the MCP run `adb reverse` for you.
+Buoy tools sync to a local broker on port 42831. Launch Buoy Desktop first — it starts the broker and auto-detects devices. For Android phones on USB and emulators, Desktop and the MCP run `adb reverse` for you.
 
 ### Can I use it with a release build?
 

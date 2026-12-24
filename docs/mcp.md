@@ -96,7 +96,7 @@ When Buoy Desktop is not open, the MCP runs its own broker. Then it gives dev to
 
 Your test apps follow this sign-in too. Run `buoy logout`, and they sign out within about 15 seconds. See [Sign out or switch accounts](./sign-in#sign-out-or-switch-accounts).
 
-Its broker also runs `adb reverse` for each Android phone on USB, every 5 seconds. So a USB phone finds the MCP with no Desktop. Set `BUOY_ADB_REVERSE=0` to turn that off.
+Its broker also runs `adb reverse` for each Android phone on USB and each emulator. It checks every 5 seconds. So they find the MCP with no Desktop. If the port already has a rule, Buoy leaves it alone. Set `BUOY_ADB_REVERSE=0` to turn that off.
 
 The MCP also renews the dev tokens that `buoy login` wrote into your apps. It does this when it starts, and every 12 hours.
 
