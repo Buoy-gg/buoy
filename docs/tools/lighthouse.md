@@ -2,19 +2,19 @@
 title: Lighthouse
 seoTitle: "Buoy Lighthouse: run Google Lighthouse on every page of your web app"
 id: tools-lighthouse
-description: "Run Google Lighthouse on every page of a web app. Buoy finds the pages, tests them in Chrome, and gives each page four scores. Use it from Buoy Desktop, your AI agent or a terminal."
+description: "Run Google Lighthouse on every page of a web app. Buoy finds the pages, tests many at once in Chrome, and gives each page four scores. Use it from Buoy Desktop, your AI agent or a terminal."
 ---
 
 Buoy Lighthouse runs Google Lighthouse on every page of your web app. You give it your site. It finds the pages and tests each one.
 
 Each page gets four scores from 0 to 100. They are for speed, access, best practices and SEO. You also see which checks failed on each page.
 
-It's free with a Buoy account. It runs on your computer with [Chrome Farm](./chrome-farm). Web scans use the Fast profile.
+It's free with a Buoy account. It runs on your computer, in regular Chrome. No window opens, and your own tabs are left alone.
 
 ## What you need
 
 - Node 22.19 or newer. Google Lighthouse needs it.
-- A small Chrome, about 100 MB. The first run gets it for you.
+- Google Chrome. Don't have it? The first run gets a copy for you. It is about 200 MB.
 
 ## Use it in Buoy Desktop
 
@@ -233,14 +233,11 @@ Your agent can pass cookies, headers or `localStorage` values to `lighthouse_run
 
 | Speed | What it does |
 |---|---|
-| Exact | Uses Lighthouse's own waits, to the letter. It is the slowest. |
-| Smart | The default. The wait times are the same, but a page that is already quiet moves on. |
-| Quick | Waits less on each page. It is the fastest, but it can miss things that happen late. |
+| Exact | Waits as Google does, in real time. It is the slowest. |
+| Smart | The default. A page gets the same wait as Google gives it, on a fast clock. |
+| Quick | Like Smart, but it skips the back and forward cache test. It gives up sooner on a page that never goes quiet. |
 
-In Headless Chrome, Lighthouse can't score the back and forward cache.
-Smart skips the extra trip away from the page and back.
-The check still shows up as “not applicable.”
-Exact keeps the full trip. Google’s score math stays the same.
+Smart and Exact both test the back and forward cache. Buoy leaves the page, comes back and tells you what went wrong.
 
 ## How to check a speed score
 
@@ -250,14 +247,16 @@ Look at the page, too. A lost image can raise the score.
 
 ## Why it is fast
 
-A page spends most of its time waiting for Lighthouse to see it go quiet. A page that waits needs almost no CPU. So Buoy keeps up to 16 Chromes open and lets only a few pages load at the same time. This leaves more CPU time for each page.
+A page spends most of its time waiting for Lighthouse to see it go quiet. A page that waits needs almost no CPU. So Buoy keeps a few Chromes open and lets only some of the pages load at the same time. This leaves more CPU time for each page.
 
-On our test Mac, 24 pages took 8.2 s at Exact, 5.7 s at Smart and 3.6 s at Quick. Unlighthouse took 39.9 s for the same pages with the same Lighthouse settings. The scores matched.
+We tested saved copies of 27 real sites. We ran each one three times, one page at a time. The middle site ran 1.7 times as fast as it did in Google's Lighthouse. The best one ran 17 times as fast. Google waits a long time for that site to go quiet. On average, the speed scores were 0.05 points apart. Google's own scores moved by that much from run to run.
+
+Pages that run at the same time can slow each other down a little. Heavy pages do it the most. So Buoy opens fewer Chromes for them. On the heaviest site we tried, that cost 2 to 4 points of speed score. For the best numbers, test one page at a time.
 
 ## Good to know
 
+- Smart and Quick read a page as soon as it is quiet. A pop-up that opens many seconds later can be missed. Exact is better for that page.
 - Speed scores from a dev server are much worse than from a real build. Test a production build for true speed numbers.
 - Each Chrome draws on the CPU. That keeps numbers steady when many Chromes run. Pages built on WebGL draw slowly this way.
-- The headless shell does not ask for a site's favicon. So a missing favicon is not flagged.
 - A site that routes with `#` in the address is tested as one page.
 - Runs are saved in `~/.buoy/lighthouse/runs`. Buoy Desktop and your agent see the same runs. The newest 30 are kept.

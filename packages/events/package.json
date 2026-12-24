@@ -1,6 +1,6 @@
 {
   "name": "@buoy-gg/events",
-  "version": "7.0.118",
+  "version": "7.0.119",
   "description": "Review retained events from connected Buoy tools and export timeline data for investigation.",
   "homepage": "https://buoy.gg/tools/events",
   "keywords": [
