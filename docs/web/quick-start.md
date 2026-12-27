@@ -18,12 +18,12 @@ To install by hand, follow the steps below.
 
 ## 1. Install
 
-<!-- ::PM npm="npm install @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web" yarn="yarn add @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web" pnpm="pnpm add @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web" bun="bun add @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web" -->
+<!-- ::PM npm="npm install @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web@0.21" yarn="yarn add @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web@0.21" pnpm="pnpm add @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web@0.21" bun="bun add @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web@0.21" -->
 
 For plain Markdown readers, the command is:
 
 ```bash
-npm install @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web
+npm install @buoy-gg/core @buoy-gg/network @buoy-gg/storage react-native-web@0.21
 ```
 
 Add other tools the same way. Your app doesn't need React Native or Expo.

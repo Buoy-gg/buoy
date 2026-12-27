@@ -351,7 +351,7 @@ Add the [Scene tool](../tools/three) to see the tree. It can pick, hide, move, t
 
 ### Plain Three.js
 
-Add `react`, `react-dom`, and `react-native-web` as dev deps. The web tools need all three to run.
+Add `react`, `react-dom`, and `react-native-web@0.21` as dev deps. The web tools need all three to run.
 
 Load the boot file before your app:
 

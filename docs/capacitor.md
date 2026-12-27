@@ -26,7 +26,7 @@ Add `react-native-web` 0.21 and the tools you want.
 Keep all Buoy packages on the same release.
 
 ```bash
-npm install @buoy-gg/core react-native-web @buoy-gg/network @buoy-gg/storage @buoy-gg/external-sync
+npm install @buoy-gg/core react-native-web@0.21 @buoy-gg/network @buoy-gg/storage @buoy-gg/external-sync
 ```
 
 You do not need React Native or Expo.

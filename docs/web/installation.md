@@ -35,12 +35,12 @@ Paste the prompt into Claude Code, Cursor or Codex. Your agent reads your app an
 
 ## Packages
 
-<!-- ::PM npm="npm install @buoy-gg/core react-native-web" yarn="yarn add @buoy-gg/core react-native-web" pnpm="pnpm add @buoy-gg/core react-native-web" bun="bun add @buoy-gg/core react-native-web" -->
+<!-- ::PM npm="npm install @buoy-gg/core react-native-web@0.21" yarn="yarn add @buoy-gg/core react-native-web@0.21" pnpm="pnpm add @buoy-gg/core react-native-web@0.21" bun="bun add @buoy-gg/core react-native-web@0.21" -->
 
 For plain Markdown readers, the command is:
 
 ```bash
-npm install @buoy-gg/core react-native-web
+npm install @buoy-gg/core react-native-web@0.21
 ```
 
 Then install the tools you want, for example `@buoy-gg/network` or `@buoy-gg/zustand`. Import the `/web` entries explicitly. That selects the browser API in TypeScript and in server bundlers. Browser bundlers also pick these builds through the packages' `browser` export condition. Native apps keep using the root imports.
