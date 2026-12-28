@@ -51,6 +51,7 @@ Some tools need app integration. Impersonation needs your backend to authorize t
 - [llms.txt](https://buoy.gg/llms.txt) indexes the docs, and [llms-full.txt](https://buoy.gg/llms-full.txt) has every page in one file.
 - Add `.md` to any docs URL to get the page as Markdown.
 - The [MCP server](./mcp) gives your agent tools to call against the running app.
+- [Buoy Flows](./tools/flows) save how you do a job, step by step. Your agent follows them, and asks before it sends anything.
 
 ## Build your own tools
 

@@ -39,7 +39,7 @@ To install by hand, follow the [Quick Start](./quick-start).
 
 ## What you need
 
-- React and React DOM, plus `react-native-web` 0.21. You don't need React Native or Expo.
+- React and React DOM, plus `react-native-web` 0.21. On React 19, 0.22 works too. You don't need React Native or Expo.
 - The state libraries your tools inspect, such as Zustand, Jotai, Redux or TanStack Query.
 - A Free or Pro Buoy account. Sign in with Buoy Desktop, or with `npx --package=@buoy-gg/core buoy login`. Keep Desktop or the MCP open. Then a dev page on `localhost` gets a dev token by itself.
 

@@ -21,7 +21,7 @@ That beta needs the matching `beta` packages.
 | | |
 |---|---|
 | React | React and React DOM |
-| Renderer | `react-native-web` 0.21 |
+| Renderer | `react-native-web` 0.21, or 0.22 with Buoy `7.0.120` or later |
 | Buoy packages | `7.0.41` or later, imported from their `/web` entries |
 | Not needed | React Native, Expo |
 
@@ -42,6 +42,8 @@ For plain Markdown readers, the command is:
 ```bash
 npm install @buoy-gg/core react-native-web@0.21
 ```
+
+Does your app use React 19? Then you can use `react-native-web@0.22` too. It needs Buoy `7.0.120` or later. On React 18, stay on 0.21.
 
 Then install the tools you want, for example `@buoy-gg/network` or `@buoy-gg/zustand`. Import the `/web` entries explicitly. That selects the browser API in TypeScript and in server bundlers. Browser bundlers also pick these builds through the packages' `browser` export condition. Native apps keep using the root imports.
 

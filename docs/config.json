@@ -493,6 +493,10 @@
           "to": "tools/proof"
         },
         {
+          "label": "Buoy Flows",
+          "to": "tools/flows"
+        },
+        {
           "label": "Lighthouse",
           "to": "tools/lighthouse"
         }
