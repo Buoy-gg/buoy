@@ -22,7 +22,30 @@ You can have one flow for tickets and a different one for reviews. Flows are fre
 2. Do you use Codex? Open it and type `/hooks`. Trust the ones that say `.buoy`.
 3. Open a new chat in your repo.
 
-## Make a flow
+## Flows that come with Buoy
+
+You don't have to write any to start. Buoy comes with four.
+
+| What you ask | What your AI does |
+|---|---|
+| "Add a checkout" | Writes down what must be true, builds it, uses it like a person, and tries to break it. |
+| "Test checkout", "find bugs" | Uses it, breaks it, and shows you each bug it could make happen two times. |
+| "The cart is empty after I reopen the app" | Sees the bug first, finds the cause, fixes it, and does the same steps again. |
+| "This list is laggy" | Measures it, finds the slow part, fixes that one thing, and measures again. |
+
+There is none for PR reviews. In our tests, a good AI found as many bugs with no flow from us. If you like your reviews done your way, make your own below.
+
+Just ask the way you always do. Your AI looks at the screen, the web calls, the saved data and the server. When it is done, it puts your app back how it was. On a free account Buoy can't do that part, so your AI undoes its test data by hand. Then it tells you what it did not test.
+
+- They only turn on in a repo that uses Buoy.
+- They stay out of small jobs, like a new button name.
+- If you made a flow for the same job, yours is used.
+- They never push or post.
+- To skip one, say "just do it quick". To turn one off for good, say "stop using Buoy's build steps".
+- To change one, say what you want: "When you build, check Spanish too." Your AI saves your own copy, and an update to Buoy won't touch it.
+- Some checks use tools that need Buoy Pro. If you don't have it, your AI tests that part another way or tells you it did not.
+
+## Make your own flow
 
 Say how you want the job done. Messy is fine.
 
@@ -153,13 +176,18 @@ Your flows are in `~/.buoy/flows/saved`. To share one with your team, put it in 
 npx -y @buoy-gg/mcp@latest flow setup --undo
 ```
 
-Your flows and rules stay on your computer.
+To take it out of just one app, name the app: `flow setup --undo codex`.
+
+Your flows, your rules and a copy of your old settings files stay in `~/.buoy/flows`.
 
 ## Good to know
 
-- We tested flows with Claude Code and Codex.
-- Setup also works with Cursor and Antigravity. We have not run flows in them yet.
+- We tested flows with Claude Code, Codex and Antigravity (Gemini).
+- Setup also works with Cursor. We have not run flows in it yet.
 - A flow does not save tokens. It costs about as much as pasting your steps in the chat.
+- The flows that come with Buoy test more than your AI would on its own. In our tests, a job cost about 1.2 to 2.5 times as much.
+- Claude Code and Codex skip a whole settings file if it has a comment in it. Setup tells you if yours does.
+- Buoy keeps your last 60 messages from each chat on your computer for 30 days. It needs them to check for your yes. Taking Buoy Flows out deletes them.
 - An AI can still slip. Check the work before you say yes.
 - Buoy knows the usual commands that send things. It may not know a script of your own.
 - Use it in a Git repo. Each repo has its own rules and open jobs.

@@ -81,9 +81,29 @@ The rule starts with the selected request's endpoint, method, status, and respon
 | Status preset or Custom | Returns the configured status and body without sending the matched request to the server. Presets include 200, 400, 401, 403, 404, 429, 500, and 503. |
 | Offline | Simulates a connection failure without sending the matched request. |
 | Timeout | Simulates a timeout failure without sending the matched request. |
+| Lost reply | Sends the request to the server and lets it finish. Then your app sees a lost connection. Only your AI can set this one. |
 | Real response | Delays the request, then sends it to the server and returns its real response. Server-side effects still happen. |
 
 These behaviors apply when a supported request is intercepted and its rule matches. Buoy does not block traffic that bypasses its hooks. Use a test environment when exercising mutations.
+
+### Test a lost reply
+
+Sometimes the server gets your order, but its answer never gets back to the app. The user sees an error and presses Pay again. Do they pay twice?
+
+Your AI can test this with `network_override`:
+
+```json
+{ "action": "add", "urlPattern": "*/orders", "methods": ["POST"], "kind": "fail", "failKind": "lostReply", "times": 1 }
+```
+
+1. The next matching call goes to your real server one time.
+2. The server does its work and answers.
+3. Your app gets the same error as a lost connection.
+4. Press the button again. Then count what the server has.
+
+The Network list shows the server's real status, like `201 hidden`. The row says that Buoy hid the reply from the app. `delayMs` waits before the call goes out.
+
+This works in React Native and web apps, for `fetch` and `XMLHttpRequest`. It needs Pro. The server makes real changes, so use a test server.
 
 ### Editing the body
 

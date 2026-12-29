@@ -64,6 +64,26 @@ A `swipe` step with `untilEnd: true` goes to the end of a list.
 Pass `real: true` to make each tap a real touch.
 `screen_recording` can take `steps`. It records them, then stops and saves.
 
+## Test, then put it back
+
+Use `test_session` to see what each step did.
+
+For a PR, read the diff first. Pass `touches` to `start`, like `["saved data", "web calls"]`.
+Buoy lists tests to try. Call `start` again to change your picks. Send the full list. Buoy keeps your notes.
+With picks, `end` may pause twice. The second pause shows calls to try.
+Try what fits. List what you skipped and why in `notTested`.
+The third `end` skips all test tips.
+
+- `start` notes how your app is now.
+- `step` shows what the last step did, in time order. It shows web calls, saved keys, stores, screens and errors.
+- `end` puts your app back, and then checks it.
+
+While a session is open, the replies of `tap_element`, `run_flow`, `navigate` and `reload_app` show the same report.
+`end` only turns off fakes that were added after `start`. Your own web call rules stay.
+It can't undo a write that went to your server. It lists each one.
+The notes are in `~/.buoy/test-sessions`, so a new chat can call `end` too.
+Free apps see the screen, the web call list and the console. Pro adds the rest.
+
 ## Many sims at once
 
 The `sim_farm_*` tools run many slim iOS sims and Android phones on one Mac. They make Buoy Optimize faster. Ask your agent:

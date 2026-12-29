@@ -33,6 +33,7 @@ A free account gets the basic MCP. Your AI can use the app the way a person does
 - Read logs: `get_console`
 - See web calls: `get_network_requests` (the list, not the bodies)
 - Get a quick summary: `get_triage` (storage key names, not values)
+- Test the app and leave it as it was: `test_session`. `start` notes how the app is. After that, each tap tells your AI what it did. `end` turns off your AI's fakes and puts the app back. It then says what it could not undo. Did a chat leave an old test open? `discard` drops it and leaves your app as it is now. Saved data, stores and fakes need Pro. See [Test a PR](#test-a-pr).
 - Find out why Buoy itself is not working: `buoy_doctor`. It reads the Desktop log and versions, and works even before you sign in. In Buoy Desktop, **Report a problem** copies a prompt that asks your AI to run it.
 
 Free also gets [Buoy Optimize](./optimize), with no cap on speed tests or sims. Free shows what is faster. Pro shows why.
@@ -150,14 +151,14 @@ calling it fixed — see [Confirming a fix actually worked](#confirming-a-fix-ac
 
 Ask your assistant to start with `list_devices` to see connected devices and the tools each exposes. From there it can:
 
-- **Inspect runtime** — `get_events` (network, state changes, route changes, storage writes, …), `get_snapshot`, and per-tool readers. Available sources depend on which packages the app installed (Flutter includes Riverpod; React Native includes Redux/Zustand/Jotai/React Query/renders when those packages are present).
+- **Inspect runtime** — `get_events` (network, state changes, route changes, storage writes, …), `get_snapshot`, and per-tool readers. Available sources depend on which packages the app installed (Flutter includes Riverpod; React Native includes Redux/Zustand/Jotai/React Query/renders when those packages are present). On React Native and web, `get_events` starts to record when your AI first uses the app. No panel has to be open. For what came before, use `get_network_requests`, `get_console` and `get_storage`.
 - **Work a single HTTP request** — `get_network_requests` lists requests *with their ids* and marks which are pinned/saved. `get_network_request` reads one in full: status, headers and the whole body. `network_action` pins or saves one (see below).
 - **Work a WebSocket** *(React Native)* — `get_sockets` lists each socket and its messages. It also lists the problems Buoy found, like a request with no reply. `socket_action` pushes a fake server message into the app. It can also drop, freeze or block the socket. Then the agent sees what the app does. See [Sockets](./tools/network#sockets).
 - **Take the app offline, or slow it down** *(React Native, development builds)* — `network_conditions` applies offline or added latency to the whole device; [response overrides](./tools/network) cover one specific URL (see below).
 - **Take actions** — navigate routes, edit storage, and more via `call_action` or the tool-specific wrappers. React Native also exposes dispatch Redux / set Zustand/Jotai / invalidate React Query when those tools are installed.
 - **Drive the UI** *(React Native)* — `describe_screen` and `tap_element` let the agent read what's on screen and interact with it, no screenshots (see below). `run_flow` runs several steps in one call. Pass `save` to keep a passing flow in `.buoy/flows`, and `flow` to replay it later. A flow tap with no app handler, like a native tab, gets a real touch. Pass `real: true` to make every tap a real touch. A `swipe` step with `untilEnd: true` scrolls to the end of a list. For real touches, `native_tap`, `native_type` and `native_swipe` press native-only controls (like native tab bars), type on the keyboard and swipe. They work on the iOS Simulator, a physical iPhone and Android. On iOS, Buoy taps the way Xcode does. Old Xcode uses [idb](https://fbidb.io) instead. Android needs adb. A real tap won't go through a Buoy panel by mistake. If Buoy's panel covers the spot, the tap stops and tells you. `list_devices` shows where each app runs and which of these work there.
 - **Benchmark performance** *(React Native and web Bench)* — `run_benchmark_batch` and the perf-monitor tools.
-- **Benchmark a web page in a fresh browser** *(web)* — `run_web_benchmark` opens your running app in its own headless Chromium. Each run gets a fresh page. It can slow the CPU 4x or 6x. It counts the frames Chrome really showed and dropped. It reports frame gaps, long tasks and the scripts behind slow frames. It also reports Chrome's own script, style and layout time. It can tap, type and scroll during each run and time the response. The app needs no Buoy setup. The project needs Playwright (`npm i -D playwright && npx playwright install chromium`).
+- **Find out why a web page is slow** *(web)* — `run_web_benchmark` opens your running app in its own hidden Chrome. It scrolls, types and taps, and says how it feels. It tells you if code, styles, layout or paint took the time, and what to look at. Each run gets a fresh page. It can slow the CPU 4x or 6x. It counts the frames Chrome really showed and dropped. It reports frame gaps, long tasks and the scripts behind slow frames. It also reports Chrome's own script, style and layout time. The app needs no Buoy setup, and there is nothing to install. It uses the Chrome on your computer, or your project's Playwright if it has one.
 - **Profile the JS thread** *(React Native)* — `get_js_thread_top` returns a live "Task Manager" of which timers, Promise chains & callbacks eat JS-thread time (with freeze attribution); `get_js_thread_origin_detail` drills into one origin's scheduling site and stats.
 - **Take a screenshot** — `screenshot_component` with no query takes the whole screen, on the iOS Simulator or Android. The picture is made small so it costs few tokens. Give it a testID or name to crop one component instead (React Native, iOS Simulator).
 - **Check what changed on screen** — give `screenshot_component` a `baseline` name. The first call saves the screen in `.buoy/baselines`. Later calls compare against it. You get the share of the screen that changed, the components that changed (by name), the text that changed, appeared or went away, and a picture with the changes in red. The status bar, the Dynamic Island and Buoy's own overlay are left out. If the app has the Clock tool, its clock is frozen at the baseline's moment while the picture is taken, so countdowns don't count as changes. Pass `ignore` with testIDs (or `ignoreAreas`) for parts that change on their own. In `run_flow`, a `snapshot` step does the same check and fails the flow when the screen changed, so a saved flow guards its screens.
@@ -176,6 +177,26 @@ Ask your assistant to start with `list_devices` to see connected devices and the
 - **Reload the app** *(React Native)* — `reload_app` restarts the JS bundle (see below). If the app is not connected, it asks the dev server to reload it. If the app had closed, it opens it again.
 
 A good starting prompt on React Native: **"buoy optimize"** starts a guided performance pass with the bundled skill. See [Buoy Optimize](./optimize).
+
+## Test a PR
+
+Ask your AI: **"Test this PR with Buoy."**
+
+A small change can break things far from it. So your AI does more than open the new screen:
+
+1. It reads the change and picks what it touches, like `saved data` or `web calls`.
+2. It calls `test_session` with `start` and sends those picks as `touches`.
+3. Buoy sends back a short question for each pick. It also names the tools that can set it up.
+4. Your AI picks which tests fit, and runs them in your app.
+5. It calls `end`. Buoy looks at its log of the test. If a pick was not tried, it says so.
+6. Your AI tries it, or says why not in `notTested`. Buoy may ask twice. The third `end` always works.
+7. Buoy puts your app back and lists what it could not undo.
+
+Picks can be saved data, web calls, cached server data, app state, or screens and links. They can also be live messages, a local database, images, permissions, time, or app updates.
+
+Did the change only touch docs? Then there is nothing to test.
+
+Some things can't be set up by Buoy, like an old release of your app. On a free account, that goes for saved data and web call fakes too. Your AI still gets the question. It can test another way, or tell you it was not tested.
 
 ## Confirming a fix actually worked
 

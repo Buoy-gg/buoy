@@ -92,7 +92,7 @@ Only for the simulator. Use simulator rounds to rule ideas out quickly, then run
 
 ### Does Buoy Optimize work on the web?
 
-Yes. The agent runs the same rounds in a browser tab. The web report shows frame rate, gaps between frames and long tasks. It has no CPU column, because a web page can't read CPU use. Keep the tab in front while it runs. The agent can also use `run_web_benchmark`. It opens your app in its own headless Chrome. It can slow the CPU 4x or 6x. Then check the finalists in Safari on an iPhone and in Chrome on an Android phone.
+Yes. The agent runs the same rounds in a browser tab. The web report shows frame rate, gaps between frames and long tasks. It has no CPU column, because a web page can't read CPU use. Keep the tab in front while it runs. The agent can also use `run_web_benchmark`. It opens your app in its own hidden Chrome, with nothing to install. It can slow the CPU 4x or 6x. Then check the finalists in Safari on an iPhone and in Chrome on an Android phone.
 
 ### Does Buoy Optimize work with Flutter?
 
