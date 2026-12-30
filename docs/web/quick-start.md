@@ -84,7 +84,7 @@ Examples are `QueryClientProvider` and the Redux `Provider`.
 
 Reload the page. The floating menu appears, and Network lists the page's requests, including the ones made before Buoy loaded.
 
-## 5. Connect Buoy Desktop (optional)
+## 5. Connect Buoy Desktop or your AI (optional)
 
 ```bash
 npm install @buoy-gg/external-sync
@@ -92,5 +92,6 @@ npm install @buoy-gg/external-sync
 
 The plugin adds it like any other tool.
 Open [Buoy Desktop](../desktop) and the tab appears in the device switcher.
+The [MCP server](../mcp) needs this package too. It lets your AI see the app.
 
 More detail, including the setup for each tool, is in [Installation](./installation).

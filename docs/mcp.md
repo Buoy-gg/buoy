@@ -88,6 +88,7 @@ Setup writes `.mcp.json` and `.cursor/mcp.json`, and updates `.vscode/mcp.json` 
 
 Then restart your editor (or reconnect the MCP server) and open your app with Buoy devtools running:
 
+- **Web:** install `@buoy-gg/external-sync` and restart your dev server. Set up Buoy in the app first with the [web quick start](./web/quick-start).
 - **React Native:** install `@buoy-gg/external-sync`, restart Metro, and mount `<FloatingDevTools />`. In a sim, the app gets a dev token from the MCP, so no key file is needed. Buoy gets the broker address from Metro, so a real phone usually finds it on its own. Profiling a **release build**? Sync is off there unless you opt in. See [release builds](./desktop#release-builds).
 - **Flutter:** mount `BuoyDevTools` and run a debug build. In a sim, the app gets a dev token from the MCP. On a real phone, pass `--dart-define-from-file=.env.local` with the token `buoy login` wrote, or sign in with a code. Sims connect on their own. A real phone passes `socketUrl: 'http://<lan-ip>:42831'`.
 
