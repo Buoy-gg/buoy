@@ -1,6 +1,6 @@
 {
   "name": "@buoy-gg/bottom-sheet",
-  "version": "7.0.122",
+  "version": "7.0.125",
   "description": "Bottom sheet and floating window components for React Native, with configurable presentation and native-driver animations.",
   "homepage": "https://buoy.gg",
   "keywords": [

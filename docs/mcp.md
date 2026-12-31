@@ -222,7 +222,15 @@ Two tools let your agent operate a React Native app the way a user would — **w
 - **`describe_screen`** walks the live React fiber tree and returns the on-screen elements as a compact, accessibility-style list — each with its label/text, `testID`, a normalized tap point, and (for controls) its type and current value, e.g. `Switch {toggle=true}`, `Slider {slider=75}`, `TextInput {text="Ada"}`. Inactive/covered navigator screens are pruned, so you see what's actually in front of the user. When text on screen matches app state, the row says where it lives. For example, `Text "1,337" = live state: member store, member.crowns`. It works with Zustand, Redux and Jotai.
 - **`tap_element`** interacts with an element found by `testID`, `nativeTag`, or a fuzzy `query`. It invokes the element's handler directly in JS: tap a button (`onPress`), flip a switch or move a slider (`value`), or type into a field (`text`). Off-screen targets are scrolled into view first.
 
-A typical loop is: `describe_screen` to see the options → `tap_element({ testID })` to act → `describe_screen` again to confirm the result. Prefer `testID` or `nativeTag` when a screen has repeated labels.
+Use `describe_screen` to find the right button. Tap by `testID` or `nativeTag`. Read the screen again to check the tap.
+
+More than one button can share a `testID`. A pop-up can leave just one match in reach. Buoy can tap that one. If two still match, pick one by `nativeTag`. Use `native_tap` for a system button. In a flow, try `real: true`. This tie check needs new MCP and app packages. If just one side is new, Buoy still picks the first match.
+
+## Short replies
+
+`get_storage` shows just the keys by default. Pass `includeValues: true` to see what they hold. Buoy hides secrets and cuts long values. SecureStore shows if a key is set. Use `pattern` to find keys left out of the list.
+
+Long screen and storage replies end at a full row. Buoy tells you how many rows it left out. When an event list is too long, Buoy keeps the newest events. Use the tip in the reply to read more. Buoy can read more of a cut log if the app lists `getEntry`.
 
 ## Pinned requests as a handoff
 
